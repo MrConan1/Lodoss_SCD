@@ -17,7 +17,7 @@ The build only creates files. Putting them on a disc image is done separately wi
    - Mac (Terminal): `python3 -m pip install numpy pillow`
 4. Run the build:
    - **Windows**: double-click **`build_lodoss_patches.bat`**.
-   - **Mac**: in Terminal, `cd` to this folder and run **`./build_lodoss_patches.sh`**. If it says
+   - **Mac** (Untested): in Terminal, `cd` to this folder and run **`./build_lodoss_patches.sh`**. If it says
      "permission denied", run `chmod +x build_lodoss_patches.sh` once first.
 5. Collect the results from **`Build\Patch_Out`**. Warnings, if any, are in `Build\build_log.txt`.
 
@@ -29,7 +29,7 @@ environment: `python3 -m venv .venv && source .venv/bin/activate && pip install 
 run the script from that same Terminal. The `python3` that comes with Apple's Command Line Tools
 also works if it is 3.8 or later.
 
-The first build takes about 25 seconds. Later builds are faster, because compressed files and subtitled
+The first build takes about 20–30 seconds. Later builds are faster, because compressed files and subtitled
 movies are cached and only redone when their sources change.
 
 Options (run from a command prompt or Terminal in this folder; on a Mac use `./build_lodoss_patches.sh`):
@@ -73,7 +73,7 @@ Build\
     Patch_Out\             the results
     tmp\                   working files, caches, previews, assembler listings
     build_log.txt          log of the last build
-Docs\                      guides, white papers and the commented assembly changes
+Docs\                      guides, the commented assembly changes, Research\ (white papers)
 ```
 
 ## Editing
@@ -82,17 +82,17 @@ Docs\                      guides, white papers and the commented assembly chang
 sentences; the build wraps them to each window's width and height. `{n}` forces a line break. A message
 spanning several records goes entirely in its `message` row, and the `message_cont` rows stay empty.
 Text that every `.X` shares (rows with region `common` or `code`) appears in every CSV, so change it in
-all of them. Details: `Docs\Translation_CSV_Format.txt`.
+all of them. Details, conventions and name spellings: `Docs\Translation_Guide.md`.
 
 **Movie subtitles**: `Translation\AV_Subtitles\Vn.srt`, standard SRT files. Times count from the
 movie's first picture. `Tools\av_preview.py` makes an MP4 to check the timing (needs ffmpeg).
 
 **Credit screens**: `Translation\Credits\*.bmp`, 16-colour indexed 256x224 bitmaps. Use index 15 for
 white text and index 0 for black. Each screen can have at most 256 different 8x8 tiles.
-See `Docs\Opening_Credits.txt`.
+See `Docs\Graphics_Guide.md`.
 
 **Title screen version string**: `Translation\Title_Screen\bg_text.txt` (text, colour, size,
-position). A preview is written to `Build\tmp\START_preview.png`. See `Docs\Title_Screen_Text.txt`.
+position). A preview is written to `Build\tmp\START_preview.png`. See `Docs\Graphics_Guide.md`.
 
 **Map labels**: `Translation\SY\NAME.bmp`, one 256x128 16-colour bitmap per label. The top half is
 the normal label and the bottom half the highlighted one (the label shown when the cursor is on it).
@@ -118,7 +118,7 @@ widths are measured automatically, and the text layout follows the new widths.
 
 The English inside `MSTART.BIN` and `SSTART.BIN` (status screen, battle messages, file select) is
 fixed in the assembly patch and not meant to be edited. It is listed in
-`Docs\MSTART_SSTART_English_Text.txt`.
+`Docs\MSTART_SSTART_English_Text.md`.
 
 ## When something goes wrong
 
@@ -132,16 +132,18 @@ fixed in the assembly patch and not meant to be edited. It is listed in
 
 ## Documentation
 
+Start with `Docs\README.md`, which indexes everything:
+
 | File | About |
 |---|---|
-| `Docs\How_To_Build.txt` | Every build step, tool and warning in detail |
-| `Docs\Translation_CSV_Format.txt` | The CSV columns, codes and layout limits |
-| `Docs\MSTART_SSTART_English_Text.txt` | The fixed English in the resident programs |
-| `Docs\ASM Changes\` | Commented diffs of MSTART.BIN and SSTART.BIN, the 1216.FNT layout, assembler listings |
-| `Docs\Opening_Credits.txt`, `Docs\Title_Screen_Text.txt` | Credit screens and title-screen text |
-| `Docs\AV_Movie_Format_and_Subtitle_Notes.md`, `Docs\AV_Subtitle_Script.md` | The .AV format and the subtitle script |
-| `Docs\*.pdf` | Reverse-engineering white papers (overlay format, text rendering, menus, window frames) |
-| `Docs\Release_Notes_v2_to_v16.txt` | History of the earlier patch releases |
+| `Docs\Build_Process.md` | The build steps, every tool, errors and warnings, the dictionary, file sizes on the disc |
+| `Docs\Translation_Guide.md` | The CSV columns, codes, layout rules and translation conventions |
+| `Docs\Graphics_Guide.md` | Map labels, credit screens and the title screen: formats and limits |
+| `Docs\Movies_and_Subtitles.md` | Editing the subtitles and the .AV movie format |
+| `Docs\MSTART_SSTART_English_Text.md` | The fixed English in the resident programs |
+| `Docs\ASM Changes\` | How MSTART.BIN, SSTART.BIN and 1216.FNT are patched: commented diffs, listings |
+| `Docs\Changelog.md` | History of the v2–v16 releases |
+| `Docs\Research\` | The reverse-engineering white papers and their data files (with errata in `Docs\README.md`) |
 
 ## Credits and licenses
 
