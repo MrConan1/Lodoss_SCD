@@ -1,0 +1,124 @@
+﻿address,assumed MSTART.BIN offset,characters,space incl. NUL,group,referenced by,text (half-width katakana / ASCII)
+$FF10C8,$10C8,7,8,file names / save name (do not translate),lea @FF0034,TITLE.X
+$FF10D0,$10D0,9,10,file names / save name (do not translate),lea @FF0140,STARTUP.X
+$FF10DA,$10DA,8,9,file names / save name (do not translate),lea @FF00E8,PLAY.TSK
+$FF1A12,$1A12,11,12,other,lea @FF19F6; lea @FF1A50,LODOSS_SAVE
+$FF36EC,$36EC,3,4,battle HUD labels,lea @FF368A,L  
+$FF36ED,$36ED,2,3,battle HUD labels,lea @FF367C,  
+$FF36F0,$36F0,11,12,battle HUD labels,lea @FF3698,LP:000/000 
+$FF36F3,$36F3,8,9,battle HUD labels,lea @FF3598,000/000 
+$FF36F7,$36F7,4,5,battle HUD labels,lea @FF3586,000 
+$FF36FC,$36FC,11,12,battle HUD labels,lea @FF36A6,MP:000/000 
+$FF36FF,$36FF,8,9,battle HUD labels,lea @FF35F6,000/000 
+$FF3703,$3703,4,5,battle HUD labels,lea @FF35E4,000 
+$FF3708,$3708,11,12,battle HUD labels,lea @FF36B4,ST:        
+$FF3714,$3714,11,12,battle HUD labels,,ST:       D
+$FF3720,$3720,11,12,battle HUD labels,,ST:       E
+$FF372C,$372C,11,12,battle HUD labels,,ST:     D E
+$FF3738,$3738,11,12,battle HUD labels,,ST:   SLEEP
+$FF3744,$3744,11,12,battle HUD labels,,ST:   SLEEP
+$FF3750,$3750,11,12,battle HUD labels,,ST:   SLEEP
+$FF375C,$375C,11,12,battle HUD labels,,ST:   SLEEP
+$FF3768,$3768,11,12,other,,ST:    SLOW
+$FF3774,$3774,11,12,other,,ST:  D SLOW
+$FF3780,$3780,11,12,other,,ST:  E SLOW
+$FF378C,$378C,11,12,other,,ST:D E SLOW
+$FF3798,$3798,11,12,other,,ST:   SLEEP
+$FF37A4,$37A4,11,12,other,,ST:   SLEEP
+$FF37B0,$37B0,11,12,other,,ST:   SLEEP
+$FF37BC,$37BC,11,12,other,,ST:   SLEEP
+$FF37C8,$37C8,10,11,other,,PT:000/000
+$FF3962,$3962,7,8,other,lea @FF38FE; lea @FF391E; lea @FF3938; lea @FF394C,   /   
+$FF3966,$3966,3,4,other,lea @FF3914,   
+$FF526A,$526A,20,21,character status screen,lea @FF5518,      ﾃﾞｨｰﾄﾞ LEVEL  
+$FF5270,$5270,14,15,character status screen,lea @FF4F1E,ﾃﾞｨｰﾄﾞ LEVEL  
+$FF527C,$527C,2,3,character status screen,lea @FF4F36,  
+$FF527F,$527F,17,18,character status screen,,      LP :   /   
+$FF5289,$5289,7,8,character status screen,lea @FF4F4E,   /   
+$FF528D,$528D,3,4,character status screen,lea @FF4F66,   
+$FF5291,$5291,17,18,character status screen,,      MP :   /   
+$FF529B,$529B,7,8,character status screen,lea @FF4F7E,   /   
+$FF529F,$529F,3,4,character status screen,lea @FF4F96,   
+$FF52A3,$52A3,21,22,character status screen,,      ATK:    DEF:   
+$FF52AD,$52AD,11,12,character status screen,lea @FF4FAE,    DEF:   
+$FF52B5,$52B5,3,4,character status screen,lea @FF4FC6,   
+$FF52B9,$52B9,21,22,character status screen,,      SPD:    INT:   
+$FF52C3,$52C3,11,12,character status screen,lea @FF4FDE,    INT:   
+$FF52CB,$52CB,3,4,character status screen,lea @FF4FF6,   
+$FF52CF,$52CF,21,22,character status screen,,      MOV:    CRI:   
+$FF52D9,$52D9,11,12,character status screen,lea @FF500E,    CRI:   
+$FF52E1,$52E1,3,4,character status screen,lea @FF5026,   
+$FF52E5,$52E5,26,27,character status screen,,      MIS:    EXP:        
+$FF52EF,$52EF,16,17,character status screen,lea @FF503E,    EXP:        
+$FF52F7,$52F7,8,9,character status screen,lea @FF5056,        
+$FF5300,$5300,10,11,character status screen,,-- ｿｳﾋﾞ --
+$FF530B,$530B,28,29,character status screen,, ﾌﾞｷ:                       
+$FF5310,$5310,23,24,character status screen,lea @FF5134; lea @FF51DC,                       
+$FF5328,$5328,28,29,character status screen,, ﾀﾃ :                       
+$FF532D,$532D,23,24,character status screen,lea @FF5144,                       
+$FF5345,$5345,28,29,character status screen,, ﾖﾛｲ:                       
+$FF534A,$534A,23,24,character status screen,lea @FF5154,                       
+$FF5362,$5362,28,29,character status screen,, ｱｼ :                       
+$FF5367,$5367,23,24,character status screen,lea @FF5164,                       
+$FF537F,$537F,28,29,character status screen,, ｳﾃﾞ:                       
+$FF5384,$5384,23,24,character status screen,lea @FF5174,                       
+$FF539C,$539C,28,29,character status screen,, ｿﾉﾀ:                       
+$FF53A1,$53A1,23,24,character status screen,lea @FF5184,                       
+$FF53B9,$53B9,10,11,character status screen,,-- ｱｲﾃﾑ --
+$FF53C4,$53C4,28,29,character status screen,lea @FF5194; lea @FF5594,                            
+$FF53C5,$53C5,27,28,character status screen,table FF54AA[0],                           
+$FF53D3,$53D3,13,14,character status screen,table FF54AA[1],             
+$FF53E1,$53E1,28,29,character status screen,lea @FF51A4,                            
+$FF53E2,$53E2,27,28,character status screen,table FF54AA[2],                           
+$FF53F0,$53F0,13,14,character status screen,table FF54AA[3],             
+$FF53FE,$53FE,28,29,character status screen,lea @FF51B4,                            
+$FF53FF,$53FF,27,28,character status screen,table FF54AA[4],                           
+$FF540D,$540D,13,14,character status screen,table FF54AA[5],             
+$FF541B,$541B,28,29,character status screen,lea @FF51C4,                            
+$FF541C,$541C,27,28,character status screen,table FF54AA[6],                           
+$FF542A,$542A,13,14,character status screen,table FF54AA[7],             
+$FF5438,$5438,15,16,character status screen,,-- ｷﾞﾉｳ ﾚﾍﾞﾙ --
+$FF5448,$5448,26,27,character status screen,, ﾀﾃ   :   ｹﾝ   :   ﾘｮｳﾃ:  
+$FF544F,$544F,19,20,character status screen,lea @FF5072,   ｹﾝ   :   ﾘｮｳﾃ:  
+$FF5458,$5458,10,11,character status screen,lea @FF508A,   ﾘｮｳﾃ:  
+$FF5460,$5460,2,3,character status screen,lea @FF50A2,  
+$FF5463,$5463,18,19,character status screen,, ﾄﾋﾞ  :   ｵﾉﾎｺ :  
+$FF546A,$546A,11,12,character status screen,lea @FF50BA,   ｵﾉﾎｺ :  
+$FF5473,$5473,2,3,character status screen,lea @FF50D2,  
+$FF5476,$5476,14,15,character status screen,,-- ﾏﾎｳ ﾚﾍﾞﾙ --
+$FF5485,$5485,24,25,character status screen,, ｺﾀﾞｲｺﾞ :     ｼﾝｾｲﾏﾎｳ:  
+$FF548E,$548E,15,16,character status screen,lea @FF50EA,     ｼﾝｾｲﾏﾎｳ:  
+$FF549B,$549B,2,3,character status screen,lea @FF5102,  
+$FF549E,$549E,11,12,character status screen,, ｾｲﾚｲﾏﾎｳ:  
+$FF54A7,$54A7,2,3,character status screen,lea @FF511A,  
+$FF5BAC,$5BAC,6,7,item / spell / magic names,table FF5B3C[25],ﾎﾟｰｼｮﾝ
+$FF5BB3,$5BB3,6,7,item / spell / magic names,table FF5B3C[26],ﾎﾟｰｼｮﾝ
+$FF5BBA,$5BBA,6,7,item / spell / magic names,table FF5B3C[27],ﾎﾟｰｼｮﾝ
+$FF5BC1,$5BC1,16,17,item / spell / magic names,table FF5B3C[0],ﾓｯﾃｲﾙﾌﾞｷ        
+$FF5D1E,$5D1E,10,11,item / spell / magic names,table FF5B3C[1]; table FF5CFE[0],ｴﾈﾙｷﾞｰﾎﾞﾙﾄ
+$FF5D29,$5D29,5,6,item / spell / magic names,table FF5B3C[2]; table FF5CFE[1],ｼｰﾙﾄﾞ
+$FF5D2F,$5D2F,14,15,item / spell / magic names,table FF5B3C[3]; table FF5CFE[2],ｴﾝﾁｬﾝﾃｯﾄﾞｳｪﾎﾟﾝ
+$FF5D3E,$5D3E,10,11,item / spell / magic names,table FF5B3C[4]; table FF5CFE[3],ｽﾘｰﾌﾟｸﾗｳﾄﾞ
+$FF5D49,$5D49,11,12,item / spell / magic names,table FF5B3C[5]; table FF5CFE[4],ｽﾊﾟｲﾀﾞｰｳｪﾌﾞ
+$FF5D55,$5D55,8,9,item / spell / magic names,table FF5B3C[6]; table FF5CFE[5],ﾌｧｲｱﾎﾞｰﾙ
+$FF5D5E,$5D5E,8,9,item / spell / magic names,table FF5B3C[7]; table FF5CFE[6],ﾌﾞﾘｻﾞｰﾄﾞ
+$FF5D88,$5D88,10,11,item / spell / magic names,table FF5B3C[8]; table FF5D6C[0],ﾀｰﾝｱﾝﾃﾞｯﾄﾞ
+$FF5D93,$5D93,6,7,item / spell / magic names,table FF5B3C[9]; table FF5D6C[1],ﾋｰﾘﾝｸﾞ
+$FF5D9A,$5D9A,3,4,item / spell / magic names,table FF5B3C[10]; table FF5D6C[2],ｷｭｱ
+$FF5D9E,$5D9E,5,6,item / spell / magic names,table FF5B3C[11]; table FF5D6C[3],ｳｰﾝｽﾞ
+$FF5DA4,$5DA4,7,8,item / spell / magic names,table FF5B3C[12]; table FF5D6C[4],ﾘｼﾞｪﾈｰﾄ
+$FF5DAC,$5DAC,6,7,item / spell / magic names,table FF5B3C[13]; table FF5D6C[5],ﾘﾌﾚｯｼｭ
+$FF5DC8,$5DC8,4,5,item / spell / magic names,table FF5B3C[14]; table FF5DB8[0],ﾌﾛｽﾄ
+$FF5DCD,$5DCD,9,10,item / spell / magic names,table FF5B3C[15]; table FF5DB8[1],ｻﾓﾝｴﾚﾒﾝﾀﾙ
+$FF5DD7,$5DD7,7,8,item / spell / magic names,table FF5B3C[16]; table FF5DB8[2],ｱｲｽｽﾄｰﾑ
+$FF5E08,$5E08,12,13,item / spell / magic names,table FF5B3C[17]; table FF5DE4[0],ｻﾗﾏﾝﾀﾞｰ ｱﾀｯｸ
+$FF5E15,$5E15,17,18,item / spell / magic names,table FF5B3C[18]; table FF5DE4[1],ｻﾗﾏﾝﾀﾞｰ ｴﾝﾁｬﾝﾃｯﾄﾞ
+$FF5E27,$5E27,8,9,item / spell / magic names,table FF5B3C[19]; table FF5DE4[2],ｼﾙﾌ ｱﾀｯｸ
+$FF5E30,$5E30,14,15,item / spell / magic names,table FF5B3C[20]; table FF5DE4[3],ｳﾝﾃﾞｨｰﾈ ﾋｰﾘﾝｸﾞ
+$FF5E3F,$5E3F,9,10,item / spell / magic names,table FF5B3C[21]; table FF5DE4[4],ﾉｰﾑ ｼｰﾙﾄﾞ
+$FF5E49,$5E49,8,9,item / spell / magic names,table FF5B3C[22]; table FF5DE4[5],ﾉｰﾑ ｱﾀｯｸ
+$FF5E53,$5E53,10,11,item / spell / magic names,table FF5B3C[23]; table FF5DE4[6],ｼﾙﾌ ﾘﾌﾚｯｼｭ
+$FF5E5E,$5E5E,12,13,item / spell / magic names,table FF5B3C[24]; table FF5DE4[7],ｳﾝﾃﾞｨｰﾈ ｱﾀｯｸ
+$FF7ED4,$7ED4,11,12,other,lea @FF7EAE,SYSPCG2.ARC
+$FF7F2A,$7F2A,10,11,other,lea @FF7EE0,SYSPCG.ARC
+$FF7F36,$7F36,11,12,other,lea @FF7F04,SYSFONT.ARC

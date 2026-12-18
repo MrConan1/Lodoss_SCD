@@ -1,0 +1,14 @@
+SSTART.BIN - commented diff: original Japanese file vs Build/Patch_Out/SSTART.BIN
+====================================================================================================
+SSTART.BIN is the sub-CPU program, loaded at sub address $10000 (file offset = address - $10000).
+Changed bytes: 0x0084, 0x0085 (2 bytes).
+
+$10082: the sub-CPU command dispatcher's entry for command 6 (the main CPU's "print text" request).
+Originally it branches to the 12x16 fixed-width text renderer inside SSTART; now it branches to Cmd6,
+the variable-width printer that lives in 1216.FNT at $15900 (Tools/asm/sub_vwf.s).  1216.FNT is loaded
+by the game at sub address $15000, so the printer code is in memory whenever text is printed.
+
+  original:  10082  60 00 0f 3a  bra.w $10FBE
+  patched:   10082  60 00 5b 0c  bra.w $15B90
+
+Nothing else in SSTART.BIN changes: the old renderer stays in place, unused.

@@ -1,0 +1,344 @@
+address,region,name,description
+03065A,SSTART (sub $1065A),Sub_MuteCdAudio,CD BIOS FDRSET ($85) with volume 0.
+030674,SSTART (sub $10674),Sub_Cmd01_LoadFile,"Sub command $01: load the file named at $FF8011 into Word RAM offset $FF801C through the file cache (Sub_LoadFileCached; LZSS files are decompressed), then return the Word RAM to the main CPU."
+0306C2,SSTART (sub $106C2),Sub_Cmd02_PlayTrackLoop,"Sub command $02: CD BIOS MSCPLAYR ($13) - play CD audio track $FF8011 repeating, volume $400."
+0306E6,SSTART (sub $106E6),Sub_Cmd1F_PlayTrackOnce,"Sub command $1F: CD BIOS MSCPLAY1 ($12) - play CD audio track $FF8011 once, then wait until it has started."
+030710,SSTART (sub $10710),Sub_WaitCdAudioStarted,"Waits for the CD BIOS, then polls CDBSTAT ($81) until the drive status is no longer $08xx (seek)."
+03072A,SSTART (sub $1072A),Sub_Cmd20_FlushCache,Sub command $20: clears the file cache (Sub_CacheClear) and stores parameter $FF8011 at $11A91.
+030756,SSTART (sub $10756),Sub_Cmd03_StopMusic,"Sub command $03: mute, then CD BIOS MSCSTOP ($02)."
+030766,SSTART (sub $10766),Sub_Cmd17_PauseMusic,"Sub command $17: mute, then CD BIOS MSCPAUSEON ($03)."
+030776,SSTART (sub $10776),Sub_Cmd18_ResumeMusic,Sub command $18: CD BIOS MSCPAUSEOFF ($04).
+030782,SSTART (sub $10782),Sub_Cmd0B_BramInit,Sub command $0B: backup RAM BRMINIT (BURAM call 0). $FF8020 = 0 ok / 1 error.
+0307B6,SSTART (sub $107B6),Sub_Cmd0C_BramFormat,Sub command $0C: backup RAM BRMFORMAT (BURAM call 6).
+0307CC,SSTART (sub $107CC),Sub_Cmd0D_BramRead,Sub command $0D: BRMREAD 'LODOSS_SAVE' into Word RAM $D4E20 (main $214E20). $FF8020 = 0 ok / 2 error.
+030800,SSTART (sub $10800),Sub_Cmd1E_BramRead,Sub command $1E: same as $0D with D1 = 0.
+030836,SSTART (sub $10836),Sub_Cmd0E_BramWrite,"Sub command $0E: BRMWRITE 'LODOSS_SAVE' from $D4E20, then BRMVERIFY. $FF8020 = 0 ok / 2 error."
+030894,SSTART (sub $10894),Sub_Cmd0F_BramStatus,"Sub command $0F: BRMSTAT - free blocks in $FF8020, $FF8022."
+0308B0,SSTART (sub $108B0),Sub_Cmd10_BramSearch,Sub command $10: BRMSERCH 'LODOSS_SAVE'. $FF8020 = 0 found / 1 not found.
+030F4A,SSTART (sub $10F4A),Sub_Cmd09_SetWordRamRet,"Sub command $09: parameter non-zero sets RET (bit 2 of $FF8003), zero clears it, and waits for the change."
+030F80,SSTART (sub $10F80),Sub_Cmd0A_FlushCache,Sub command $0A: clears the file cache.
+030F88,SSTART (sub $10F88),Sub_Cmd04_FlipWordRam,Sub command $04: hand the Word RAM bank to the main CPU (Sub_FlipWordRam).
+030F90,SSTART (sub $10F90),Sub_Cmd05_CopyBlock,Sub command $05: copy $FF801A+1 bytes from $FF8012 to $FF8016.
+0311DE,SSTART (sub $111DE),Sub_Cmd07_LoadFileRaw,Sub command $07: like $01 but sets $11A8C (no LZSS stage); returns the Word RAM only when the destination is >= $80000.
+031244,SSTART (sub $11244),Sub_Cmd08_LoadFileDirect,Sub command $08: load the file directly (no cache) to the address in its directory entry.
+031292,SSTART (sub $11292),Sub_CopyName12,Copies 12 bytes (a file name) from (A0) to (A1).
+03129C,SSTART (sub $1129C),Sub_FindDirEntry,"Searches the 768-entry, 20-byte disc directory at $8800 for the name at $31A72; returns A0 = entry+12 (sector, size) or 0."
+0312E6,SSTART (sub $112E6),Sub_SizeToSectors,D1 = number of 2048-byte sectors for the size at 4(A0) (minimum 1).
+03130C,SSTART (sub $1130C),Byte_ToBcd,D0.b (0-99) -> packed BCD.
+031320,SSTART (sub $11320),Sub_Cmd23_PlayMovie,"Sub command $23: look up the movie file, prepare PCM (Sub_PcmClear) and stream it (Sub_StreamMovie)."
+031352,SSTART (sub $11352),Sub_CdSeekAndWait,CD BIOS ROMSEEK ($18) to the sector at $11A5E and wait until the drive is no longer seeking.
+031388,SSTART (sub $11388),Sub_StreamMovie,"Movie streaming loop: reads sectors with CDC calls ($8A-$8D) into Word RAM $D5000, hands each frame to the main CPU and feeds the audio to the PCM chip, until end marker $FF at $D5800 or the main CPU aborts; then stops the drive."
+03153E,SSTART (sub $1153E),Sub_MovieFeedPcm,"Copies 2 KB of movie audio from $D5000 into PCM wave RAM, alternating between two banks."
+031594,SSTART (sub $11594),Pcm_Delay,Four NOPs (PCM register write delay).
+03159E,SSTART (sub $1159E),Pcm_InitMovieChannels,"Programs PCM channels 0 and 1 (envelope, pan, frequency $36D, loop and start address) and enables them."
+03165E,SSTART (sub $1165E),Sub_PcmClear,Clears the PCM channel registers and fills all 16 wave-RAM banks with $81 (silence).
+0316A2,SSTART (sub $116A2),Sub_ReadFile,"Reads the file named at $FF8011 to address $11A6A (resident loader call $5F3A, function 3)."
+031792,SSTART (sub $11792),Sub_LoadFileCached,"If the file is already in the cache ($28000 area) decompress it from there, otherwise read it into a new cache slot first; destination $11A6A."
+0317EE,SSTART (sub $117EE),Cache_AllocEntry,Allocates a cache directory entry for the file at (A1) with D0 sectors (flushing the cache when full); returns A0 = its data address.
+031844,SSTART (sub $11844),Cache_FindFreeSlot,Finds the first free entry of the 128-entry cache directory at $12AA2 that leaves enough room; A0 = entry or 0.
+031884,SSTART (sub $11884),Cache_Lookup,Looks the file name (A1) up in the cache directory; returns A0 = cached data (+ size in D0) or 0.
+0318CA,SSTART (sub $118CA),Cache_NameMatch,D0 = 1 if cache entry (A0) is in use and its name matches (A1).
+0318D2,SSTART (sub $118D2),Cache_NameMatch_Body,Name comparison part of Cache_NameMatch (up to 12 characters).
+0318F2,SSTART (sub $118F2),Sub_CacheClear,"Clears the cache directory ($12A92, 2 KB) and the raw-load flag $11A8C."
+031912,SSTART (sub $11912),Lzss_Exit,Shared exit of Lzss_Decompress (clears $11A8C).
+03191E,SSTART (sub $1191E),Lzss_Decompress,"LZSS decoder (4 KB window at $11A92, start $FEE, 12-bit offset / 4-bit length+2): D0 bytes from (A0) to (A1). Skipped when $11A8C is set."
+031A36,SSTART (sub $11A36),Lzss_ClearWindow,Clears the 4 KB LZSS window at $11A92.
+031A52,SSTART (sub $11A52),Sub_WaitCdBios,Calls CD BIOS CDBCHK ($80) until it reports ready.
+201000,.X common,X_Header,"NOT CODE: .X file header. Long $207D0A = scene script pointer, long $20470A = common script pointer, then the tag 'INTR' at $201008 (WordRam_SelectDataBank / WordRam_SelectProgramBank test this tag to see which Word RAM bank is mapped). The script VM starts at $201010."
+20113E,.X common,Script_FetchByte,Script VM: return the next inline BYTE of the script in D0.b and advance the script PC ($FF913A) by one. Used by command $2B.
+201240,.X common,Script_GetOperand2Ptr,"Script VM: second-operand address. Bits 4-5 of the current command's high byte ($FFE54C) select the addressing mode (jump table follows); returns A0 = pointer to the operand. Used by $1D (set), $22 and the arithmetic/compare helpers."
+20164C,.X common,Unit_SetCurrent,"D0 = unit index (0-11). Stores it in $FF91E2 and sets $FFE554 = $FF8236 + 4*index, the pointer used with the unit table's parallel arrays (+$500 x, +$540 y, +$580 alive, +$CC0 side ...)."
+201BA4,.X common,Party_ClearJoinFlag,"D0 = name-slot number. Reads the type byte of NameSlotTable[16*n] and, for type 1/2/4, clears bit 0/1/2 of $FF8639 (party membership flags)."
+201D08,.X common,MsgWin_SelectLayout,"Selects the text-window VRAM layout: if $FF91EC = 0 sets $EBE0/$EBE2 = $A820/$0541, otherwise $9020/$0481 (VRAM write address / first tile used by the sprite and text loaders)."
+201DFC,.X common,Cursor_MoveToAndWait,"Moves the map cursor to tile (D0, D1): writes the target to $EC8A/$EC8E, sets $EC86 and waits until the VBlank cursor stepper (Cursor_AutoMoveStep) and the scroll ($8010/$8014) have finished. Saves/restores $800E and $8030."
+20267C,.X common,Win_ClearMapArea,TRAP #15 $1E (Trap1E_WindowClear) with x=0 y=0 w=32 h=14: blank the whole map window.
+202774,.X common,Msg_AddArgString,"Appends the fixed string selected by D0 (Msg_AppendStringByIndex), stores D0 into format argument slot D3 (Msg_SetArg) and increments D3."
+202780,.X common,Msg_AppendStringByIndex,D0 = 1-8: appends one of eight fixed engine strings ($2027D4 ... $20287C) with Msg_AppendAndFlush. Other values return D0 = $FF.
+202888,.X common,Msg_SetArg,Stores D0.l in format-argument slot D3 (0-7) = $FF90D6 + 4*D3 (the values printed by %D/%E/%F).
+202B9E,.X common,Units_ClearField8FB6,Clears the low word of the 12-entry long array at $FF8FB6 (one per unit).
+202F84,.X common,AI_SortTargetsByDistance,"Builds a list at $FFF876 of (unit, Manhattan distance) pairs for every live unit that is a valid opponent of the current unit (side table $8EF6, state $87B6), sorts it by distance (bubble sort) and returns D0 = the nearest unit."
+203030,.X common,Calc_ManhattanDistance,Writes |D0 - x(A0)| + |D1 - y(A1)| as one byte to (A2)+.
+203050,.X common,Byte_ToAscii3,"D0.b -> three ASCII digits at (A0) (hundreds, tens, units; leading zeros kept)."
+2030AE,.X common,Script_LoadFileFromMsg,"Loads the file whose name the script has just put in the message buffer ($FFE55C) into Word RAM offset $D0400 (= $210400) with TRAP #15 $04, then clears the buffer."
+20319C,.X common,Pic_LoadFile_Pal0,"Script_LoadFileFromMsg, then copies the 16-colour palette at $210400 to $F736 (palette 0, colour 0 forced to 0) and DMAs $2800 words of tiles from $210B20 to VRAM $3020 (TRAP #15 $02)."
+20328A,.X common,Pic_LoadFile_Pal2,As Pic_LoadFile_Pal0 but palette to $F776 and $1400 words of tiles to VRAM $8000.
+2032BA,.X common,Vdp_WriteTilemapRows,"Writes D6+1 rows of 32 name-table words from (A0)+ to VRAM address D1 (row step $80), adding D2 to every word."
+20334A,.X common,Vdp_ResetScroll,"Clears the scroll variables ($8018-$8024, $8032, $8034) and writes 0 to VSRAM and to the horizontal scroll table."
+20349A,.X common,Wait_8VBlanks_X,Eight calls to Wait_VBlank_X (the .X copy of Wait_8Frames).
+2034CC,.X common,Wait_VBlank_X,Sets $800C and waits until the VBlank handler clears it (the .X copy of Wait_VBlank).
+2034D8,.X common,RangeMap_Clear_X,Clears the 64x64 range map at $FFC54A (4096 bytes).
+2034F0,.X common,RangeMap_FillAll_X,Fills the 64x64 range map at $FFC54A with 1 (every cell in range).
+2035CE,.X common,Battle_BuildTurnOrder,"Builds a list at $FFF8B8 of (stat $82(unit), unit) for every live unit, terminated by $FFFF, and sorts it descending (highest value acts first)."
+203632,.X common,Map_ClearCellMarksAtCursor,"Clears the two mark bits (bits 30-31) of map cell ($90B9, $90BD) in the map grid at $210E20 (64 cells per row, 4 bytes per cell)."
+2037DA,.X common,Unit_ShowMoveRange,"Sets the move budget $9548 from the unit's move stat $2C3(A1) (halved when status bit 3 of $303 is set), computes the reachable area (TRAP #15 $0A/$0B, TRAP #14 #1) while preserving the path buffer, then centres the map on the unit (falls into Map_CentreOnCurrentUnit)."
+203872,.X common,Map_CentreOnCurrentUnit,"Clears the range highlight ($EC72, RangeMap_Clear_X) and redraws the map around the current unit (TRAP #15 $1A with its position); entry at $203842 does the redraw only."
+2038A6,.X common,Unit_FollowPath,"Moves the current unit along the route in $954A: first walks the cursor, then the unit, step by step (sound $C2), spending move points (1 per step, +4 rough terrain, +2 zone of control; halved budget when slowed), stopping at blocked/occupied cells. Ends by centring the map on the unit."
+203AB0,.X common,Unit_ClearSlowIfFlag,"If bit 0 of $91F9 is set, clears status bit 3 (slowed) in $303(A0)."
+203AC4,.X common,Unit_WaitArrive_X,Waits until the unit's pixel position ($D40/$D42) equals its tile position x16 (movement animation finished).
+203AFA,.X common,Map_GetTerrainAttr_X,"D0 = x, D1 = y: returns D2 = terrain attribute word from $210420 for the tile in map cell (x, y)."
+203B24,.X common,Map_GetCellFlags_X,"D0 = x, D1 = y: returns D2 = high word of map cell (x, y) (occupancy/zone flags)."
+203B42,.X common,Map_ClearAllMarks,Clears the mark bits 30-31 of all 4096 map cells at $210E20.
+203B60,.X common,Path_GetSearchMargin,Returns D6 = D7 = 1 (half size of the target window used by the path search).
+203BA0,.X common,Script_GetArithOperands,"Commands $0D-$12: A1 = first operand (Script_GetOperandPtr), A2 = second operand (Script_GetOperand2Ptr), D0 = its value."
+203BB0,.X common,Script_GetCompareOperands,"Commands $18-$1B: D1 = first operand value, D0 = second operand value."
+203CA0,.X common,Trap14_Dispatch,"TRAP #14 dispatcher (vector $FFFD6C -> $203CA0): D0 = function, BRA.W table at $203CA8. 0 = rts, 1 = Trap14_01_PathSearch ($203D34), 2 = Trap14_02_PathSearchKeepMap ($203D0A)."
+203CB6,.X common,Path_TryStep_Exact,Path_TryStep copy used by Trap14_01_PathSearch.
+203D34,.X common,Trap14_01_PathSearch,"TRAP #14 function 1: depth-first path search from $9540 with move budget $9548 to the exact target $9546; costs in the range map $C54A, route in $954A. With target (0,0) it simply fills the reachable area."
+203F9E,.X common,Path_TryNeighbours_Exact,Path_TryNeighbours copy used by Trap14_01_PathSearch.
+204006,.X common,Path_TryStep,"Path search: tests one neighbour cell. Rejects impassable terrain (attribute bits 5/4) and occupied cells (bit 6), adds the terrain cost (+1, +2 for bit 7, +3 for attribute bit 3), and if the cell is new or cheaper sets direction bit D5 in D4 and stores the cost."
+204068,.X common,Path_SearchToAdjacent,"Depth-first path search from $9540 with move budget $9548 over the map grid, recording costs in the range map $C54A. Stops when a cell next to the target $9546 is reached (Path_IsNearTarget) and copies the route to $954A ($FF-terminated). Used by the AI to approach an enemy (engine calls $04/$33)."
+2042E6,.X common,Path_IsNearTarget,Z = 0 (D0 = 1) unless the position at (A4) lies in the (2*margin+1)-square around the target $9546.
+20432E,.X common,Path_TryNeighbours,"Calls Path_TryStep for the four neighbours (up 8, right 4, down 2, left 1) of the current search cell."
+204380,.X common,Path_TryStep_Flying,"Path_TryStep variant: when $FA22 is set, terrain bits 5 and 3 are ignored (flying / terrain-free movement)."
+2043F2,.X common,Path_SearchToAdjacent_Flying,Path_SearchToAdjacent using Path_TryStep_Flying (engine calls $47/$51).
+204670,.X common,Path_IsNearTarget_Flying,Copy of Path_IsNearTarget used by the flying search.
+2046B8,.X common,Path_TryNeighbours_Flying,Copy of Path_TryNeighbours using Path_TryStep_Flying.
+FF0316,MSTART,Main_CommandMenuCancel,"Part of the MSTART main loop: battle command cancelled - clears the menu area and the unit's 'active' animation, back to the loop."
+FF0360,MSTART,Cursor_DispatchMode,Loads the cursor tile position ($91C2/$91C6) and jumps through a table on the low nibble of $8838 (cursor/unit facing mode).
+FF039C,MSTART,Map_RunCellEvent,"If the cell under the cursor has an event number in its flags, looks up the script offset in the four 64-entry tables just below the .X program (X_Header - $200/$180/$100/$80) and runs it with Script_VM_Loop."
+FF043C,MSTART,Field_InitDisplay,"Field/map display init: VDP mode words $EC82/$EC84, clears scroll, links the 64-entry sprite list at $8036, places the cursor sprite, resets the sprite loader ($EBDC-$EBE2) and sets the map bounds (TRAP #15 $1C with 16 x 14)."
+FF0D5C,MSTART,Targets_SetAnimActive,"Trap35_ListTargets, then sets the animation state $D80 = 2 for every target."
+FF0D6C,MSTART,Targets_ClearAnim,"Trap35_ListTargets, then clears the animation state $D80 of every target."
+FF0D7C,MSTART,Targets_SetAnimState,Sets $D80 = D7 for every unit in the target list $F948.
+FF0D9C,MSTART,Map_ShowCurrentUnitRange,"Turns on the range highlight ($EC72), refreshes the HUD (TRAP #15 $09) and redraws the map around the current unit."
+FF0DC6,MSTART,Map_ShowCursorRange,Like Map_ShowCurrentUnitRange but centred on the cursor ($91C2/$91C6).
+FF0DEC,MSTART,Trap2E_CursorToCurrentUnit,TRAP #15 $2E: moves the cursor onto the current unit and waits for it to arrive.
+FF0E28,MSTART,Cursor_PickTarget,"Waits for scrolling to stop, then for A/C on a cell that is in range ($C54A) -> D0 = 0, or B -> D0 = -1 (sound $C4)."
+FF0EA6,MSTART,Input_WaitConfirmCancel,Waits for A/C (D0 = 0) or B (D0 = -1).
+FF0EF0,MSTART,Scroll_WaitDone,Waits while the map is scrolling ($8010/$8014).
+FF102A,MSTART,Joy_WaitRelease,Waits until no button is held.
+FF1036,MSTART,Cursor_SetToUnit,Puts the cursor (and the auto-move target) on unit A1's tile.
+FF1058,MSTART,UnitList_NextMarked,Advances A0 to the next marked (bit 7) entry of the unit list $8F36 (wrapping at $FF) and returns its unit pointer in A1.
+FF10E4,MSTART,Joy_DispatchDirection,Jumps through a table on the direction bits (low nibble) of the pad byte $91F2 (cursor movement).
+FF130C,MSTART,Field_StepLeft,Field mode ($91EC = 2): leader x - 1.
+FF131C,MSTART,Field_StepUp,Field mode: leader y - 1.
+FF132C,MSTART,Field_StepRight,Field mode: leader x + 1.
+FF133C,MSTART,Field_StepDown,Field mode: leader y + 1.
+FF134C,MSTART,Field_FaceUp,Field mode: facing $8838 = 0 (up) if D0 = 0.
+FF1362,MSTART,Field_FaceRight,Field mode: facing = 4 (right) if D0 = 0.
+FF137A,MSTART,Field_FaceDown,Field mode: facing = 8 (down) if D0 = 0.
+FF1392,MSTART,Field_FaceLeft,Field mode: facing = 12 (left) if D0 = 0.
+FF13AC,MSTART,Field_FinishStepX,"Field mode: waits for the horizontal scroll, then checks the cell for an event (Map_RunCellEvent)."
+FF13D0,MSTART,Field_FinishStepY,"Field mode: waits for the vertical scroll, then checks the cell for an event."
+FF13F4,MSTART,Field_WaitScroll,Field mode: waits until scrolling has stopped.
+FF140E,MSTART,Traps_InstallVectors,"Points the TRAP #12, #13 and #15 jump vectors ($FFFD62/$FD68/$FD74) at Trap12_VdpLock, Trap13_VdpUnlock and Trap15_Dispatch."
+FF1460,MSTART,Trap0C_Unused,TRAP #15 table entry $0C: BRA to itself (unused - would hang).
+FF1464,MSTART,Trap0D_Unused,TRAP #15 table entry $0D: BRA to itself (unused - would hang).
+FF14F4,MSTART,Trap31_Unused,TRAP #15 table entry $31: BRA to itself (unused - would hang).
+FF14F8,MSTART,Trap32_Unused,TRAP #15 table entry $32: BRA to itself (unused - would hang).
+FF14FC,MSTART,Trap33_Unused,TRAP #15 table entry $33: BRA to itself (unused - would hang).
+FF1538,MSTART,Trap3F_BramCheck,"TRAP #15 $3F: clears $FF1558 (use the Sega CD internal backup RAM via sub-CPU commands), runs Bram_CheckStatus and stores the result (0-4) in $90B6."
+FF1540,MSTART,BramCheck_Cartridge,Alternate entry of Trap3F_BramCheck with $FF1558 = 1 (backup RAM calls go through the main-CPU BURAM vector $FDAE instead of the sub CPU).
+FF155A,MSTART,Trap39_LoadSpriteSetOffset,TRAP #15 $39: sets $FA26 and enters Trap03_LoadSpriteSet after its first instruction (sprite pieces shifted by -8/+8).
+FF1562,MSTART,Trap36_MarkSpellArea,"TRAP #15 $36: looks up the selected action $9288 in the 3-byte table at $FF5E6C (byte 0 = radius, byte 2 -> $FA10 'targets allies') and marks the area with Range_MarkSquare."
+FF1584,MSTART,Trap35_ListTargets,"TRAP #15 $35: collects the units in the marked range (Trap10_CollectUnitsInRange), keeps those accepted by Unit_IsValidTarget, writes them to $F948 ($FFFF-terminated) and the count to $90B6."
+FF1740,MSTART,Trap2C_FileSelect_Save,"TRAP #15 $2C: save-slot menu. Checks backup RAM, reads the save file; prints Str_DataDamaged and waits when every slot reads 'unused', otherwise prints Str_SelectFile, fills the slot labels and runs the 3-entry menu."
+FF1946,MSTART,Bram_Init,"Backup RAM BRMINIT: via sub-CPU command $0B, or BURAM call 0 when $FF1558 is set. Result in $FA2C."
+FF1996,MSTART,Comm_SendAndWait,Comm_RequestAndWaitAck + Comm_WaitDone (send the command already in $A12010 and wait for completion).
+FF19A0,MSTART,Bram_Status,Backup RAM BRMSTAT (free blocks): sub command $0F or BURAM call 1. Results in $FA2C/$FA2E.
+FF19D4,MSTART,Bram_FindSaveFile,"Backup RAM BRMSERCH for 'LODOSS_SAVE': sub command $10 or BURAM call 2. $FA2C = 0 found, 1 not found."
+FF1A2C,MSTART,Bram_ReadSaveFile,"Backup RAM BRMREAD of 'LODOSS_SAVE' into $214E20 (BramImage): sub command $0D or BURAM call 3. $FA2C = 0 ok, 2 error."
+FF1A6A,MSTART,Bram_WriteSaveFile,"Writes 'LODOSS_SAVE' from $214E20 to backup RAM (sub command $0E, or BURAM BRMWRITE + BRMVERIFY). $FA2C = 0 ok / 2 error."
+FF1AE0,MSTART,Trap27_LoadCharacter,"TRAP #15 $27: Char_LoadFromRecord, then Char_ApplyEquipment."
+FF1AEA,MSTART,Trap3E_LoadCharacterNoEquip,TRAP #15 $3E: Char_LoadFromRecord only.
+FF1AF0,MSTART,Char_LoadFromRecord,"Copies the 64-byte character record $938A + 64*($90B6-1) into the current unit's parallel arrays (A1 = $FFE554 unit pointer): stats, LP/MP, status, equipment and the four nibble-packed spell bytes."
+FF1BEE,MSTART,Char_ApplyEquipment,"For each of the 6 equipment slots adds the item's stat bonuses (NameSlotTable bytes +3..+9) to the unit's stats, clamping at 0."
+FF1C7E,MSTART,Word_AddSignedClamp0,"(A4).w += sign-extended D1.b, clamped to 0."
+FF1C8A,MSTART,Byte_SplitNibbles,"Reads (A0)+: D0 = high nibble, D1 = low nibble."
+FF1C96,MSTART,Trap28_StoreCharacterState,"TRAP #15 $28: writes the changeable fields (LP/MP, status, equipment, items) of the current unit back into its 64-byte character record."
+FF1D2C,MSTART,Trap3A_StoreCharacter,TRAP #15 $3A: writes every field of the current unit back into its 64-byte character record (inverse of Char_LoadFromRecord).
+FF1E2A,MSTART,Trap25_DrawPortrait,TRAP #15 $25: Status_DrawPortrait with D0..D4 from $90B6/$90BA/$90BE/$90C2.
+FF1E40,MSTART,Trap22_UpdateSprites,"TRAP #15 $22: rebuilds the unit sprite list (Units_SortByY, Sprites_BuildTable), DMAs it from $FF8036 to the sprite table and waits 4 frames."
+FF1EB4,MSTART,Trap21_FloodFillRange,"TRAP #15 $21: path search from the cursor with budget 127 and no target (fills the range map), after marking occupied cells (Trap0A_MarkUnitZones)."
+FF1EFA,MSTART,Trap1F_Nop,TRAP #15 $1F: does nothing.
+FF1EFE,MSTART,Trap20_Nop,TRAP #15 $20: does nothing.
+FF1F00,MSTART,Color_StepUpToward,Raises each channel of colour D0 by 2 where it is below colour D1.
+FF1F5E,MSTART,Color_StepDownToward,Lowers each channel of colour D0 by 2 where it is above colour D1.
+FF1FC2,MSTART,Trap1C_SetMapBounds,"TRAP #15 $1C: D1 = map width, D2 = map height in tiles -> scroll limits $8028/$802C (x) and $802A/$802E (y)."
+FF1FE8,MSTART,Trap1A_RedrawMapAt,"TRAP #15 $1A: Map_RedrawAt (D1, D2)."
+FF1FF2,MSTART,Trap1D_RedrawMapPlainAt,"TRAP #15 $1D: Map_RedrawPlainAt (D1, D2)."
+FF1FFC,MSTART,Trap1B_Menu,TRAP #15 $1B: Menu_Entry2 with x=D1 y=D2 w=D3 h=D4.
+FF2012,MSTART,Trap19_Menu,TRAP #15 $19: Menu_Entry2 with x=D1 y=D2 w=D3 h=D4 attr=D5; returns the selection in D0.b.
+FF2458,MSTART,BattleMsg_Healed,Battle message 'X and the others recovered' / 'X recovered'. ORIGINAL HAS INLINE SHIFT-JIS IN move.l IMMEDIATES (達は、回復した / は¥…回復した).
+FF2524,MSTART,BattleMsg_Damaged,Battle message 'X and the others each took damage' / 'X took damage'. ORIGINAL HAS INLINE SHIFT-JIS IMMEDIATES (達は、それぞれダメージを受けた).
+FF2598,MSTART,BattleMsg_Failed,Battle message '<name> failed to attack' ($FA10 = 0) / '<name> failed the spell'. INLINE SHIFT-JIS IMMEDIATES (は攻撃に失敗した / は魔法を失敗した). The English patch replaces this routine (B_Fail); the Japanese bytes after $FF25A8 in the patched file are unreachable leftovers.
+FF25E4,MSTART,Msg_ShowBattleText,Shows the composed battle message $EE1C in the 27 x 4 window (text VRAM $1420).
+FF25F4,MSTART,Msg_ShowBattleTextB,Same with text VRAM $B000.
+FF2604,MSTART,Msg_ShowNotEnoughMP,Shows the resident message at $FF261A (Str_NotEnoughMP).
+FF266A,MSTART,Msg_WaitKeyOrTimeout,Waits for a button or 80 frames.
+FF2692,MSTART,Vdp_ApplyScroll,"Writes the scroll position to the VDP: VSRAM = $8034, horizontal scroll = -$8032."
+FF26EA,MSTART,Battle_FaceTarget,"Turns the acting unit ($F968) to face the first target ($F948): facing $602 = 0 up, 4 right, 8 down, 12 left."
+FF2732,MSTART,Battle_DirToTarget,Diagonal direction (1-4) from the actor $F968 to the target $F948 -> $FF27F6 (0 when on the same row or column).
+FF2794,MSTART,Battle_DirToPoint,"Diagonal direction (1-4) from unit $F968 to point ($FA0C, $FA0E) -> $FF27F6."
+FF27F8,MSTART,Battle_GetUnitPtrs,"A0 = unit pointer of the actor $F968, A1 = unit pointer of the first target $F948 (both into the table at $8236)."
+FF2810,MSTART,Battle_CalcSpellResult,"Spell branch of Battle_CalcResult: power $C0(actor) + spell bonus vs. resistance $100(target) (ignored for spells 9, 10, 12, 20), then the spell effect handler."
+FF2878,MSTART,Spell_AddPowerBonus,D0 += signed byte 2 of the action table entry ($FF2A0C + 3*($9288-1)).
+FF28A2,MSTART,Spell_DispatchEffect,Jumps through a table on byte 1 of the action table entry for $9288 (spell effect type).
+FF2A5E,MSTART,Spell_CalcDamage,"Magic damage: D0 = power - target resistance; if <= 0 returns 1-10 at random, otherwise D0 * (91..110) / 100."
+FF2AA8,MSTART,Battle_CalcResult,"Result of the action of unit $F968 against unit D2. Spells ($9288 != 0) go to the block at $FF2810. Physical: Battle_RollHit -> miss (D0 = $20000), critical (Battle_RollCritical, Battle_CalcCriticalDamage) or normal (Battle_CalcPhysicalDamage) for each attack; D0 = (1 if critical) << 16 | damage."
+FF2B0E,MSTART,Battle_RollHit,"Returns D0 = 1 if a d100 roll <= $282(A0)+10 (critical chance), else -1 if a second roll <= $342(A0) (miss), else 0 (normal hit)."
+FF2B48,MSTART,Battle_RollCritical,D0 = 1 if a d100 roll <= 2*$282(A0)+10.
+FF2B76,MSTART,Battle_CalcPhysicalDamage,"Attack $2(A0) (doubled by status bit 1) minus the target's defence $42 (doubled by status bit 0), ticking both buffs; if <= 0 returns 1-5, otherwise D0 * (91..95) / 100."
+FF2BE4,MSTART,Battle_CalcCriticalDamage,"Like Battle_CalcPhysicalDamage but the defence counts only 60%; minimum 2-20, otherwise D0 * (91..110) / 100."
+FF2C62,MSTART,Status_TickAttackBuff,Decrements the attack-up counter (bits 2-3 of $302(A0)); clears status bit 1 of $303 when it runs out.
+FF2C88,MSTART,Status_TickDefenseBuff,Decrements the defence-up counter (bits 0-1 of $302(A0)); clears status bit 0 of $303 when it runs out.
+FF2CAA,MSTART,Rand_Below,D0 = Rand_Next mod D0.
+FF2CC2,MSTART,Rand_Next,"Pseudo-random generator (seed $41C64E6D, state $F93E/$F942); returns D0.w."
+FF2CE8,MSTART,Trap11_MarkTargets,"TRAP #15 $11: marks (bit 7) the units in the list $8F36 that Unit_IsValidTarget accepts, count -> $90B6, first one -> $F948 ($FFFF if none)."
+FF2D4A,MSTART,Unit_IsValidTarget,"D6 = actor, D7 = candidate: D0 = 1 if the candidate is an opponent (different side, not dead, neutral-side rules); the result is inverted when $FA10 is set (spells that target allies)."
+FF2DC2,MSTART,Trap10_CollectUnitsInRange,"TRAP #15 $10: for every marked cell of the range map $C54A, finds the unit standing there (Trap08_FindUnitAtPos); writes the unit numbers to $8F36, sorted and without duplicates, $FF-terminated."
+FF2E96,MSTART,Trap0F_MarkAttackRange,"TRAP #15 $0F: marks the attack range of the current unit: ring 1, or rings 2-3 when weapon flag bit 1 of $403 (bow) is set."
+FF2EC8,MSTART,Range_MarkSquare,Marks rings 2 .. D0+1 around the current unit (spell area).
+FF2EEE,MSTART,Range_MarkAreaAtCursor,"Marks the effect area of radius D0 around the cursor with value 2 (caster cell 0), clearing all other marks."
+FF2F0A,MSTART,Range_MarkAreaAroundCaster,Clears the range map and marks the area of radius D0 around the caster with value 2.
+FF2F2E,MSTART,Range_MarkTargetArea,"Marks the effect area (value 2) of radius D0 around the cursor and the caster's cell, then clears every other mark."
+FF2FA6,MSTART,Range_MarkRing,"Marks the square ring of radius D7 around (D0, D1) with 1 in the range map (radius 0 = the cell itself)."
+FF301A,MSTART,Range_MarkRing2,Like Range_MarkRing but writes 2 and only into empty cells.
+FF30A6,MSTART,RangeMap_Clear,Clears the 64x64 range map at $FFC54A.
+FF30BE,MSTART,RangeMap_FillAll,Fills the range map $C54A with 1.
+FF30D8,MSTART,Trap0E_IsStepBlocked,"TRAP #15 $0E: D4 = 1 if the step from cursor ($EC7C, $EC7E) towards (D1, D2) is blocked (occupied cell bit 14, or terrain bits $3000 unless $FA24 = 2), else 0."
+FF325A,MSTART,Status_TickSlow,Decrements the slow counter (bits 6-7 of $302(A0)); clears status bit 3 of $303(A1) when it runs out.
+FF3280,MSTART,Unit_WaitArrive,Waits until unit A1's pixel position ($D40/$D42) equals its tile position x16.
+FF32B2,MSTART,Map_ClearAllMarks_M,Clears mark bits 30-31 of all map cells (MSTART copy).
+FF32D0,MSTART,Trap0A_MarkUnitZones,TRAP #15 $0A: Map_MarkOccupiedAndZoc with all registers preserved.
+FF32DE,MSTART,Map_MarkOccupiedAndZoc,"For every live unit except the current one, marks its cell occupied (bit 14) and, for opponents, the 8 surrounding cells as zone of control (bit 15)."
+FF3328,MSTART,Map_SetZocBit,"Sets bit 15 (zone of control) of map cell (D0, D1)."
+FF3344,MSTART,Map_MarkUnitCell,"Marks cell (D0, D1) occupied and, if the unit's side (A5) is hostile to D4, its 8 neighbours as zone of control."
+FF33B2,MSTART,Trap0B_Nop,TRAP #15 $0B: does nothing.
+FF33B4,MSTART,Map_MarkBlockedRuns,Scans the map row by row and column by column; next to every blocked cell (occupied or terrain $3000) marks the following free cells with bit 15 (helpers below). Exact purpose unconfirmed.
+FF343A,MSTART,Map_MarkRunDown,"Helper of Map_MarkBlockedRuns: marks free cells below (D0, D1)."
+FF3466,MSTART,Map_MarkRunLeft,Helper of Map_MarkBlockedRuns: marks free cells to the left.
+FF34AA,MSTART,Map_MarkRunDown2,Helper of Map_MarkBlockedRuns.
+FF34DE,MSTART,Map_GetRunMargin,Returns D6 = D7 = 1.
+FF34E4,MSTART,Map_GetTerrainAttr,"D0 = x, D1 = y: D2 = terrain attribute word from $210420 for that map cell."
+FF350E,MSTART,Map_GetCellFlags,"D0 = x, D1 = y: D2 = high word of the map cell (occupancy/zone flags)."
+FF352C,MSTART,Trap09_HudRefresh,TRAP #15 $09: when $91EC = 1 draws the HUD for the unit under the cursor (Hud_DrawMember at $FF3540); $91EC = 2 does nothing.
+FF39D2,MSTART,Div_BySubtraction,"D2 = D0 / D1, D0 = remainder, by repeated subtraction."
+FF3B6A,MSTART,Fmt_PutFullWidthDigit,Writes digit D0.b as a full-width Shift-JIS digit ($824F + n) to (A1)+ and moves the remainder (high word) down.
+FF3B7C,MSTART,Fmt_Div10000,Repeated-subtraction divide of D0 by 10000 (Div_RepeatedSub).
+FF3B8C,MSTART,Fmt_Div100000,Repeated-subtraction divide of D0 by 100000 (Div_RepeatedSub).
+FF3B9C,MSTART,Div_RepeatedSub,D0 / D1 by repeated subtraction: D0 = remainder<<16 | quotient.
+FF3BDE,MSTART,Trap08_FindUnitAtPos,"TRAP #15 $08: D0 = number of the live unit standing at ($EC74, $EC78), or -1."
+FF3C8A,MSTART,Trap01_Vdp_SetCramWrite,TRAP #15 $01: points the VDP at CRAM address D1 for writing.
+FF3CA2,MSTART,Trap02_DmaToVram,TRAP #15 $02: DMA D3 words from D1 (68000 address) to VRAM D2.
+FF3D3E,MSTART,VBlank_Handler,"Level-6 (vertical blank) interrupt handler (vector $FFFD06). Video update unless $800E is set, pad read, random number, sound command, palette-fade callback; clears $800C (Wait_VBlank flag)."
+FF3DAC,MSTART,VBlank_RunFadeStep,"Jumps through a table on $F93C (1 = fade-in step, 2 = fade-out step, 3 = ...), see Palette_FadeOut / Palette_FadeIn."
+FF3DC4,MSTART,Delay_160,Busy wait of 160 NOP loops.
+FF3E16,MSTART,Palette_FadeInStep,"Reads CRAM and moves each of the 64 colours one step towards the target palette $F736, writing the result to $F7B6."
+FF3EF0,MSTART,VBlank_UpdateVideo,"Per-frame video work: colour cycling, scroll registers, sprite-table DMA, unit movement steps, cursor input, map scrolling, cursor auto-move, sprite rebuild."
+FF3F6C,MSTART,VBlank_ColorCycle,"When $91EC = 1, cycles 16 colour entries ($ED9C -> $F7B6) using the phase counter at $FF4052."
+FF4056,MSTART,Map_ScrollStep,Moves the camera ($8018/$801C) one step towards its target ($8020/$8024) and draws the newly exposed row/column of map tiles.
+FF415C,MSTART,Scroll_ClampXAndDraw,Calls the column/row routine (A0) with D2 clamped to 0..$802C.
+FF4180,MSTART,Scroll_ClampYAndDraw,Calls the column/row routine (A0) with D3 clamped to 0..$802E.
+FF41A4,MSTART,Field_TestMoveDir,Field mode: checks the range map around the cursor for the direction in D0 (jump table); outside field mode returns D0-D2 = 1.
+FF4258,MSTART,MapScroll_ColumnDispatch,Map_ScrollStep: jumps on the high word of D4 (horizontal scroll state).
+FF438C,MSTART,MapScroll_RowDispatch,Map_ScrollStep: jumps on the high word of D4 (vertical scroll state).
+FF44AA,MSTART,Cursor_SyncToCamera,Puts the cursor on the tile at the centre of the camera and refreshes the HUD.
+FF44D8,MSTART,Cursor_AutoMoveStep,"While $EC86 is set, presses fake direction bits in $91F2 to walk the cursor towards ($EC88, $EC8C); clears $EC86 on arrival."
+FF450E,MSTART,Cursor_DirX,D2 = 0 / 4 (left) / 8 (right) comparing D0 with the cursor x $EC68.
+FF4526,MSTART,Cursor_DirY,D3 = 0 / 1 (up) / 2 (down) comparing D1 with the cursor y $EC6C.
+FF453E,MSTART,Map_RedrawAt,"Centres the camera on (D0, D1) and redraws the visible 16 x 14 metatiles, highlighting cells marked in the range map when $EC72 is set."
+FF4574,MSTART,Map_RedrawPlainAt,"Centres the camera on (D0, D1) and redraws the visible metatiles on plane B with priority, no highlight."
+FF45A6,MSTART,Trap34_SetCamera,"TRAP #15 $34: Camera_SetCentre with D0 = D1, D1 = D2."
+FF45AA,MSTART,Camera_SetCentre,"Sets camera and scroll position so tile (D0, D1) is centred (clamped to the map bounds) and positions the cursor sprite."
+FF464E,MSTART,Map_DrawMetatile,"Writes the 2x2 tiles of map cell (D0, D1) (metatile definitions at $210620) to plane A, using the highlight palette when the cell is in range."
+FF46CC,MSTART,Map_DrawMetatileHi,"Writes map cell (D0, D1) to plane B with priority and palette 2."
+FF4778,MSTART,Map_DrawColumn,Draws one 15-cell column of metatiles at camera x D2 (scrolling).
+FF47FE,MSTART,Map_DrawRow,Draws one 17-cell row of metatiles at camera y D3 (scrolling).
+FF4884,MSTART,Map_Draw4Across,"Four Map_DrawMetatile calls, x + 1 each."
+FF489E,MSTART,Map_Draw4Down,"Four Map_DrawMetatile calls, y + 1 each."
+FF48B8,MSTART,Trap3B_PlayMusic,TRAP #15 $3B: sub-CPU command $02 - play CD audio track D1 (repeating).
+FF48D0,MSTART,Trap3D_FadeOutMusic,TRAP #15 $3D: sub-CPU command $26 - fade the CD audio out.
+FF48E2,MSTART,Comm_Cmd25_PlayMagicAnim,Sub-CPU command $25 with D0: run spell animation D0 from MAGIC.TSK.
+FF48FA,MSTART,Trap15_PlayMusicOnce,TRAP #15 $15: sub-CPU command $1F - play CD audio track D1 once.
+FF4912,MSTART,Comm_Cmd20_FlushCache,Sub-CPU command $20 with parameter D1: clears the file cache; the sub CPU stores D1 at $11A91.
+FF4EB6,MSTART,Comm_Cmd21_DrawBattleScene,Sub-CPU command $21: render the battle close-up from the 35-cell grid at Word RAM $21FC00.
+FF4EC8,MSTART,Comm_Cmd04_SwapWordRam,Sub-CPU command $04: hand the Word RAM bank back to the main CPU (bank swap).
+FF4EDA,MSTART,Comm_Cmd22_LoadFacePic,Sub-CPU command $22: load FACE.PIC into Word RAM $D8000.
+FF4EEC,MSTART,Trap3C_LoadMagicTask,TRAP #15 $3C: sub-CPU command $24 - load MAGIC.TSK into sub PRG-RAM $40000.
+FF55B0,MSTART,Trap2A_UseItem,TRAP #15 $2A: item $90BE-10: checks the class-use bit for $8835 in NameSlotTable and jumps on the item type; returns 7 in $90BA when it cannot be used.
+FF5788,MSTART,StatusCur_Blink,Status-screen cursor: advances the blink counter D5 and draws the cursor arrow ($E79D) or a blank ($E780).
+FF57B0,MSTART,StatusCur_PutCell,"Writes name-table word D2 at tile (D0, D1) of plane A."
+FF57CE,MSTART,StatusCur_Erase,Blanks the cursor cell and resets the blink counter.
+FF57E0,MSTART,StatusCur_PutMark,Writes tile $E7BC (selection mark) at the cursor cell.
+FF57EA,MSTART,StatusCur_PutArrow,Writes the cursor arrow $E79D at the cursor cell.
+FF57F4,MSTART,Trap29_StatusSelect,TRAP #15 $29: loads the character (Trap27_LoadCharacter) and lets the player pick an equipment/item slot on the status screen (StatusScreen_SelectSlot); $FF in $90BA when cancelled.
+FF5820,MSTART,StatusScreen_SelectSlot,"Cursor loop over the 2 x 4 slot grid of the status screen (rows 16-19, columns 2 / 16) with cursor sounds; returns the slot 1-8 in $90BA and the item in $90BE-$90C5, or -1."
+FF59CE,MSTART,Joy_ClearIfLocked,Clears the pad bytes $91F2 when input is locked ($91EE).
+FF59DC,MSTART,CursorList_Select,"Vertical cursor over D3 rows starting at row D1, column D0 (wraps); returns the index or -1 (B)."
+FF5A8E,MSTART,PlaneA_Clear,Fills the first 2048 name-table words (plane A at VRAM $0000) with the blank tile $0180.
+FF5BD2,MSTART,Nibble_ToLevelA,"Maps D7 (0-15) to 0,2,3,4,4,5,5,5,6,6,6,6,7,7,7,7 (logarithmic gauge level)."
+FF5C1C,MSTART,Nibble_ToLevelB,Second nibble-to-level table (jump table on D7).
+FF5C66,MSTART,Nibble_ToLevelC,Third nibble-to-level table (jump table on D7).
+FF5CB0,MSTART,Nibble_ToLevelD,Fourth nibble-to-level table (jump table on D7).
+FF5F80,MSTART,Trap23_SaveAndClearScreen,"TRAP #15 $23: saves VRAM to Word RAM, fades out, clears VRAM/planes/scroll and loads the palette $F796."
+FF6030,MSTART,Trap24_RestoreScreen,"TRAP #15 $24: restores VRAM from Word RAM, re-applies the scroll and fades in."
+FF604A,MSTART,Vram_SaveToWordRam,Copies all 64 KB of VRAM to Word RAM $200000 (data bank selected first).
+FF6072,MSTART,Vram_RestoreFromWordRam,Copies 64 KB from Word RAM $200000 back to VRAM.
+FF609C,MSTART,Trap04_LoadFile,TRAP #15 $04: load the file named at (A1) (11 characters; a leading space = no file) into Word RAM offset D1 with sub-CPU command $01 (through the sub CPU's file cache; LZSS files are decompressed). Retries while busy; hangs on a read error.
+FF60A4,MSTART,Trap04_LoadFile_Send,Retry entry of Trap04_LoadFile (after the 'no file' test).
+FF60EE,MSTART,Trap13_FlushFileCache,TRAP #15 $13: sub-CPU command $0A - clear the sub CPU's file cache.
+FF6100,MSTART,Trap14_LoadFileZ,TRAP #15 $14: load the zero-terminated file name at (A1) to offset D1 with sub-CPU command $07.
+FF613E,MSTART,Trap05_LoadFileToSub,TRAP #15 $05: load the file named at (A1) with sub-CPU command $08 (destination address D1 in the sub CPU's memory).
+FF6188,MSTART,Comm_CopyFileName,Copies an 11-character file name from (A1) to (A0) and zero-terminates it.
+FF6194,MSTART,Comm_Cmd09_WordRamMode,Sub-CPU command $09 with parameter D1 (non-zero: the sub CPU sets RET in $FF8003 - Word RAM mode handshake).
+FF61FE,MSTART,Joy_ReadPadId,Reads the controller ID of port (A0) (TH toggling); $0D = standard pad.
+FF622E,MSTART,Joy_ReadPad1,Reads pad 1 into $91F2 (held) / $91F3 (newly pressed) and checks the soft-reset combination (A+B+C+Start) -> System_SoftReset.
+FF62A0,MSTART,Joy_ReadPad1Raw,Same pad read into $F734 (used while input is locked).
+FF62AC,MSTART,Joy_Update,Reads the pad (if a standard pad is connected and input is not locked) and produces the auto-repeat byte $8000.
+FF6306,MSTART,Color_Brighten,Raises each channel of colour D0 by 2 towards $EEE (one fade step).
+FF6362,MSTART,Trap03_LoadSpriteSet,"TRAP #15 $03: loads a sprite file into Word RAM, builds the frame table at $20A000 + $400*$EBDE (piece offsets and attributes), loads its palette and uploads the tiles to VRAM at $EBE0."
+FF64E2,MSTART,SpriteSet_LoadSimple,"Trap03_LoadSpriteSet path for $91EC = 0: palette to $F756, frame table and tiles without the field-mode extras."
+FF65AA,MSTART,Sprites_BuildTable,"Builds the hardware sprite list at $8056 from the visible units (Y-sorted list $EFA2), their frame tables at $20A000 and facing/animation phase."
+FF6708,MSTART,Units_StepMoveAnim,Moves every unit's pixel position ($8F76) 2 px towards its tile position and sets the walking direction.
+FF6792,MSTART,Units_SortByY,"Builds the list $EFA2 of live units (y, index) and sorts it by y (draw order)."
+FF6814,MSTART,Plane_ClearAttrBits,Clears the priority and palette bits of the 2048 name-table words at VRAM $2000.
+FF6D58,MSTART,Battle_BuildSceneGrid,"Fills the 48-byte battle-scene grid at Word RAM $21FC00 with the units around the actor/target (spell area or melee pair), converts them to sprite ids and sends sub-CPU command $21."
+FF6E22,MSTART,Battle_PickFrontTarget,"From the target list $F948, picks the target with the greatest y; returns its position in D0/D1 and copies its name to the message buffer."
+FF6E7E,MSTART,WordRam_SelectDataBank,Swaps Word RAM banks (command $04) until the bank without the 'INTR' .X tag at $201008 is mapped.
+FF6E90,MSTART,WordRam_SelectProgramBank,Swaps Word RAM banks until the bank holding the .X program ('INTR' at $201008) is mapped.
+FF6EA2,MSTART,BattleGrid_ToSpriteIds,"Converts each unit entry of the battle grid to its sprite id (graphics $443 * 4 + facing), or -1 for units on the actor's side that are not shown."
+FF6EE2,MSTART,Battle_HideIfSameSide,Sets D1 = -1 when unit A3 should not appear in the close-up (side flag $CC2 compared with the actor's).
+FF6F04,MSTART,BattleGrid_FillArea,"Fills a D7 x D6 block of the battle grid around (D0, D1) with the units found there."
+FF6F40,MSTART,BattleGrid_FillDiagA,"BattleGrid_FillArea variant (diagonal layout, facing table $FF7138)."
+FF6F7C,MSTART,BattleGrid_FillDiagB,"BattleGrid_FillArea variant (diagonal layout, facing table $FF713C)."
+FF6FF4,MSTART,BattleGrid_PlaceUnit,Writes the unit found at the current cell (once only) to the grid at (A0) with its facing offset.
+FF7040,MSTART,BattleGrid_PlaceUnitA,BattleGrid_PlaceUnit variant using facing table $FF7138.
+FF7088,MSTART,BattleGrid_PlaceUnitB,BattleGrid_PlaceUnit variant using facing table $FF713C.
+FF70D2,MSTART,BattleGrid_PlaceUnitC,BattleGrid_PlaceUnit variant using facing table $FF7140.
+FF711C,MSTART,BattleGrid_AddFacing,(A0)+ += facing table byte (A1)[facing/4] of unit D4.
+FF7146,MSTART,Sprite_SetCursor,Positions the cursor sprite (sprite entry $803E) from the two stack words (negative = keep) plus the shake offset $F726/$F728.
+FF7256,MSTART,Spell_SetSoundEffect,"Sets the sound request $FA28 for spell $9288 (table of move.b #id,(a0))."
+FF734C,MSTART,Sprites_WriteList,"Writes a sprite list (A2: y, flags, tile, x; $FFFFFFFF end) to the VDP sprite table at $D000, splitting wide/flipped pieces."
+FF74A0,MSTART,Battle_ScreenEffect,"D7: 0 none, 1 palette flash down, 2 flash up (white), 3 VSRAM shake offset, 4 reset VSRAM."
+FF7512,MSTART,Palette_FlashUpStep,Moves the colours selected by mask table $95CA one step towards D2 ($EEE) in CRAM.
+FF754A,MSTART,Palette_FlashDownStep,Moves the masked colours one step down towards D2.
+FF757A,MSTART,Vdp_SetCramWriteAddr,Points the VDP at CRAM address D1 for writing.
+FF7596,MSTART,BattleScene_Open,"Battle close-up start: saves VRAM to Word RAM, loads the background file named at $FA12 to $21AE20, sets its palette, draws the background and uploads the unit graphics from $230000."
+FF773E,MSTART,Spell_NameToMsg,Converts the name of spell $9288 (Tbl_SpellNames) to Shift-JIS for the battle message.
+FF7754,MSTART,BattleScene_Close,"Battle close-up end: restores VRAM, sprites and palette and redraws the map around the current unit."
+FF7800,MSTART,Palette_FadeOut,"Eight fade-out steps (VBlank callback $F93C = 2, then 3)."
+FF782C,MSTART,Palette_FadeIn,"Eight fade-in steps (VBlank callback $F93C = 1, then 3)."
+FF7858,MSTART,Vdp_SetCramReadAddr,Points the VDP at CRAM address D1 for reading.
+FF7870,MSTART,Bram_CheckStatus,"Bram_Init, Bram_FindSaveFile, Bram_Status: D0 = 0 save present, 1 not formatted, 2 no save and fewer than $40 free blocks, 3 no save but room, 4 other error."
+FF78DA,MSTART,System_SoftReset,"Reset handler (vector $FFFD00, also the A+B+C+Start combination): resets the stack and VBlank vector, Word RAM mode, sends sub-CPU command $27 (reload MSTART.BIN) and jumps to $200000."
+FF794C,MSTART,WordRam_ClearBothBanks,"Clears Word RAM $200000-$21FFFF and swaps banks, four times."
+FF795C,MSTART,WordRam_ClearAndSwap,Clears Word RAM $200000-$21FFFF and swaps banks (command $04).
+FF7972,MSTART,Trap2F_PlayMovie,"TRAP #15 $2F: full-screen movie: fades music, sets up the screen, starts streaming (sub-CPU command $23) and DMAs each frame from Word RAM $215800 until the end marker or Start."
+FF7B46,MSTART,Vdp_SetMovieMode,$EC82/$EC84 = $8134/$8124 (VDP register 1 values used during the movie).
+FF7B54,MSTART,Vdp_SetNormalMode,$EC82/$EC84 = $8174/$8164 (normal VDP register 1 values).
+FF7BEA,MSTART,Movie_InitScreen,"Clears scroll and planes, makes a blank tile, and fills two 31 x 20 tile grids for the double-buffered movie frames."
+FF7CAE,MSTART,Movie_FillGrid,"Fills a 31 x 20 area of planes A/B starting at tile column D0, row D1 with consecutive tiles from D2."
+FF7CCA,MSTART,Movie_PutCell,"Writes D2 at tile (D0, D1) of plane A and tile $7FF at the same place on plane B."
+FF7CFC,MSTART,Comm_Cmd23_StartMovie,Sub-CPU command $23 with the 11-character file name at (A1).
+FF7D20,MSTART,Comm_CopyFileName_B,Copy of Comm_CopyFileName.
+FF7D3E,MSTART,Palette_LoadDefault,Copies the default 16-colour palette at $FF7D52 to $F796.
+FF7D72,MSTART,System_Init,"Start-up: resets the sub CPU (command $FF), initialises VDP and I/O, sets the VBlank vector, clears the comm registers, sends command $0A, clears main RAM $FF8000-$FFFA34 and loads the default palette."
+FF7DCE,MSTART,Vdp_Init,"Waits for DMA, loads the VDP registers from $FF7E88, clears CRAM/VSRAM/VRAM and the planes (Vdp_InitRegsAndClear), initialises the I/O ports."
+FF7DEA,MSTART,Vdp_InitRegsAndClear,"Writes 19 VDP register words from (A2), clears CRAM, VSRAM and VRAM, fills planes A/B with blank tiles."
+FF7E72,MSTART,Io_InitPorts,Sets the control ports of pads 1/2 and the expansion port to $40.
+FF7EE0,MSTART,Font_LoadSystemGraphics,Loads SYSPCG.ARC (128 longs to VRAM $1200) and SYSFONT.ARC (992 longs to VRAM $F000) through Word RAM.
+FF7F42,MSTART,Vdp_CopyLongsToVram,Copies D0+1 longs from (A0)+ to VRAM address D1.
+FF7F7C,MSTART,Sound_SendCommand,"If a sound request is pending in $FA28, writes it to the Z80 sound driver ($A01C0A) under bus request and clears it."
+FF7F9C,MSTART,Z80_RequestBus,Requests the Z80 bus and waits until it is granted.
+FF7FB8,MSTART,Z80_ReleaseBus,Releases the Z80 bus.

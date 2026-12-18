@@ -1,0 +1,297 @@
+FF49A6  61 00 00 82                      bsr.w   ExpandCodes             ;     d2 column, d3 row, d4 colour.  Out: d1 = next free tile address
+FF49AA  70 00                            moveq   #0,d0                   ; d0 = 0: draw
+FF49AC  48 e7 3f 7e                      movem.l d2-d7/a1-a6,-(a7)
+FF49B0  3f 00                            move.w  d0,-(a7)                ; mode: 0 draw, 4 measure only
+FF49B2  31 c2 f9 88                      move.w  d2,$F988.w              ; start column
+FF49B6  3a 01                            move.w  d1,d5                   ; d5 = VRAM address of the current line's first tile
+FF49B8  7c 00                            moveq   #0,d6                   ; d6 = tile columns used on the current line
+FF49BA  7e 03                            moveq   #3,d7                   ; d7 = flags for the next command (new message + new line)
+FF49BC  74 00                            moveq   #0,d2                   ; d2 = characters drawn since the last typewriter pause
+FF49BE  70 00                    .next:  moveq   #0,d0
+FF49C0  10 18                            move.b  (a0)+,d0
+FF49C2  67 58                            beq.s   .done
+FF49C4  0c 00 00 0a                      cmpi.b  #$0A,d0
+FF49C8  67 3c                            beq.s   .nl
+FF49CA  0c 00 00 81                      cmpi.b  #$81,d0
+FF49CE  66 0c                            bne.s   .plain
+FF49D0  10 18                            move.b  (a0)+,d0                ; $81 xx: two-byte control, $81 $8F = new line
+FF49D2  67 48                            beq.s   .done
+FF49D4  0c 00 00 8f                      cmpi.b  #$8F,d0
+FF49D8  67 2c                            beq.s   .nl
+FF49DA  60 e2                            bra.s   .next
+FF49DC  0c 00 00 1f              .plain: cmpi.b  #$1F,d0                 ; padding
+FF49E0  67 dc                            beq.s   .next
+FF49E2  0c 00 00 04                      cmpi.b  #$04,d0                 ; $01-$04 left over (not expanded): ignore
+FF49E6  63 d6                            bls.s   .next
+FF49E8  8e 57                    .send:  or.w    (a7),d7                 ; add the measure flag
+FF49EA  61 00 03 4e                      bsr.w   PrintCmd                ; returns the status bits in d1
+FF49EE  7e 00                            moveq   #0,d7
+FF49F0  08 01 00 01                      btst    #1,d1
+FF49F4  66 0a                            bne.s   .wrap
+FF49F6  08 01 00 00                      btst    #0,d1
+FF49FA  67 c2                            beq.s   .next
+FF49FC  70 00                            moveq   #0,d0                   ; the sub CPU has more to do: continue
+FF49FE  60 e8                            bra.s   .send
+FF4A00  61 0c                    .wrap:  bsr.s   .adv
+FF4A02  70 00                            moveq   #0,d0
+FF4A04  60 e2                            bra.s   .send
+FF4A06  4a 46                    .nl:    tst.w   d6                      ; nothing on this line yet: ignore (as the original printer)
+FF4A08  67 b4                            beq.s   .next
+FF4A0A  61 02                            bsr.s   .adv
+FF4A0C  60 b0                            bra.s   .next
+FF4A0E  32 06                    .adv:   move.w  d6,d1                   ; next line: tiles continue after the columns used
+FF4A10  ed 49                            lsl.w   #6,d1
+FF4A12  da 41                            add.w   d1,d5
+FF4A14  7c 00                            moveq   #0,d6
+FF4A16  54 43                            addq.w  #2,d3
+FF4A18  7e 01                            moveq   #1,d7
+FF4A1A  4e 75                            rts
+FF4A1C  32 06                    .done:  move.w  d6,d1
+FF4A1E  ed 49                            lsl.w   #6,d1
+FF4A20  d2 45                            add.w   d5,d1                   ; d1 = first free tile after the text
+FF4A22  54 8f                            addq.l  #2,a7
+FF4A24  4c df 7e fc                      movem.l (a7)+,d2-d7/a1-a6
+FF4A28  4e 75                            rts
+FF4A2A  48 e7 ff 7e                      movem.l d0-d7/a1-a6,-(a7)
+FF4A2E  43 f8 ee 82                      lea     $EE82.w,a1
+FF4A32  45 f8 90 d6                      lea     $90D6.w,a2              ; argument array
+FF4A36  10 18                    .l:     move.b  (a0)+,d0
+FF4A38  67 58                            beq.s   .end
+FF4A3A  0c 00 00 81                      cmpi.b  #$81,d0                 ; keep two-byte controls together
+FF4A3E  66 08                            bne.s   .c
+FF4A40  12 c0                            move.b  d0,(a1)+
+FF4A42  10 18                            move.b  (a0)+,d0
+FF4A44  67 4c                            beq.s   .end
+FF4A46  60 26                            bra.s   .copy
+FF4A48  0c 00 00 04              .c:     cmpi.b  #$04,d0
+FF4A4C  62 20                            bhi.s   .copy
+FF4A4E  0c 00 00 01                      cmpi.b  #$01,d0
+FF4A52  67 1e                            beq.s   .name
+FF4A54  0c 00 00 02                      cmpi.b  #$02,d0
+FF4A58  66 04                            bne.s   .ef
+FF4A5A  20 1a                            move.l  (a2)+,d0                ; %D: next argument
+FF4A5C  60 0a                            bra.s   .num
+FF4A5E  57 00                    .ef:    subq.b  #3,d0                   ; %E -> 0, %F -> 1
+FF4A60  48 80                            ext.w   d0
+FF4A62  e5 48                            lsl.w   #2,d0
+FF4A64  20 32 00 04                      move.l  4(a2,d0.w),d0
+FF4A68  61 00 f0 4e              .num:   bsr.w   Format_Number           ; ASCII digits at (a1)+
+FF4A6C  60 c8                            bra.s   .l
+FF4A6E  12 c0                    .copy:  move.b  d0,(a1)+
+FF4A70  60 c4                            bra.s   .l
+FF4A72  20 1a                    .name:  move.l  (a2)+,d0                ; %S: pool string
+FF4A74  d0 40                            add.w   d0,d0
+FF4A76  47 f9 00 20 e0 00                lea     $20E000,a3
+FF4A7C  30 33 00 00                      move.w  0(a3,d0.w),d0
+FF4A80  47 f9 00 20 e4 00                lea     $20E400,a3
+FF4A86  47 f3 00 00                      lea     0(a3,d0.w),a3
+FF4A8A  10 1b                    .s:     move.b  (a3)+,d0
+FF4A8C  67 a8                            beq.s   .l
+FF4A8E  12 c0                            move.b  d0,(a1)+
+FF4A90  60 f8                            bra.s   .s
+FF4A92  42 19                    .end:   clr.b   (a1)+
+FF4A94  42 11                            clr.b   (a1)
+FF4A96  4c df 7e ff                      movem.l (a7)+,d0-d7/a1-a6
+FF4A9A  41 f8 ee 82                      lea     $EE82.w,a0
+FF4A9E  4e 75                            rts
+FF4D26  48 e7 bf fe                      movem.l d0/d2-d7/a0-a6,-(a7)
+FF4D2A  61 00 fc fe                      bsr.w   ExpandCodes
+FF4D2E  70 04                            moveq   #4,d0
+FF4D30  61 00 fc 7a                      bsr.w   PrintCore
+FF4D34  4c df 7f fd                      movem.l (a7)+,d0/d2-d7/a0-a6
+FF4D38  4e 75                            rts
+FF4D3A  48 e7 99 c0                      movem.l d0/d3-d4/d7/a0-a1,-(a7)
+FF4D3E  43 f9 00 a1 20 00                lea     $A12000,a1
+FF4D44  33 40 00 12                      move.w  d0,$12(a1)
+FF4D48  33 47 00 14                      move.w  d7,$14(a1)
+FF4D4C  33 44 00 16                      move.w  d4,$16(a1)
+FF4D50  13 7c 00 06 00 10                move.b  #6,$10(a1)
+FF4D56  61 00 fb d2                      bsr.w   Comm_RequestAndWaitAck
+FF4D5A  61 00 fb ea                      bsr.w   Comm_WaitDone
+FF4D5E  3f 29 00 26                      move.w  $26(a1),-(a7)           ; status
+FF4D62  30 29 00 24                      move.w  $24(a1),d0              ; first column (high byte), number of columns (low byte)
+FF4D66  08 07 00 02                      btst    #2,d7
+FF4D6A  66 0c                            bne.s   .noup                   ; measuring: columns are only counted
+FF4D6C  72 00                            moveq   #0,d1
+FF4D6E  12 00                            move.b  d0,d1
+FF4D70  67 16                            beq.s   .cnt
+FF4D72  e0 48                            lsr.w   #8,d0
+FF4D74  61 54                            bsr.s   Upload
+FF4D76  60 10                            bra.s   .cnt
+FF4D78  72 00                    .noup:  moveq   #0,d1
+FF4D7A  12 00                            move.b  d0,d1
+FF4D7C  67 0a                            beq.s   .cnt
+FF4D7E  e0 48                            lsr.w   #8,d0
+FF4D80  d2 40                            add.w   d0,d1
+FF4D82  b2 46                            cmp.w   d6,d1
+FF4D84  63 02                            bls.s   .cnt
+FF4D86  3c 01                            move.w  d1,d6
+FF4D88  32 1f                    .cnt:   move.w  (a7)+,d1
+FF4D8A  08 07 00 02                      btst    #2,d7
+FF4D8E  66 12                            bne.s   .r
+FF4D90  08 01 00 02                      btst    #2,d1                   ; a character was drawn: typewriter pacing every 2 characters
+FF4D94  67 0c                            beq.s   .r
+FF4D96  52 42                            addq.w  #1,d2
+FF4D98  0c 42 00 02                      cmpi.w  #2,d2
+FF4D9C  65 04                            bcs.s   .r
+FF4D9E  74 00                            moveq   #0,d2
+FF4DA0  61 06                            bsr.s   Print_Delay
+FF4DA2  4c df 03 99              .r:     movem.l (a7)+,d0/d3-d4/d7/a0-a1
+FF4DA6  4e 75                            rts
+FF4DA8  4a 38 f7 32                      tst.b   $F732.w
+FF4DAC  67 1a                            beq.s   .r
+FF4DAE  4a 38 f7 34                      tst.b   $F734.w
+FF4DB2  66 0c                            bne.s   .f
+FF4DB4  61 00 14 3c                      bsr.w   Wait_VBlank
+FF4DB8  61 00 14 38                      bsr.w   Wait_VBlank
+FF4DBC  61 00 14 34                      bsr.w   Wait_VBlank
+FF4DC0  61 00 14 30              .f:     bsr.w   Wait_VBlank
+FF4DC4  61 00 14 2c                      bsr.w   Wait_VBlank
+FF4DC8  4e 75                    .r:     rts
+FF4DCA  48 e7 f8 c0              Upload: movem.l d0-d4/a0-a1,-(a7)
+FF4DCE  34 00                            move.w  d0,d2                   ; d2 = first column
+FF4DD0  38 01                            move.w  d1,d4                   ; d4 = number of columns
+FF4DD2  d2 42                            add.w   d2,d1
+FF4DD4  b2 46                            cmp.w   d6,d1
+FF4DD6  63 02                            bls.s   .u1
+FF4DD8  3c 01                            move.w  d1,d6                   ; columns used on this line
+FF4DDA  32 02                    .u1:    move.w  d2,d1
+FF4DDC  ed 49                            lsl.w   #6,d1
+FF4DDE  d2 45                            add.w   d5,d1                   ; VRAM address of the first tile
+FF4DE0  3f 01                            move.w  d1,-(a7)
+FF4DE2  61 00 ee 86                      bsr.w   Vdp_SetWriteAddr
+FF4DE6  41 f9 00 20 00 00                lea     $200000,a0
+FF4DEC  43 f9 00 c0 00 00                lea     $C00000,a1
+FF4DF2  30 04                            move.w  d4,d0
+FF4DF4  e9 48                            lsl.w   #4,d0
+FF4DF6  53 40                            subq.w  #1,d0
+FF4DF8  22 98                    .cp:    move.l  (a0)+,(a1)
+FF4DFA  51 c8 ff fc                      dbf     d0,.cp
+FF4DFE  32 03                            move.w  d3,d1                   ; name-table address = (row*64 + start column + column) * 2
+FF4E00  ed 49                            lsl.w   #6,d1
+FF4E02  d2 78 f9 88                      add.w   $F988.w,d1
+FF4E06  d2 42                            add.w   d2,d1
+FF4E08  d2 41                            add.w   d1,d1
+FF4E0A  34 1f                            move.w  (a7)+,d2
+FF4E0C  ea 4a                            lsr.w   #5,d2
+FF4E0E  00 42 e0 00                      ori.w   #$E000,d2               ; tile number, priority, palette 3 (as the original)
+FF4E12  61 0e                            bsr.s   .row                    ; top row: even tiles
+FF4E14  06 41 00 80                      addi.w  #$80,d1
+FF4E18  52 42                            addq.w  #1,d2                   ; bottom row: odd tiles
+FF4E1A  61 06                            bsr.s   .row
+FF4E1C  4c df 03 1f                      movem.l (a7)+,d0-d4/a0-a1
+FF4E20  4e 75                            rts
+FF4E22  61 00 ee 46              .row:   bsr.w   Vdp_SetWriteAddr
+FF4E26  30 04                            move.w  d4,d0
+FF4E28  53 40                            subq.w  #1,d0
+FF4E2A  3f 02                            move.w  d2,-(a7)
+FF4E2C  32 82                    .c:     move.w  d2,(a1)
+FF4E2E  54 42                            addq.w  #2,d2
+FF4E30  51 c8 ff fa                      dbf     d0,.c
+FF4E34  34 1f                            move.w  (a7)+,d2
+FF4E36  4e 75                            rts
+FF4ABE  48 e7 c0 e0                      movem.l a2/a1/a0/d1/d0,-(a7)
+FF4AC2  45 f8 ef 82                      lea     $EF82.w,a2
+FF4AC6  22 4a                            movea.l a2,a1                   ; a1 = end of the text without trailing spaces
+FF4AC8  72 16                            moveq   #22,d1                  ; at most 23 characters
+FF4ACA  10 18                    .l:     move.b  (a0)+,d0
+FF4ACC  67 0e                            beq.s   .e
+FF4ACE  14 c0                            move.b  d0,(a2)+
+FF4AD0  0c 00 00 20                      cmpi.b  #$20,d0
+FF4AD4  67 02                            beq.s   .sp
+FF4AD6  22 4a                            movea.l a2,a1
+FF4AD8  51 c9 ff f0              .sp:    dbf     d1,.l
+FF4ADC  42 11                    .e:     clr.b   (a1)
+FF4ADE  4c df 07 03                      movem.l (a7)+,d0-d1/a0-a2
+FF4AE2  4e 75                            rts
+FF3AF4  54 89                            addq.l  #2,a1                   ; right-aligned entry: skip 2 characters (was 2 words)
+FF3AFA  52 89                            addq.l  #1,a1                   ; skip 1 character
+FF3B6A  06 00 00 30                      addi.b  #$30,d0                 ; digit -> "0".."9"
+FF3B6E  12 c0                            move.b  d0,(a1)+
+FF3B70  4e 71                            nop
+FF3B72  4e 71                            nop
+FF26D0  12 d8                            move.b  (a0)+,(a1)+             ; T_Copy: copy a0 to a1, a1 left on the terminator
+FF26D2  66 fc                            bne.s   T_Copy
+FF26D4  53 89                            subq.l  #1,a1
+FF26D6  4e 75                            rts
+FF26D8  4a 11                    .app:   tst.b   (a1)                    ; T_Append ($FF26D8): find the end of a1, then copy
+FF26DA  67 04                            beq.s   .a2
+FF26DC  52 89                            addq.l  #1,a1
+FF26DE  60 f8                            bra.s   .app
+FF26E0  12 d8                    .a2:    move.b  (a0)+,(a1)+
+FF26E2  66 fc                            bne.s   .a2
+FF26E4  53 89                            subq.l  #1,a1
+FF26E6  4e 75                            rts
+FF2458  61 34                    B_Heal: bsr.s   B_Prefix
+FF245A  4a 38 ed dc                      tst.b   $EDDC.w
+FF245E  67 2c                            beq.s   B_Ret
+FF2460  41 f8 ed dc                      lea     $EDDC.w,a0
+FF2464  61 1e                            bsr.s   B_Add
+FF2466  0c 78 00 01 fa 32                cmpi.w  #1,$FA32.w
+FF246C  67 06                            beq.s   .one
+FF246E  41 fa 00 ce                      lea     S_HealAll(pc),a0
+FF2472  60 10                            bra.s   B_Add
+FF2474  41 fa 00 b8              .one:   lea     S_Recovers(pc),a0
+FF2478  61 0a                            bsr.s   B_Add
+FF247A  41 f8 ed fc                      lea     $EDFC.w,a0
+FF247E  61 04                            bsr.s   B_Add
+FF2480  41 fa 00 b7                      lea     S_LP(pc),a0
+FF2484  43 f8 ee 1c              B_Add:  lea     $EE1C.w,a1
+FF2488  60 00 02 4e                      bra.w   T_Append
+FF248C  4e 75                    B_Ret:  rts
+FF248E  41 f8 ed bc                      lea     $EDBC.w,a0
+FF2492  43 f8 ee 1c                      lea     $EE1C.w,a1
+FF2496  61 00 02 38                      bsr.w   T_Copy
+FF249A  4a 78 92 88                      tst.w   $9288.w
+FF249E  66 06                            bne.s   .sp
+FF24A0  41 fa 00 76                      lea     S_Attacks(pc),a0
+FF24A4  60 de                            bra.s   B_Add
+FF24A6  41 fa 00 7b              .sp:    lea     S_Casts(pc),a0
+FF24AA  61 d8                            bsr.s   B_Add
+FF24AC  61 00 52 90                      bsr.w   SpellName
+FF24B0  41 f8 ef 82                      lea     $EF82.w,a0
+FF24B4  61 ce                            bsr.s   B_Add
+FF24B6  41 fa 00 73                      lea     S_Bang(pc),a0
+FF24BA  60 c8                            bra.s   B_Add
+FF24BC  61 00 ff d0                      bsr.w   B_Prefix
+FF24C0  4a 38 ed dc                      tst.b   $EDDC.w
+FF24C4  67 00 ff c6                      beq.w   B_Ret
+FF24C8  41 f8 ed dc                      lea     $EDDC.w,a0
+FF24CC  61 00 ff b6                      bsr.w   B_Add
+FF24D0  0c 78 00 01 fa 32                cmpi.w  #1,$FA32.w
+FF24D6  67 08                            beq.s   .one
+FF24D8  41 fa 00 8e                      lea     S_HurtAll(pc),a0
+FF24DC  60 00 ff a6                      bra.w   B_Add
+FF24E0  41 fa 00 75              .one:   lea     S_Takes(pc),a0
+FF24E4  61 00 ff 9e                      bsr.w   B_Add
+FF24E8  41 f8 ed fc                      lea     $EDFC.w,a0
+FF24EC  61 00 ff 96                      bsr.w   B_Add
+FF24F0  41 fa 00 6d                      lea     S_Damage(pc),a0
+FF24F4  60 00 ff 8e                      bra.w   B_Add
+FF24F8  41 f8 ed bc              B_Fail: lea     $EDBC.w,a0
+FF24FC  43 f8 ee 1c                      lea     $EE1C.w,a1
+FF2500  61 00 01 ce                      bsr.w   T_Copy
+FF2504  41 fa 00 7f                      lea     S_AtkFail(pc),a0
+FF2508  4a 38 fa 10                      tst.b   $FA10.w
+FF250C  67 00 ff 76                      beq.w   B_Add
+FF2510  41 fa 00 85                      lea     S_MagFail(pc),a0
+FF2514  60 00 ff 6e                      bra.w   B_Add
+FF2518  20 61 74 74 61 63 6b 73.. S_Attacks:  dc.b " attacks!",10,0
+FF2523  20 63 61 73 74 73 20 00  S_Casts:    dc.b " casts ",0
+FF252B  21 0a 00                 S_Bang:     dc.b "!",10,0
+FF252E  20 72 65 63 6f 76 65 72.. S_Recovers: dc.b " recovers ",0
+FF2539  20 4c 50 2e 00           S_LP:       dc.b " LP.",0
+FF253E  20 61 6e 64 20 74 68 65.. S_HealAll:  dc.b " and the others recover.",0
+FF2557  20 74 61 6b 65 73 20 00  S_Takes:    dc.b " takes ",0
+FF255F  20 64 61 6d 61 67 65 2e.. S_Damage:   dc.b " damage.",0
+FF2568  20 61 6e 64 20 74 68 65.. S_HurtAll:  dc.b " and the others take damage.",0
+FF2585  27 73 20 61 74 74 61 63.. S_AtkFail:  dc.b "'s attack failed.",0
+FF2597  27 73 20 73 70 65 6c 6c.. S_MagFail:  dc.b "'s spell failed.",0
+FF23A2  61 00 01 18                      bsr.w   B_Damage
+FF23A8  61 00 01 12                      bsr.w   B_Damage
+FF23AE  61 00 01 48                      bsr.w   B_Fail
+FF23B4  61 00 00 d8                      bsr.w   B_Prefix
+FF23BA  61 00 00 9c                      bsr.w   B_Heal
+FF1712  53 65 6c 65 63 74 20 61..         dc.b "Select a file.     ",0    ; was "ファイルを選んで下さい" (24 bytes available)
+FF172A  44 61 74 61 20 69 73 20..         dc.b "Data is damaged.",0       ; was "データが壊れています" (22 bytes available)
+FF261A  4e 6f 74 20 65 6e 6f 75..         dc.b "Not enough MP.",0         ; was "ＭＰが足りません" (18 bytes available)

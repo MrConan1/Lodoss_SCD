@@ -1,0 +1,378 @@
+015900  56 57 46 31                      dc.b "VWF1"
+015904  00 d8                    MAXPX:  dc.w 216                ; line width in pixels (27 tiles, as the old 9 pairs of 12-pixel characters)
+015906  00 01                    GAP:    dc.w 1                  ; blank pixels between characters
+015908  00 00 00 00 00 00 00 00          dc.w 0,0,0,0
+015B70  00 00 00 0f 00 f0 00 ff.. NIBTAB: dc.w $0000,$000F,$00F0,$00FF,$0F00,$0F0F,$0FF0,$0FFF
+015B80  f0 00 f0 0f f0 f0 f0 ff..         dc.w $F000,$F00F,$F0F0,$F0FF,$FF00,$FF0F,$FFF0,$FFFF
+015B90  4e b9 00 01 17 12                jsr     ENSURE                  ; take the Word RAM bank (as the old command did)
+015B96  4a 39 00 ff 80 20                tst.b   $FF8020                 ; ownership error?
+015B9C  67 06                            beq.s   .ok
+015B9E  4e f9 00 01 06 68                jmp     DONE
+015BA4  4d f9 00 01 79 80        .ok:    lea     VARS,a6
+015BAA  7e 00                            moveq   #0,d7                   ; d7 = status bits for the Main CPU
+015BAC  70 00                            moveq   #0,d0
+015BAE  10 39 00 ff 80 17                move.b  C_COL+1,d0
+015BB4  32 00                            move.w  d0,d1
+015BB6  e8 49                            lsr.w   #4,d1
+015BB8  61 00 00 94                      bsr.w   Fill                    ; text colour
+015BBC  2d 42 00 10                      move.l  d2,V_FG(a6)
+015BC0  32 00                            move.w  d0,d1
+015BC2  61 00 00 8a                      bsr.w   Fill                    ; background colour
+015BC6  2d 42 00 14                      move.l  d2,V_BG(a6)
+015BCA  30 39 00 ff 80 14                move.w  C_FLAGS,d0
+015BD0  32 00                            move.w  d0,d1
+015BD2  02 41 00 04                      andi.w  #4,d1
+015BD6  3d 41 00 0c                      move.w  d1,V_MEAS(a6)
+015BDA  08 00 00 01                      btst    #1,d0                   ; new message: forget anything pending
+015BDE  67 04                            beq.s   .nomsg
+015BE0  42 6e 00 00                      clr.w   V_PENDN(a6)
+015BE4  02 40 00 03              .nomsg: andi.w  #3,d0                   ; new line (or new message): clear the line bitmap
+015BE8  67 04                            beq.s   .noline
+015BEA  61 00 00 7a                      bsr.w   ClearLine
+015BEE  30 39 00 ff 80 12                move.w  C_IN,d0
+015BF4  02 40 00 ff                      andi.w  #$FF,d0
+015BF8  67 04                            beq.s   .nobyte
+015BFA  61 00 00 98                      bsr.w   Decode                  ; text byte -> one or two pending characters
+015BFE  30 2e 00 06                      move.w  V_DLO(a6),d0
+015C02  b0 6e 00 08                      cmp.w   V_DHI(a6),d0
+015C06  6f 10                            ble.s   .send                   ; columns still waiting to be sent: send them first
+015C08  4a 6e 00 0a                      tst.w   V_WRAP(a6)
+015C0C  66 0a                            bne.s   .send
+015C0E  4a 6e 00 00                      tst.w   V_PENDN(a6)
+015C12  67 04                            beq.s   .send
+015C14  61 00 01 08                      bsr.w   DrawOne                 ; draw (or wrap before) the next pending character
+015C18  61 00 03 74              .send:  bsr.w   SendCols
+015C1C  30 2e 00 06                      move.w  V_DLO(a6),d0
+015C20  b0 6e 00 08                      cmp.w   V_DHI(a6),d0
+015C24  6f 12                            ble.s   .more
+015C26  4a 6e 00 0a                      tst.w   V_WRAP(a6)
+015C2A  67 06                            beq.s   .nowrap
+015C2C  08 c7 00 01                      bset    #1,d7                   ; line finished: Main CPU starts a new line, then calls again
+015C30  60 0a                            bra.s   .stat
+015C32  4a 6e 00 00                      tst.w   V_PENDN(a6)
+015C36  67 04                            beq.s   .stat
+015C38  08 c7 00 00              .more:  bset    #0,d7                   ; more to do: call again with byte 0
+015C3C  33 c7 00 ff 80 26        .stat:  move.w  d7,C_STAT
+015C42  4e b9 00 01 16 b8                jsr     FLIP                    ; give the Word RAM bank back to the Main CPU
+015C48  4e f9 00 01 06 68                jmp     DONE
+015C4E  02 41 00 0f              Fill:   andi.w  #$F,d1
+015C52  34 01                            move.w  d1,d2
+015C54  e9 4a                            lsl.w   #4,d2
+015C56  84 41                            or.w    d1,d2
+015C58  32 02                            move.w  d2,d1
+015C5A  e1 49                            lsl.w   #8,d1
+015C5C  84 41                            or.w    d1,d2
+015C5E  32 02                            move.w  d2,d1
+015C60  48 42                            swap    d2
+015C62  34 01                            move.w  d1,d2
+015C64  4e 75                            rts
+015C66  41 f9 00 01 70 00                lea     LINEBUF,a0
+015C6C  20 2e 00 14                      move.l  V_BG(a6),d0
+015C70  32 3c 01 df                      move.w  #(NCOLS*64/4)-1,d1
+015C74  20 c0                    .c:     move.l  d0,(a0)+
+015C76  51 c9 ff fc                      dbf     d1,.c
+015C7A  42 6e 00 04                      clr.w   V_PEN(a6)
+015C7E  42 6e 00 02                      clr.w   V_HISTN(a6)
+015C82  42 6e 00 0a                      clr.w   V_WRAP(a6)
+015C86  3d 7c 00 7f 00 06                move.w  #$7F,V_DLO(a6)
+015C8C  3d 7c ff ff 00 08                move.w  #-1,V_DHI(a6)
+015C92  4e 75                            rts
+015C94  0c 40 00 20              Decode: cmpi.w  #$20,d0
+015C98  65 06                            bcs.s   .dict
+015C9A  0c 40 00 80                      cmpi.w  #$80,d0
+015C9E  65 1c                            bcs.s   Push
+015CA0  41 f9 00 01 59 70        .dict:  lea     DICT,a0
+015CA6  d0 40                            add.w   d0,d0
+015CA8  d0 c0                            adda.w  d0,a0
+015CAA  70 00                            moveq   #0,d0
+015CAC  10 18                            move.b  (a0)+,d0
+015CAE  67 0a                            beq.s   .r
+015CB0  61 0a                            bsr.s   Push
+015CB2  70 00                            moveq   #0,d0
+015CB4  10 10                            move.b  (a0),d0
+015CB6  67 02                            beq.s   .r
+015CB8  60 02                            bra.s   Push
+015CBA  4e 75                    .r:     rts
+015CBC  0c 40 00 20              Push:   cmpi.w  #$20,d0
+015CC0  65 1e                            bcs.s   .x
+015CC2  0c 40 00 80                      cmpi.w  #$80,d0
+015CC6  64 18                            bcc.s   .x
+015CC8  32 2e 00 00                      move.w  V_PENDN(a6),d1
+015CCC  0c 41 00 7f                      cmpi.w  #127,d1
+015CD0  64 0e                            bcc.s   .x
+015CD2  43 f9 00 01 77 80                lea     PEND,a1
+015CD8  13 80 10 00                      move.b  d0,0(a1,d1.w)
+015CDC  52 6e 00 00                      addq.w  #1,V_PENDN(a6)
+015CE0  4e 75                    .x:     rts
+015CE2  32 2e 00 00                      move.w  V_PENDN(a6),d1
+015CE6  67 16                            beq.s   .r
+015CE8  53 41                            subq.w  #1,d1
+015CEA  3d 41 00 00                      move.w  d1,V_PENDN(a6)
+015CEE  43 f9 00 01 77 80                lea     PEND,a1
+015CF4  60 04                            bra.s   .t
+015CF6  12 e9 00 01              .l:     move.b  1(a1),(a1)+
+015CFA  51 c9 ff fa              .t:     dbf     d1,.l
+015CFE  4e 75                    .r:     rts
+015D00  0c 41 00 1c                      cmpi.w  #LASTCOL,d1
+015D04  63 02                            bls.s   .ok
+015D06  72 1c                            moveq   #LASTCOL,d1
+015D08  b2 6e 00 06              .ok:    cmp.w   V_DLO(a6),d1
+015D0C  6c 04                            bge.s   .1
+015D0E  3d 41 00 06                      move.w  d1,V_DLO(a6)
+015D12  b2 6e 00 08              .1:     cmp.w   V_DHI(a6),d1
+015D16  6f 04                            ble.s   .2
+015D18  3d 41 00 08                      move.w  d1,V_DHI(a6)
+015D1C  4e 75                    .2:     rts
+015D1E  43 f9 00 01 77 80                lea     PEND,a1
+015D24  70 00                            moveq   #0,d0
+015D26  10 11                            move.b  (a1),d0                 ; d0 = character
+015D28  41 f9 00 01 58 f0                lea     WIDTHS-$20,a0
+015D2E  74 00                            moveq   #0,d2
+015D30  14 30 00 00                      move.b  0(a0,d0.w),d2           ; d2 = width in pixels
+015D34  36 2e 00 04                      move.w  V_PEN(a6),d3            ; d3 = x
+015D38  32 03                            move.w  d3,d1
+015D3A  d2 42                            add.w   d2,d1
+015D3C  b2 79 00 01 59 04                cmp.w   MAXPX,d1
+015D42  63 00 00 96                      bls.w   .fits
+015D46  4a 43                            tst.w   d3
+015D48  67 00 00 90                      beq.w   .fits                   ; empty line: draw it anyway
+015D4C  3d 7c 00 01 00 0a                move.w  #1,V_WRAP(a6)
+015D52  0c 00 00 20                      cmpi.b  #$20,d0
+015D56  66 04                            bne.s   .word
+015D58  60 00 ff 88                      bra.w   PopPend                 ; a space at the end of a line is dropped
+015D5C  38 2e 00 02              .word:  move.w  V_HISTN(a6),d4          ; find the last space on the line
+015D60  45 f9 00 01 78 00                lea     HISTC,a2
+015D66  3a 04                            move.w  d4,d5
+015D68  53 45                    .find:  subq.w  #1,d5
+015D6A  6b 6c                            bmi.s   .none
+015D6C  0c 32 00 20 50 00                cmpi.b  #$20,0(a2,d5.w)
+015D72  66 f4                            bne.s   .find
+015D74  3c 04                            move.w  d4,d6                   ; d6 = characters after the space
+015D76  9c 45                            sub.w   d5,d6
+015D78  53 46                            subq.w  #1,d6
+015D7A  67 38                            beq.s   .erase
+015D7C  32 2e 00 00                      move.w  V_PENDN(a6),d1          ; make room at the front of the queue
+015D80  34 01                            move.w  d1,d2
+015D82  d4 46                            add.w   d6,d2
+015D84  0c 42 00 80                      cmpi.w  #128,d2
+015D88  64 2a                            bcc.s   .erase                  ; (cannot happen with a 216-pixel line)
+015D8A  43 f9 00 01 77 80                lea     PEND,a1
+015D90  60 0c                            bra.s   .sh2
+015D92  14 31 10 00              .sh:    move.b  0(a1,d1.w),d2
+015D96  36 01                            move.w  d1,d3
+015D98  d6 46                            add.w   d6,d3
+015D9A  13 82 30 00                      move.b  d2,0(a1,d3.w)
+015D9E  53 41                    .sh2:   subq.w  #1,d1
+015DA0  6a f0                            bpl.s   .sh
+015DA2  47 f2 50 01                      lea     1(a2,d5.w),a3           ; copy the carried characters to the front
+015DA6  32 06                            move.w  d6,d1
+015DA8  53 41                            subq.w  #1,d1
+015DAA  12 db                    .cp:    move.b  (a3)+,(a1)+
+015DAC  51 c9 ff fc                      dbf     d1,.cp
+015DB0  dd 6e 00 00                      add.w   d6,V_PENDN(a6)
+015DB4  47 f9 00 01 78 80        .erase: lea     HISTX,a3
+015DBA  32 05                            move.w  d5,d1
+015DBC  d2 41                            add.w   d1,d1
+015DBE  30 33 10 00                      move.w  0(a3,d1.w),d0           ; x of the space
+015DC2  32 2e 00 04                      move.w  V_PEN(a6),d1
+015DC6  53 41                            subq.w  #1,d1                   ; last pixel used
+015DC8  3d 40 00 04                      move.w  d0,V_PEN(a6)
+015DCC  3d 45 00 02                      move.w  d5,V_HISTN(a6)
+015DD0  b2 40                            cmp.w   d0,d1
+015DD2  6d 04                            blt.s   .none
+015DD4  60 00 01 3a                      bra.w   Erase
+015DD8  4e 75                    .none:  rts
+015DDA  38 2e 00 02              .fits:  move.w  V_HISTN(a6),d4          ; remember the character and its position
+015DDE  0c 44 00 7f                      cmpi.w  #127,d4
+015DE2  64 1a                            bcc.s   .nohist
+015DE4  45 f9 00 01 78 00                lea     HISTC,a2
+015DEA  15 80 40 00                      move.b  d0,0(a2,d4.w)
+015DEE  47 f9 00 01 78 80                lea     HISTX,a3
+015DF4  d8 44                            add.w   d4,d4
+015DF6  37 83 40 00                      move.w  d3,0(a3,d4.w)
+015DFA  52 6e 00 02                      addq.w  #1,V_HISTN(a6)
+015DFE  4a 6e 00 0c                      tst.w   V_MEAS(a6)
+015E02  66 04                            bne.s   .nodraw
+015E04  61 00 00 2a                      bsr.w   DrawGlyph
+015E08  32 03                            move.w  d3,d1
+015E0A  e6 49                            lsr.w   #3,d1
+015E0C  61 00 fe f2                      bsr.w   DirtyCol
+015E10  32 03                            move.w  d3,d1
+015E12  d2 42                            add.w   d2,d1
+015E14  53 41                            subq.w  #1,d1
+015E16  e6 49                            lsr.w   #3,d1
+015E18  61 00 fe e6                      bsr.w   DirtyCol
+015E1C  d6 42                            add.w   d2,d3
+015E1E  d6 79 00 01 59 06                add.w   GAP,d3
+015E24  3d 43 00 04                      move.w  d3,V_PEN(a6)
+015E28  08 c7 00 02                      bset    #2,d7
+015E2C  60 00 fe b4                      bra.w   PopPend
+015E30  48 e7 ff f8                      movem.l d0-d7/a0-a4,-(a7)
+015E34  04 40 00 20                      subi.w  #$20,d0
+015E38  c0 fc 00 18                      mulu.w  #24,d0
+015E3C  41 f9 00 01 50 00                lea     GLYPHS,a0
+015E42  d0 c0                            adda.w  d0,a0                   ; a0 -> glyph
+015E44  38 03                            move.w  d3,d4
+015E46  02 44 00 07                      andi.w  #7,d4
+015E4A  e5 4c                            lsl.w   #2,d4                   ; d4 = shift in bits (4 per pixel)
+015E4C  7a 20                            moveq   #32,d5
+015E4E  9a 44                            sub.w   d4,d5                   ; d5 = 32 - shift
+015E50  43 f9 00 01 70 00                lea     LINEBUF,a1
+015E56  30 03                            move.w  d3,d0
+015E58  e6 48                            lsr.w   #3,d0
+015E5A  ed 48                            lsl.w   #6,d0
+015E5C  d2 c0                            adda.w  d0,a1                   ; a1 -> first tile column
+015E5E  45 f9 00 01 5b 70                lea     NIBTAB,a2
+015E64  2c 2e 00 10                      move.l  V_FG(a6),d6
+015E68  7e 00                            moveq   #0,d7                   ; d7 = row
+015E6A  30 07                    .row:   move.w  d7,d0                   ; byte offset of the row = 3*y/2
+015E6C  d0 40                            add.w   d0,d0
+015E6E  d0 47                            add.w   d7,d0
+015E70  e2 48                            lsr.w   #1,d0
+015E72  72 00                            moveq   #0,d1
+015E74  12 30 00 00                      move.b  0(a0,d0.w),d1
+015E78  e1 49                            lsl.w   #8,d1
+015E7A  12 30 00 01                      move.b  1(a0,d0.w),d1
+015E7E  08 07 00 00                      btst    #0,d7
+015E82  66 04                            bne.s   .odd
+015E84  e8 49                            lsr.w   #4,d1                   ; even row: top 12 bits
+015E86  60 04                            bra.s   .got
+015E88  02 41 0f ff              .odd:   andi.w  #$FFF,d1                ; odd row: low 12 bits
+015E8C  30 01                    .got:   move.w  d1,d0                   ; build M0 (pixels 0-7) in d2, M1 (pixels 8-11) in d3
+015E8E  ee 48                            lsr.w   #7,d0
+015E90  02 40 00 1e                      andi.w  #$1E,d0
+015E94  34 32 00 00                      move.w  0(a2,d0.w),d2
+015E98  48 42                            swap    d2
+015E9A  30 01                            move.w  d1,d0
+015E9C  e6 48                            lsr.w   #3,d0
+015E9E  02 40 00 1e                      andi.w  #$1E,d0
+015EA2  34 32 00 00                      move.w  0(a2,d0.w),d2
+015EA6  30 01                            move.w  d1,d0
+015EA8  d0 40                            add.w   d0,d0
+015EAA  02 40 00 1e                      andi.w  #$1E,d0
+015EAE  36 32 00 00                      move.w  0(a2,d0.w),d3
+015EB2  48 43                            swap    d3
+015EB4  42 43                            clr.w   d3
+015EB6  30 07                            move.w  d7,d0                   ; a3 -> this row in the first column
+015EB8  02 40 00 08                      andi.w  #8,d0
+015EBC  e5 48                            lsl.w   #2,d0
+015EBE  26 49                            movea.l a1,a3
+015EC0  d6 c0                            adda.w  d0,a3
+015EC2  30 07                            move.w  d7,d0
+015EC4  02 40 00 07                      andi.w  #7,d0
+015EC8  e5 48                            lsl.w   #2,d0
+015ECA  d6 c0                            adda.w  d0,a3
+015ECC  20 02                            move.l  d2,d0                   ; column 0: M0 >> s
+015ECE  e8 a8                            lsr.l   d4,d0
+015ED0  61 2a                            bsr.s   .apply
+015ED2  47 eb 00 40                      lea     64(a3),a3
+015ED6  20 02                            move.l  d2,d0                   ; column 1: (M0 << (32-s)) | (M1 >> s)
+015ED8  eb a8                            lsl.l   d5,d0
+015EDA  22 03                            move.l  d3,d1
+015EDC  e8 a9                            lsr.l   d4,d1
+015EDE  80 81                            or.l    d1,d0
+015EE0  61 1a                            bsr.s   .apply
+015EE2  47 eb 00 40                      lea     64(a3),a3
+015EE6  20 03                            move.l  d3,d0                   ; column 2: M1 << (32-s)
+015EE8  eb a8                            lsl.l   d5,d0
+015EEA  61 10                            bsr.s   .apply
+015EEC  52 47                            addq.w  #1,d7
+015EEE  0c 47 00 10                      cmpi.w  #16,d7
+015EF2  65 00 ff 76                      bcs.w   .row
+015EF6  4c df 1f ff                      movem.l (a7)+,d0-d7/a0-a4
+015EFA  4e 75                            rts
+015EFC  4a 80                    .apply: tst.l   d0
+015EFE  67 0e                            beq.s   .ar
+015F00  22 13                            move.l  (a3),d1
+015F02  46 80                            not.l   d0
+015F04  c2 80                            and.l   d0,d1
+015F06  46 80                            not.l   d0
+015F08  c0 86                            and.l   d6,d0
+015F0A  82 80                            or.l    d0,d1
+015F0C  26 81                            move.l  d1,(a3)
+015F0E  4e 75                    .ar:    rts
+015F10  48 e7 ff c0              Erase:  movem.l d0-d7/a0-a1,-(a7)
+015F14  38 00                            move.w  d0,d4                   ; d4 = x0
+015F16  3a 01                            move.w  d1,d5                   ; d5 = x1
+015F18  32 04                            move.w  d4,d1
+015F1A  e6 49                            lsr.w   #3,d1
+015F1C  61 00 fd e2                      bsr.w   DirtyCol
+015F20  32 05                            move.w  d5,d1
+015F22  e6 49                            lsr.w   #3,d1
+015F24  61 00 fd da                      bsr.w   DirtyCol
+015F28  4a 6e 00 0c                      tst.w   V_MEAS(a6)
+015F2C  66 5a                            bne.s   .done
+015F2E  2c 2e 00 14                      move.l  V_BG(a6),d6
+015F32  b8 45                    .col:   cmp.w   d5,d4
+015F34  6e 52                            bgt.s   .done
+015F36  30 04                            move.w  d4,d0                   ; first pixel in this column
+015F38  02 40 00 07                      andi.w  #7,d0
+015F3C  32 04                            move.w  d4,d1                   ; last pixel in this column = min(x1, column end)
+015F3E  00 41 00 07                      ori.w   #7,d1
+015F42  b2 45                            cmp.w   d5,d1
+015F44  6f 02                            ble.s   .e1
+015F46  32 05                            move.w  d5,d1
+015F48  36 01                    .e1:    move.w  d1,d3
+015F4A  02 43 00 07                      andi.w  #7,d3
+015F4E  74 ff                            moveq   #-1,d2                  ; mask = nibbles d0..d3
+015F50  e5 48                            lsl.w   #2,d0
+015F52  e0 aa                            lsr.l   d0,d2
+015F54  70 ff                            moveq   #-1,d0
+015F56  7e 07                            moveq   #7,d7
+015F58  9e 43                            sub.w   d3,d7
+015F5A  e5 4f                            lsl.w   #2,d7
+015F5C  ef a8                            lsl.l   d7,d0
+015F5E  c4 80                            and.l   d0,d2
+015F60  30 04                            move.w  d4,d0
+015F62  e6 48                            lsr.w   #3,d0
+015F64  ed 48                            lsl.w   #6,d0
+015F66  41 f9 00 01 70 00                lea     LINEBUF,a0
+015F6C  d0 c0                            adda.w  d0,a0
+015F6E  76 0f                            moveq   #15,d3                  ; 16 rows (top tile, then bottom tile)
+015F70  2e 02                            move.l  d2,d7
+015F72  46 87                            not.l   d7
+015F74  c4 86                            and.l   d6,d2
+015F76  20 10                    .r:     move.l  (a0),d0
+015F78  c0 87                            and.l   d7,d0
+015F7A  80 82                            or.l    d2,d0
+015F7C  20 c0                            move.l  d0,(a0)+
+015F7E  51 cb ff f6                      dbf     d3,.r
+015F82  38 01                            move.w  d1,d4
+015F84  52 44                            addq.w  #1,d4
+015F86  60 aa                            bra.s   .col
+015F88  4c df 03 ff              .done:  movem.l (a7)+,d0-d7/a0-a1
+015F8C  4e 75                            rts
+015F8E  30 2e 00 06                      move.w  V_DLO(a6),d0
+015F92  32 2e 00 08                      move.w  V_DHI(a6),d1
+015F96  b0 41                            cmp.w   d1,d0
+015F98  6f 08                            ble.s   .have
+015F9A  42 79 00 ff 80 24                clr.w   C_RES
+015FA0  4e 75                            rts
+015FA2  92 40                    .have:  sub.w   d0,d1
+015FA4  52 41                            addq.w  #1,d1
+015FA6  0c 41 00 03                      cmpi.w  #3,d1
+015FAA  63 02                            bls.s   .n
+015FAC  72 03                            moveq   #3,d1
+015FAE  34 00                    .n:     move.w  d0,d2
+015FB0  e1 4a                            lsl.w   #8,d2
+015FB2  84 41                            or.w    d1,d2
+015FB4  33 c2 00 ff 80 24                move.w  d2,C_RES
+015FBA  4a 6e 00 0c                      tst.w   V_MEAS(a6)
+015FBE  66 1e                            bne.s   .nocopy
+015FC0  41 f9 00 01 70 00                lea     LINEBUF,a0
+015FC6  34 00                            move.w  d0,d2
+015FC8  ed 4a                            lsl.w   #6,d2
+015FCA  d0 c2                            adda.w  d2,a0
+015FCC  43 f9 00 0c 00 00                lea     WRAM,a1
+015FD2  34 01                            move.w  d1,d2
+015FD4  e9 4a                            lsl.w   #4,d2
+015FD6  53 42                            subq.w  #1,d2
+015FD8  22 d8                    .c:     move.l  (a0)+,(a1)+
+015FDA  51 ca ff fc                      dbf     d2,.c
+015FDE  d0 41                            add.w   d1,d0
+015FE0  3d 40 00 06                      move.w  d0,V_DLO(a6)
+015FE4  b0 6e 00 08                      cmp.w   V_DHI(a6),d0
+015FE8  6f 0c                            ble.s   .r
+015FEA  3d 7c 00 7f 00 06                move.w  #$7F,V_DLO(a6)
+015FF0  3d 7c ff ff 00 08                move.w  #-1,V_DHI(a6)
+015FF6  4e 75                    .r:     rts

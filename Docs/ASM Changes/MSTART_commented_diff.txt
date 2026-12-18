@@ -1,0 +1,1549 @@
+MSTART.BIN - commented diff: original Japanese file vs Build/Patch_Out/MSTART.BIN
+====================================================================================================
+Addresses are main-CPU RAM addresses ($FF0000 = file offset $1AA4).  53 changed regions, 2293 bytes.
+Code regions show the original disassembly, then the assembler listing of the new code with its
+source comments (Tools/asm/main_vwf.s or status_8x8.s).  Data regions show both hex dumps.
+Every change is made by Tools/vwf_asm_patch.py; nothing else writes MSTART.BIN.
+
+----------------------------------------------------------------------------------------------------
+$FF0273-$FF0273  (1 bytes)  Battle command window width (menu 1)
+  moveq #3,d2 -> moveq #5,d2: the window holding Fight/Move/Magic/Item/Flee/Wait is 5 tiles (40 px) wide, room for "Magic" in the 12x16 font.
+
+  original:
+  FF0272  74 03                moveq #3,d2
+  patched:
+  FF0272  74 05                moveq #5,d2
+
+----------------------------------------------------------------------------------------------------
+$FF02C7-$FF02C7  (1 bytes)  Battle command window width (menu 2)
+  moveq #3,d2 -> moveq #5,d2, same as above for the second command table.
+
+  original:
+  FF02C6  74 03                moveq #3,d2
+  patched:
+  FF02C6  74 05                moveq #5,d2
+
+----------------------------------------------------------------------------------------------------
+$FF06A3-$FF06A3  (1 bytes)  Battle 2-entry menu width
+  moveq #3,d2 -> moveq #5,d2 for the Fight/Wait menu.
+
+  original:
+  FF06A2  74 03                moveq #3,d2
+  patched:
+  FF06A2  74 05                moveq #5,d2
+
+----------------------------------------------------------------------------------------------------
+$FF06D5-$FF06D5  (1 bytes)  Battle 2-entry menu erase width
+  moveq #3,d2 -> moveq #5,d2 at the clear routine: the menu is erased with its new width (v5 fix: leftover columns after Fight).
+
+  original:
+  FF06D4  74 03                moveq #3,d2
+  patched:
+  FF06D4  74 05                moveq #5,d2
+
+----------------------------------------------------------------------------------------------------
+$FF16AC-$FF173A  (143 bytes)  File select slot labels
+  The three 34-byte slot strings (table $FF16A0).  "１：" + 14 full-width spaces -> "1:  " + 28 spaces; bytes 4-25 receive the save description at run time.
+
+  original:
+  FF16AC  82 50 81 46 81 40 81 40 81 40 81 40 81 40 81 40  １：......
+  FF16BC  81 40 81 40 81 40 81 40 81 40 81 40 81 40 81 40  ........
+  FF16CC  00 00 82 51 81 46 81 40 81 40 81 40 81 40 81 40  ..２：.....
+  FF16DC  81 40 81 40 81 40 81 40 81 40 81 40 81 40 81 40  ........
+  FF16EC  81 40 00 00 82 52 81 46 81 40 81 40 81 40 81 40  ...３：....
+  FF16FC  81 40 81 40 81 40 81 40 81 40 81 40 81 40 81 40  ........
+  FF170C  81 40 81 40 00 00 83 74 83 40 83 43 83 8b 82 f0  ....ファイルを
+  FF171C  91 49 82 f1 82 c5 89 ba 82 b3 82 a2 00 00 83 66  選んで下さい..デ
+  FF172C  81 5b 83 5e 82 aa 89 f3 82 ea 82 c4 82 a2 82     ータが壊れてい�
+  patched:
+  FF16AC  31 3a 20 20 20 20 20 20 20 20 20 20 20 20 20 20  1:              
+  FF16BC  20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20                  
+  FF16CC  00 00 32 3a 20 20 20 20 20 20 20 20 20 20 20 20  ..2:            
+  FF16DC  20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20                  
+  FF16EC  20 20 00 00 33 3a 20 20 20 20 20 20 20 20 20 20    ..3:          
+  FF16FC  20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20                  
+  FF170C  20 20 20 20 00 00 53 65 6c 65 63 74 20 61 20 66      ..Select a f
+  FF171C  69 6c 65 2e 20 20 20 20 20 00 82 a2 00 00 44 61  ile.     .....Da
+  FF172C  74 61 20 69 73 20 64 61 6d 61 67 65 64 2e 00     ta is damaged..
+  new code/data (main_vwf.s listing, with its source comments):
+  FF1712  53 65 6c 65 63 74 20 61..         dc.b "Select a file.     ",0    ; was "ファイルを選んで下さい" (24 bytes available)
+  FF172A  44 61 74 61 20 69 73 20..         dc.b "Data is damaged.",0       ; was "データが壊れています" (22 bytes available)
+
+----------------------------------------------------------------------------------------------------
+$FF1750-$FF1751  (2 bytes)  Empty-save test
+  The start-up test compares the first word of each slot with "未使" ($96A2...); now "Un" so it matches the new marker.
+
+  original:
+  FF174E  0c 79 96 a2 00 21 50 b0 cmpi.w #$96A2,$002150B0.l
+  patched:
+  FF174E  0c 79 55 6e 00 21 50 b0 cmpi.w #$556E,$002150B0.l
+
+----------------------------------------------------------------------------------------------------
+$FF175C-$FF175D  (2 bytes)  Empty-save test
+  The start-up test compares the first word of each slot with "未使" ($96A2...); now "Un" so it matches the new marker.
+
+  original:
+  FF175A  0c 79 96 a2 00 21 53 5a cmpi.w #$96A2,$0021535A.l
+  patched:
+  FF175A  0c 79 55 6e 00 21 53 5a cmpi.w #$556E,$0021535A.l
+
+----------------------------------------------------------------------------------------------------
+$FF1768-$FF1769  (2 bytes)  Empty-save test
+  The start-up test compares the first word of each slot with "未使" ($96A2...); now "Un" so it matches the new marker.
+
+  original:
+  FF1766  0c 79 96 a2 00 21 56 04 cmpi.w #$96A2,$00215604.l
+  patched:
+  FF1766  0c 79 55 6e 00 21 56 04 cmpi.w #$556E,$00215604.l
+
+----------------------------------------------------------------------------------------------------
+$FF18B0-$FF18BB  (12 bytes)  Empty-save marker written at format time
+  move.l #"未使",... / move.w #"用",... -> "Unus" / "ed": a formatted slot says "Unused".
+
+  original:
+  FF18AE  23 fc 96 a2 8e 67 00 21 50 b0 move.l #$96A28E67,$002150B0.l
+  FF18B8  33 fc 97 70 00 21 50 b4 move.w #$9770,$002150B4.l
+  patched:
+  FF18AE  23 fc 55 6e 75 73 00 21 50 b0 move.l #$556E7573,$002150B0.l
+  FF18B8  33 fc 65 64 00 21 50 b4 move.w #$6564,$002150B4.l
+
+----------------------------------------------------------------------------------------------------
+$FF18C8-$FF18D3  (12 bytes)  Empty-save marker written at format time
+  move.l #"未使",... / move.w #"用",... -> "Unus" / "ed": a formatted slot says "Unused".
+
+  original:
+  FF18C6  23 fc 96 a2 8e 67 00 21 53 5a move.l #$96A28E67,$0021535A.l
+  FF18D0  33 fc 97 70 00 21 53 5e move.w #$9770,$0021535E.l
+  patched:
+  FF18C6  23 fc 55 6e 75 73 00 21 53 5a move.l #$556E7573,$0021535A.l
+  FF18D0  33 fc 65 64 00 21 53 5e move.w #$6564,$0021535E.l
+
+----------------------------------------------------------------------------------------------------
+$FF18E0-$FF18EB  (12 bytes)  Empty-save marker written at format time
+  move.l #"未使",... / move.w #"用",... -> "Unus" / "ed": a formatted slot says "Unused".
+
+  original:
+  FF18DE  23 fc 96 a2 8e 67 00 21 56 04 move.l #$96A28E67,$00215604.l
+  FF18E8  33 fc 97 70 00 21 56 08 move.w #$9770,$00215608.l
+  patched:
+  FF18DE  23 fc 55 6e 75 73 00 21 56 04 move.l #$556E7573,$00215604.l
+  FF18E8  33 fc 65 64 00 21 56 08 move.w #$6564,$00215608.l
+
+----------------------------------------------------------------------------------------------------
+$FF23A5-$FF23B7  (19 bytes)  Battle message dispatcher
+  The five bsr.w calls of the battle-message dispatcher point at the new routines (case 0 = damage was left on the old $FF2524 before v5 and hung the game after Fight).
+
+  original:
+  FF23A2  61 00 01 80          bsr.w $FF2524
+  FF23A6  60 16                bra.s $FF23BE
+  FF23A8  61 00 01 7a          bsr.w $FF2524
+  FF23AC  60 10                bra.s $FF23BE
+  FF23AE  61 00 01 e8          bsr.w $FF2598
+  FF23B2  60 0a                bra.s $FF23BE
+  FF23B4  61 00 01 02          bsr.w $FF24B8
+  new code/data (main_vwf.s listing, with its source comments):
+  FF23A2  61 00 01 18                      bsr.w   B_Damage
+  FF23A8  61 00 01 12                      bsr.w   B_Damage
+  FF23AE  61 00 01 48                      bsr.w   B_Fail
+  FF23B4  61 00 00 d8                      bsr.w   B_Prefix
+
+----------------------------------------------------------------------------------------------------
+$FF2459-$FF25A7  (335 bytes)  Battle messages in English word order
+  B_Damage / B_Heal / B_Fail / B_Prefix rebuild "<target> takes <n> damage." etc. with byte strings (main_vwf.s, Battle region).
+
+  original:
+  FF2458  61 00 00 5e          bsr.w $FF24B8
+  FF245C  4a 38 ed dc          tst.b $EDDC.w
+  FF2460  67 00 00 54          beq.w $FF24B6
+  FF2464  41 f8 ed dc          lea $EDDC.w,a0
+  FF2468  43 f8 ee 1c          lea $EE1C.w,a1
+  FF246C  61 00 02 6a          bsr.w $FF26D8
+  FF2470  0c 78 00 01 fa 32    cmpi.w #$1,$FA32.w
+  FF2476  67 00 00 1c          beq.w $FF2494
+  FF247A  22 fc 92 42 82 cd    move.l #$924282CD,(a1)+
+  FF2480  22 fc 81 41 89 f1    move.l #$814189F1,(a1)+
+  FF2486  22 fc 95 9c 82 b5    move.l #$959C82B5,(a1)+
+  FF248C  32 fc 82 bd          move.w #$82BD,(a1)+
+  FF2490  42 59                clr.w (a1)+
+  FF2492  4e 75                rts
+  FF2494  22 fc 82 cd 81 8f    move.l #$82CD818F,(a1)+
+  FF249A  42 51                clr.w (a1)
+  FF249C  41 f8 ed fc          lea $EDFC.w,a0
+  FF24A0  43 f8 ee 1c          lea $EE1C.w,a1
+  FF24A4  61 00 02 32          bsr.w $FF26D8
+  FF24A8  22 fc 89 f1 95 9c    move.l #$89F1959C,(a1)+
+  FF24AE  22 fc 82 b5 82 bd    move.l #$82B582BD,(a1)+
+  FF24B4  42 51                clr.w (a1)
+  FF24B6  4e 75                rts
+  FF24B8  41 f8 ed bc          lea $EDBC.w,a0
+  FF24BC  43 f8 ee 1c          lea $EE1C.w,a1
+  FF24C0  61 00 02 0e          bsr.w $FF26D0
+  FF24C4  4a 78 92 88          tst.w $9288.w
+  FF24C8  66 00 00 1c          bne.w $FF24E6
+  FF24CC  41 f9 00 ff 24 dc    lea $00FF24DC.l,a0
+  FF24D2  43 f8 ee 1c          lea $EE1C.w,a1
+  FF24D6  61 00 02 00          bsr.w $FF26D8
+  FF24DA  4e 75                rts
+  FF24DC  82 cc                divu.w a4,d1
+  FF24DE  8d 55                or.w d6,(a5)
+  FF24E0  8c 82                or.l d2,d6
+  FF24E2  81 41                or.w d0,d1
+  FF24E4  00 00 41 f9          ori.b #$F9,d0
+  FF24E8  00 ff                dc.w $00FF
+  FF24EA  25 14                move.l (a4),-(a2)
+  FF24EC  43 f8 ee 1c          lea $EE1C.w,a1
+  FF24F0  61 00 01 e6          bsr.w $FF26D8
+  FF24F4  61 00 52 48          bsr.w $FF773E
+  FF24F8  41 f8 ef 82          lea $EF82.w,a0
+  FF24FC  43 f8 ee 1c          lea $EE1C.w,a1
+  FF2500  61 00 01 d6          bsr.w $FF26D8
+  FF2504  41 f9 00 ff 25 18    lea $00FF2518.l,a0
+  FF250A  43 f8 ee 1c          lea $EE1C.w,a1
+  FF250E  61 00 01 c8          bsr.w $FF26D8
+  FF2512  4e 75                rts
+  FF2514  82 cd                divu.w a5,d1
+  FF2516  00 00 82 f0          ori.b #$F0,d0
+  FF251A  8e 67                or.w -(a7),d7
+  FF251C  82 c1                divu.w d1,d1
+  FF251E  82 bd                or.l ???,d1
+  FF2520  81 42                or.w d0,d2
+  FF2522  00 00 61 92          ori.b #$92,d0
+  FF2526  4a 38 ed dc          tst.b $EDDC.w
+  FF252A  67 00 00 6a          beq.w $FF2596
+  FF252E  41 f8 ed dc          lea $EDDC.w,a0
+  FF2532  43 f8 ee 1c          lea $EE1C.w,a1
+  FF2536  61 00 01 a0          bsr.w $FF26D8
+  FF253A  0c 78 00 01 fa 32    cmpi.w #$1,$FA32.w
+  FF2540  67 00 00 34          beq.w $FF2576
+  FF2544  22 fc 92 42 82 cd    move.l #$924282CD,(a1)+
+  FF254A  22 fc 81 41 82 bb    move.l #$814182BB,(a1)+
+  FF2550  22 fc 82 ea 82 bc    move.l #$82EA82BC,(a1)+
+  FF2556  22 fc 82 ea 83 5f    move.l #$82EA835F,(a1)+
+  FF255C  22 fc 83 81 81 5b    move.l #$8381815B,(a1)+
+  FF2562  22 fc 83 57 82 f0    move.l #$835782F0,(a1)+
+  FF2568  22 fc 8e f3 82 af    move.l #$8EF382AF,(a1)+
+  FF256E  32 fc 82 bd          move.w #$82BD,(a1)+
+  FF2572  42 59                clr.w (a1)+
+  FF2574  4e 75                rts
+  FF2576  32 fc 82 cd          move.w #$82CD,(a1)+
+  FF257A  42 51                clr.w (a1)
+  FF257C  41 f8 ed fc          lea $EDFC.w,a0
+  FF2580  43 f8 ee 1c          lea $EE1C.w,a1
+  FF2584  61 00 01 52          bsr.w $FF26D8
+  FF2588  22 fc 83 5f 83 81    move.l #$835F8381,(a1)+
+  FF258E  22 fc 81 5b 83 57    move.l #$815B8357,(a1)+
+  FF2594  42 51                clr.w (a1)
+  FF2596  4e 75                rts
+  FF2598  41 f8 ed bc          lea $EDBC.w,a0
+  FF259C  43 f8 ee 1c          lea $EE1C.w,a1
+  FF25A0  61 00 01 2e          bsr.w $FF26D0
+  FF25A4  4a 38 fa 10          tst.b $FA10.w
+  new code/data (main_vwf.s listing, with its source comments):
+  FF2458  61 34                    B_Heal: bsr.s   B_Prefix
+  FF245A  4a 38 ed dc                      tst.b   $EDDC.w
+  FF245E  67 2c                            beq.s   B_Ret
+  FF2460  41 f8 ed dc                      lea     $EDDC.w,a0
+  FF2464  61 1e                            bsr.s   B_Add
+  FF2466  0c 78 00 01 fa 32                cmpi.w  #1,$FA32.w
+  FF246C  67 06                            beq.s   .one
+  FF246E  41 fa 00 ce                      lea     S_HealAll(pc),a0
+  FF2472  60 10                            bra.s   B_Add
+  FF2474  41 fa 00 b8              .one:   lea     S_Recovers(pc),a0
+  FF2478  61 0a                            bsr.s   B_Add
+  FF247A  41 f8 ed fc                      lea     $EDFC.w,a0
+  FF247E  61 04                            bsr.s   B_Add
+  FF2480  41 fa 00 b7                      lea     S_LP(pc),a0
+  FF2484  43 f8 ee 1c              B_Add:  lea     $EE1C.w,a1
+  FF2488  60 00 02 4e                      bra.w   T_Append
+  FF248C  4e 75                    B_Ret:  rts
+  FF248E  41 f8 ed bc                      lea     $EDBC.w,a0
+  FF2492  43 f8 ee 1c                      lea     $EE1C.w,a1
+  FF2496  61 00 02 38                      bsr.w   T_Copy
+  FF249A  4a 78 92 88                      tst.w   $9288.w
+  FF249E  66 06                            bne.s   .sp
+  FF24A0  41 fa 00 76                      lea     S_Attacks(pc),a0
+  FF24A4  60 de                            bra.s   B_Add
+  FF24A6  41 fa 00 7b              .sp:    lea     S_Casts(pc),a0
+  FF24AA  61 d8                            bsr.s   B_Add
+  FF24AC  61 00 52 90                      bsr.w   SpellName
+  FF24B0  41 f8 ef 82                      lea     $EF82.w,a0
+  FF24B4  61 ce                            bsr.s   B_Add
+  FF24B6  41 fa 00 73                      lea     S_Bang(pc),a0
+  FF24BA  60 c8                            bra.s   B_Add
+  FF24BC  61 00 ff d0                      bsr.w   B_Prefix
+  FF24C0  4a 38 ed dc                      tst.b   $EDDC.w
+  FF24C4  67 00 ff c6                      beq.w   B_Ret
+  FF24C8  41 f8 ed dc                      lea     $EDDC.w,a0
+  FF24CC  61 00 ff b6                      bsr.w   B_Add
+  FF24D0  0c 78 00 01 fa 32                cmpi.w  #1,$FA32.w
+  FF24D6  67 08                            beq.s   .one
+  FF24D8  41 fa 00 8e                      lea     S_HurtAll(pc),a0
+  FF24DC  60 00 ff a6                      bra.w   B_Add
+  FF24E0  41 fa 00 75              .one:   lea     S_Takes(pc),a0
+  FF24E4  61 00 ff 9e                      bsr.w   B_Add
+  FF24E8  41 f8 ed fc                      lea     $EDFC.w,a0
+  FF24EC  61 00 ff 96                      bsr.w   B_Add
+  FF24F0  41 fa 00 6d                      lea     S_Damage(pc),a0
+  FF24F4  60 00 ff 8e                      bra.w   B_Add
+  FF24F8  41 f8 ed bc              B_Fail: lea     $EDBC.w,a0
+  FF24FC  43 f8 ee 1c                      lea     $EE1C.w,a1
+  FF2500  61 00 01 ce                      bsr.w   T_Copy
+  FF2504  41 fa 00 7f                      lea     S_AtkFail(pc),a0
+  FF2508  4a 38 fa 10                      tst.b   $FA10.w
+  FF250C  67 00 ff 76                      beq.w   B_Add
+  FF2510  41 fa 00 85                      lea     S_MagFail(pc),a0
+  FF2514  60 00 ff 6e                      bra.w   B_Add
+  FF2518  20 61 74 74 61 63 6b 73.. S_Attacks:  dc.b " attacks!",10,0
+  FF2523  20 63 61 73 74 73 20 00  S_Casts:    dc.b " casts ",0
+  FF252B  21 0a 00                 S_Bang:     dc.b "!",10,0
+  FF252E  20 72 65 63 6f 76 65 72.. S_Recovers: dc.b " recovers ",0
+  FF2539  20 4c 50 2e 00           S_LP:       dc.b " LP.",0
+  FF253E  20 61 6e 64 20 74 68 65.. S_HealAll:  dc.b " and the others recover.",0
+  FF2557  20 74 61 6b 65 73 20 00  S_Takes:    dc.b " takes ",0
+  FF255F  20 64 61 6d 61 67 65 2e.. S_Damage:   dc.b " damage.",0
+  FF2568  20 61 6e 64 20 74 68 65.. S_HurtAll:  dc.b " and the others take damage.",0
+  FF2585  27 73 20 61 74 74 61 63.. S_AtkFail:  dc.b "'s attack failed.",0
+  FF2597  27 73 20 73 70 65 6c 6c.. S_MagFail:  dc.b "'s spell failed.",0
+
+----------------------------------------------------------------------------------------------------
+$FF261A-$FF2628  (15 bytes)  "Not enough MP." message
+  Resident string, 18 bytes available.
+
+  original bytes:
+  FF261A  82 6c 82 6f 82 aa 91 ab 82 e8 82 dc 82 b9 82     ＭＰが足りませ�
+  new code/data (main_vwf.s listing, with its source comments):
+  FF261A  4e 6f 74 20 65 6e 6f 75..         dc.b "Not enough MP.",0         ; was "ＭＰが足りません" (18 bytes available)
+
+----------------------------------------------------------------------------------------------------
+$FF26D0-$FF26E4  (21 bytes)  T_Copy / T_Append
+  Byte versions of the two string helpers used by the battle messages (same size and entry points).
+
+  original:
+  FF26D0  32 d8                move.w (a0)+,(a1)+
+  FF26D2  66 fc                bne.s $FF26D0
+  FF26D4  55 89                subq.l #2,a1
+  FF26D6  4e 75                rts
+  FF26D8  4a 51                tst.w (a1)
+  FF26DA  67 04                beq.s $FF26E0
+  FF26DC  54 89                addq.l #2,a1
+  FF26DE  60 f8                bra.s $FF26D8
+  FF26E0  32 d8                move.w (a0)+,(a1)+
+  FF26E2  66 fc                bne.s $FF26E0
+  FF26E4  55 89                subq.l #2,a1
+  new code/data (main_vwf.s listing, with its source comments):
+  FF26D0  12 d8                            move.b  (a0)+,(a1)+             ; T_Copy: copy a0 to a1, a1 left on the terminator
+  FF26D2  66 fc                            bne.s   T_Copy
+  FF26D4  53 89                            subq.l  #1,a1
+  FF26D6  4e 75                            rts
+  FF26D8  4a 11                    .app:   tst.b   (a1)                    ; T_Append ($FF26D8): find the end of a1, then copy
+  FF26DA  67 04                            beq.s   .a2
+  FF26DC  52 89                            addq.l  #1,a1
+  FF26DE  60 f8                            bra.s   .app
+  FF26E0  12 d8                    .a2:    move.b  (a0)+,(a1)+
+  FF26E2  66 fc                            bne.s   .a2
+  FF26E4  53 89                            subq.l  #1,a1
+
+----------------------------------------------------------------------------------------------------
+$FF3A14-$FF3A17  (4 bytes)  PoolName_ToBytes entry
+  Now bra.w PoolCapAny: pool strings are ASCII and copied byte for byte (status_8x8.s).
+
+  original:
+  FF3A14  48 e7 80 90          movem.l a3/a0/d0,-(a7)
+  new code/data (status_8x8.s listing, with its source comments):
+  FF3A14  60 00 11 a0                      bra.w   PoolCapAny
+
+----------------------------------------------------------------------------------------------------
+$FF3AF4-$FF3AFA  (7 bytes)  Format_Number
+  Numbers are written as ASCII digits, one byte each (were Shift-JIS words).
+
+  original:
+  FF3AF4  58 89                addq.l #4,a1
+  FF3AF6  60 00 00 46          bra.w $FF3B3E
+  FF3AFA  54 89                addq.l #2,a1
+  new code/data (main_vwf.s listing, with its source comments):
+  FF3AF4  54 89                            addq.l  #2,a1                   ; right-aligned entry: skip 2 characters (was 2 words)
+  FF3AFA  52 89                            addq.l  #1,a1                   ; skip 1 character
+
+----------------------------------------------------------------------------------------------------
+$FF3B6A-$FF3B73  (10 bytes)  Format_Number
+  Numbers are written as ASCII digits, one byte each (were Shift-JIS words).
+
+  original:
+  FF3B6A  42 51                clr.w (a1)
+  FF3B6C  13 40 00 01          move.b d0,$1(a1)
+  FF3B70  06 59 82 4f          addi.w #$824F,(a1)+
+  new code/data (main_vwf.s listing, with its source comments):
+  FF3B6A  06 00 00 30                      addi.b  #$30,d0                 ; digit -> "0".."9"
+  FF3B6E  12 c0                            move.b  d0,(a1)+
+  FF3B70  4e 71                            nop
+  FF3B72  4e 71                            nop
+
+----------------------------------------------------------------------------------------------------
+$FF3C50-$FF3C53  (4 bytes)  Print8x8_ByteString
+  Branches to P8Loop: a-z folded to A-Z for the 8x8 SYSFONT, $5D-$7F printed as space, $1F skipped.
+
+  original:
+  FF3C50  70 00                moveq #0,d0
+  FF3C52  10 18                move.b (a0)+,d0
+  new code/data (status_8x8.s listing, with its source comments):
+  FF3C50  60 00 0f 9e                      bra.w   P8Loop
+
+----------------------------------------------------------------------------------------------------
+$FF49A9-$FF4B08  (352 bytes)  Region A: Print_String (main CPU side of the VWF printer); Battle name conversion
+  Replaces the old Print_String, Print_Delay and Print_ExpandCodes; sends text to the sub CPU in pairs and keeps the typewriter timing (main_vwf.s).
+  Copies a name slot / spell name (ASCII) to $EF82 without the trailing spaces; the katakana conversion is gone.
+
+  original:
+  FF49A6  61 00 00 98          bsr.w $FF4A40
+  FF49AA  31 c2 f9 88          move.w d2,$F988.w
+  FF49AE  48 e7 3f 7e          movem.l a6/a5/a4/a3/a2/a1/d7/d6/d5/d4/d3/d2,-(a7)
+  FF49B2  7e 00                moveq #0,d7
+  FF49B4  7c 00                moveq #0,d6
+  FF49B6  48 e7 60 00          movem.l d2/d1,-(a7)
+  FF49BA  30 18                move.w (a0)+,d0
+  FF49BC  67 00 00 56          beq.w $FF4A14
+  FF49C0  0c 40 81 8f          cmpi.w #$818F,d0
+  FF49C4  66 12                bne.s $FF49D8
+  FF49C6  4c df 00 06          movem.l (a7)+,d1-d2
+  FF49CA  4a 47                tst.w d7
+  FF49CC  67 e6                beq.s $FF49B4
+  FF49CE  7e 00                moveq #0,d7
+  FF49D0  34 38 f9 88          move.w $F988.w,d2
+  FF49D4  54 43                addq.w #2,d3
+  FF49D6  60 dc                bra.s $FF49B4
+  FF49D8  32 18                move.w (a0)+,d1
+  FF49DA  67 0a                beq.s $FF49E6
+  FF49DC  0c 41 81 8f          cmpi.w #$818F,d1
+  FF49E0  67 02                beq.s $FF49E4
+  FF49E2  60 06                bra.s $FF49EA
+  FF49E4  7c 01                moveq #1,d6
+  FF49E6  32 3c 81 40          move.w #$8140,d1
+  FF49EA  34 04                move.w d4,d2
+  FF49EC  61 00 03 5c          bsr.w $FF4D4A
+  FF49F0  4c df 00 06          movem.l (a7)+,d1-d2
+  FF49F4  61 00 03 7a          bsr.w $FF4D70
+  FF49F8  56 42                addq.w #3,d2
+  FF49FA  06 41 00 c0          addi.w #$C0,d1
+  FF49FE  52 47                addq.w #1,d7
+  FF4A00  0c 47 00 09          cmpi.w #$9,d7
+  FF4A04  67 04                beq.s $FF4A0A
+  FF4A06  4a 46                tst.w d6
+  FF4A08  67 aa                beq.s $FF49B4
+  FF4A0A  7e 00                moveq #0,d7
+  FF4A0C  34 38 f9 88          move.w $F988.w,d2
+  FF4A10  54 43                addq.w #2,d3
+  FF4A12  60 a0                bra.s $FF49B4
+  FF4A14  4c df 00 06          movem.l (a7)+,d1-d2
+  FF4A18  4c df 7e fc          movem.l (a7)+,d2-d7/a1-a6
+  FF4A1C  4e 75                rts
+  FF4A1E  4a 38 f7 32          tst.b $F732.w
+  FF4A22  67 1a                beq.s $FF4A3E
+  FF4A24  4a 38 f7 34          tst.b $F734.w
+  FF4A28  66 0c                bne.s $FF4A36
+  FF4A2A  61 00 17 c6          bsr.w $FF61F2
+  FF4A2E  61 00 17 c2          bsr.w $FF61F2
+  FF4A32  61 00 17 be          bsr.w $FF61F2
+  FF4A36  61 00 17 ba          bsr.w $FF61F2
+  FF4A3A  61 00 17 b6          bsr.w $FF61F2
+  FF4A3E  4e 75                rts
+  FF4A40  48 e7 ff fe          movem.l a6/a5/a4/a3/a2/a1/a0/d7/d6/d5/d4/d3/d2/d1/d0,-(a7)
+  FF4A44  43 f8 ee 82          lea $EE82.w,a1
+  FF4A48  45 f8 90 d6          lea $90D6.w,a2
+  FF4A4C  30 18                move.w (a0)+,d0
+  FF4A4E  67 00 00 60          beq.w $FF4AB0
+  FF4A52  0c 40 25 53          cmpi.w #$2553,d0
+  FF4A56  67 1c                beq.s $FF4A74
+  FF4A58  0c 40 25 44          cmpi.w #$2544,d0
+  FF4A5C  67 00 00 36          beq.w $FF4A94
+  FF4A60  0c 40 25 45          cmpi.w #$2545,d0
+  FF4A64  67 00 00 36          beq.w $FF4A9C
+  FF4A68  0c 40 25 46          cmpi.w #$2546,d0
+  FF4A6C  67 00 00 38          beq.w $FF4AA6
+  FF4A70  32 c0                move.w d0,(a1)+
+  FF4A72  60 d8                bra.s $FF4A4C
+  FF4A74  20 1a                move.l (a2)+,d0
+  FF4A76  d0 40                add.w d0,d0
+  FF4A78  47 f9 00 20 e0 00    lea $0020E000.l,a3
+  FF4A7E  30 33 00 00          move.w $0(a3,d0.w),d0
+  FF4A82  47 f9 00 20 e4 00    lea $0020E400.l,a3
+  FF4A88  47 f3 00 00          lea $0(a3,d0.w),a3
+  FF4A8C  10 1b                move.b (a3)+,d0
+  FF4A8E  67 bc                beq.s $FF4A4C
+  FF4A90  12 c0                move.b d0,(a1)+
+  FF4A92  60 f8                bra.s $FF4A8C
+  FF4A94  20 1a                move.l (a2)+,d0
+  FF4A96  61 00 f0 20          bsr.w $FF3AB8
+  FF4A9A  60 b0                bra.s $FF4A4C
+  FF4A9C  20 2a 00 04          move.l $4(a2),d0
+  FF4AA0  61 00 f0 16          bsr.w $FF3AB8
+  FF4AA4  60 a6                bra.s $FF4A4C
+  FF4AA6  20 2a 00 08          move.l $8(a2),d0
+  FF4AAA  61 00 f0 0c          bsr.w $FF3AB8
+  FF4AAE  60 9c                bra.s $FF4A4C
+  FF4AB0  42 59                clr.w (a1)+
+  FF4AB2  42 51                clr.w (a1)
+  FF4AB4  4c df 7f ff          movem.l (a7)+,d0-d7/a0-a6
+  FF4AB8  41 f8 ee 82          lea $EE82.w,a0
+  FF4ABC  4e 75                rts
+  FF4ABE  48 e7 80 e0          movem.l a2/a1/a0/d0,-(a7)
+  FF4AC2  43 f9 00 ff 4b 32    lea $00FF4B32.l,a1
+  FF4AC8  45 f8 ef 82          lea $EF82.w,a2
+  FF4ACC  70 00                moveq #0,d0
+  FF4ACE  10 18                move.b (a0)+,d0
+  FF4AD0  67 00 00 30          beq.w $FF4B02
+  FF4AD4  0c 00 00 20          cmpi.b #$20,d0
+  FF4AD8  67 00 00 28          beq.w $FF4B02
+  FF4ADC  04 00 00 a6          subi.b #$A6,d0
+  FF4AE0  d0 40                add.w d0,d0
+  FF4AE2  30 31 00 00          move.w $0(a1,d0.w),d0
+  FF4AE6  0c 10 00 de          cmpi.b #$DE,(a0)
+  FF4AEA  67 0a                beq.s $FF4AF6
+  FF4AEC  0c 10 00 df          cmpi.b #$DF,(a0)
+  FF4AF0  67 0a                beq.s $FF4AFC
+  FF4AF2  34 c0                move.w d0,(a2)+
+  FF4AF4  60 d6                bra.s $FF4ACC
+  FF4AF6  52 40                addq.w #1,d0
+  FF4AF8  52 88                addq.l #1,a0
+  FF4AFA  60 f6                bra.s $FF4AF2
+  FF4AFC  54 40                addq.w #2,d0
+  FF4AFE  52 88                addq.l #1,a0
+  FF4B00  60 f0                bra.s $FF4AF2
+  FF4B02  42 52                clr.w (a2)
+  FF4B04  4c df 07 01          movem.l (a7)+,d0/a0-a2
+  FF4B08  4e 75                rts
+  new code/data (main_vwf.s listing, with its source comments):
+  FF49A6  61 00 00 82                      bsr.w   ExpandCodes             ;     d2 column, d3 row, d4 colour.  Out: d1 = next free tile address
+  FF49AA  70 00                            moveq   #0,d0                   ; d0 = 0: draw
+  FF49AC  48 e7 3f 7e                      movem.l d2-d7/a1-a6,-(a7)
+  FF49B0  3f 00                            move.w  d0,-(a7)                ; mode: 0 draw, 4 measure only
+  FF49B2  31 c2 f9 88                      move.w  d2,$F988.w              ; start column
+  FF49B6  3a 01                            move.w  d1,d5                   ; d5 = VRAM address of the current line's first tile
+  FF49B8  7c 00                            moveq   #0,d6                   ; d6 = tile columns used on the current line
+  FF49BA  7e 03                            moveq   #3,d7                   ; d7 = flags for the next command (new message + new line)
+  FF49BC  74 00                            moveq   #0,d2                   ; d2 = characters drawn since the last typewriter pause
+  FF49BE  70 00                    .next:  moveq   #0,d0
+  FF49C0  10 18                            move.b  (a0)+,d0
+  FF49C2  67 58                            beq.s   .done
+  FF49C4  0c 00 00 0a                      cmpi.b  #$0A,d0
+  FF49C8  67 3c                            beq.s   .nl
+  FF49CA  0c 00 00 81                      cmpi.b  #$81,d0
+  FF49CE  66 0c                            bne.s   .plain
+  FF49D0  10 18                            move.b  (a0)+,d0                ; $81 xx: two-byte control, $81 $8F = new line
+  FF49D2  67 48                            beq.s   .done
+  FF49D4  0c 00 00 8f                      cmpi.b  #$8F,d0
+  FF49D8  67 2c                            beq.s   .nl
+  FF49DA  60 e2                            bra.s   .next
+  FF49DC  0c 00 00 1f              .plain: cmpi.b  #$1F,d0                 ; padding
+  FF49E0  67 dc                            beq.s   .next
+  FF49E2  0c 00 00 04                      cmpi.b  #$04,d0                 ; $01-$04 left over (not expanded): ignore
+  FF49E6  63 d6                            bls.s   .next
+  FF49E8  8e 57                    .send:  or.w    (a7),d7                 ; add the measure flag
+  FF49EA  61 00 03 4e                      bsr.w   PrintCmd                ; returns the status bits in d1
+  FF49EE  7e 00                            moveq   #0,d7
+  FF49F0  08 01 00 01                      btst    #1,d1
+  FF49F4  66 0a                            bne.s   .wrap
+  FF49F6  08 01 00 00                      btst    #0,d1
+  FF49FA  67 c2                            beq.s   .next
+  FF49FC  70 00                            moveq   #0,d0                   ; the sub CPU has more to do: continue
+  FF49FE  60 e8                            bra.s   .send
+  FF4A00  61 0c                    .wrap:  bsr.s   .adv
+  FF4A02  70 00                            moveq   #0,d0
+  FF4A04  60 e2                            bra.s   .send
+  FF4A06  4a 46                    .nl:    tst.w   d6                      ; nothing on this line yet: ignore (as the original printer)
+  FF4A08  67 b4                            beq.s   .next
+  FF4A0A  61 02                            bsr.s   .adv
+  FF4A0C  60 b0                            bra.s   .next
+  FF4A0E  32 06                    .adv:   move.w  d6,d1                   ; next line: tiles continue after the columns used
+  FF4A10  ed 49                            lsl.w   #6,d1
+  FF4A12  da 41                            add.w   d1,d5
+  FF4A14  7c 00                            moveq   #0,d6
+  FF4A16  54 43                            addq.w  #2,d3
+  FF4A18  7e 01                            moveq   #1,d7
+  FF4A1A  4e 75                            rts
+  FF4A1C  32 06                    .done:  move.w  d6,d1
+  FF4A1E  ed 49                            lsl.w   #6,d1
+  FF4A20  d2 45                            add.w   d5,d1                   ; d1 = first free tile after the text
+  FF4A22  54 8f                            addq.l  #2,a7
+  FF4A24  4c df 7e fc                      movem.l (a7)+,d2-d7/a1-a6
+  FF4A28  4e 75                            rts
+  FF4A2A  48 e7 ff 7e                      movem.l d0-d7/a1-a6,-(a7)
+  FF4A2E  43 f8 ee 82                      lea     $EE82.w,a1
+  FF4A32  45 f8 90 d6                      lea     $90D6.w,a2              ; argument array
+  FF4A36  10 18                    .l:     move.b  (a0)+,d0
+  FF4A38  67 58                            beq.s   .end
+  FF4A3A  0c 00 00 81                      cmpi.b  #$81,d0                 ; keep two-byte controls together
+  FF4A3E  66 08                            bne.s   .c
+  FF4A40  12 c0                            move.b  d0,(a1)+
+  FF4A42  10 18                            move.b  (a0)+,d0
+  FF4A44  67 4c                            beq.s   .end
+  FF4A46  60 26                            bra.s   .copy
+  FF4A48  0c 00 00 04              .c:     cmpi.b  #$04,d0
+  FF4A4C  62 20                            bhi.s   .copy
+  FF4A4E  0c 00 00 01                      cmpi.b  #$01,d0
+  FF4A52  67 1e                            beq.s   .name
+  FF4A54  0c 00 00 02                      cmpi.b  #$02,d0
+  FF4A58  66 04                            bne.s   .ef
+  FF4A5A  20 1a                            move.l  (a2)+,d0                ; %D: next argument
+  FF4A5C  60 0a                            bra.s   .num
+  FF4A5E  57 00                    .ef:    subq.b  #3,d0                   ; %E -> 0, %F -> 1
+  FF4A60  48 80                            ext.w   d0
+  FF4A62  e5 48                            lsl.w   #2,d0
+  FF4A64  20 32 00 04                      move.l  4(a2,d0.w),d0
+  FF4A68  61 00 f0 4e              .num:   bsr.w   Format_Number           ; ASCII digits at (a1)+
+  FF4A6C  60 c8                            bra.s   .l
+  FF4A6E  12 c0                    .copy:  move.b  d0,(a1)+
+  FF4A70  60 c4                            bra.s   .l
+  FF4A72  20 1a                    .name:  move.l  (a2)+,d0                ; %S: pool string
+  FF4A74  d0 40                            add.w   d0,d0
+  FF4A76  47 f9 00 20 e0 00                lea     $20E000,a3
+  FF4A7C  30 33 00 00                      move.w  0(a3,d0.w),d0
+  FF4A80  47 f9 00 20 e4 00                lea     $20E400,a3
+  FF4A86  47 f3 00 00                      lea     0(a3,d0.w),a3
+  FF4A8A  10 1b                    .s:     move.b  (a3)+,d0
+  FF4A8C  67 a8                            beq.s   .l
+  FF4A8E  12 c0                            move.b  d0,(a1)+
+  FF4A90  60 f8                            bra.s   .s
+  FF4A92  42 19                    .end:   clr.b   (a1)+
+  FF4A94  42 11                            clr.b   (a1)
+  FF4A96  4c df 7e ff                      movem.l (a7)+,d0-d7/a1-a6
+  FF4A9A  41 f8 ee 82                      lea     $EE82.w,a0
+  FF4A9E  4e 75                            rts
+  FF4ABE  48 e7 c0 e0                      movem.l a2/a1/a0/d1/d0,-(a7)
+  FF4AC2  45 f8 ef 82                      lea     $EF82.w,a2
+  FF4AC6  22 4a                            movea.l a2,a1                   ; a1 = end of the text without trailing spaces
+  FF4AC8  72 16                            moveq   #22,d1                  ; at most 23 characters
+  FF4ACA  10 18                    .l:     move.b  (a0)+,d0
+  FF4ACC  67 0e                            beq.s   .e
+  FF4ACE  14 c0                            move.b  d0,(a2)+
+  FF4AD0  0c 00 00 20                      cmpi.b  #$20,d0
+  FF4AD4  67 02                            beq.s   .sp
+  FF4AD6  22 4a                            movea.l a2,a1
+  FF4AD8  51 c9 ff f0              .sp:    dbf     d1,.l
+  FF4ADC  42 11                    .e:     clr.b   (a1)
+  FF4ADE  4c df 07 03                      movem.l (a7)+,d0-d1/a0-a2
+  FF4AE2  4e 75                            rts
+
+----------------------------------------------------------------------------------------------------
+$FF4B32-$FF4B96  (101 bytes)  Old katakana table (free space)
+  No longer read; vwf_asm_patch.py places some English spell names here.
+
+  original:
+  FF4B32  83 92 83 40 83 42 83 44 83 46 83 48 83 83 83 85  ヲァィゥェォャュ
+  FF4B42  83 87 83 62 81 5b 83 41 83 43 83 45 83 47 83 49  ョッーアイウエオ
+  FF4B52  83 4a 83 4c 83 4e 83 50 83 52 83 54 83 56 83 58  カキクケコサシス
+  FF4B62  83 5a 83 5c 83 5e 83 60 83 63 83 65 83 67 83 69  セソタチツテトナ
+  FF4B72  83 6a 83 6b 83 6c 83 6d 83 6e 83 71 83 74 83 77  ニヌネノハヒフヘ
+  FF4B82  83 7a 83 7d 83 7e 83 80 83 81 83 82 83 84 83 86  ホマミムメモヤユ
+  FF4B92  83 88 83 89 83                                   ヨラ�
+  patched:
+  FF4B32  54 55 52 4e 20 55 4e 44 45 41 44 00 52 45 47 45  TURN UNDEAD.REGE
+  FF4B42  4e 45 52 41 54 45 00 53 50 49 44 45 52 20 57 45  NERATE.SPIDER WE
+  FF4B52  42 00 49 43 45 20 53 54 4f 52 4d 00 46 49 52 45  B.ICE STORM.FIRE
+  FF4B62  42 41 4c 4c 00 48 45 41 4c 49 4e 47 00 52 45 46  BALL.HEALING.REF
+  FF4B72  52 45 53 48 00 50 4f 54 49 4f 4e 00 53 48 49 45  RESH.POTION.SHIE
+  FF4B82  4c 44 00 57 45 41 50 4f 4e 00 46 52 4f 53 54 00  LD.WEAPON.FROST.
+  FF4B92  43 55 52 45 00                                   CURE.
+
+----------------------------------------------------------------------------------------------------
+$FF4BA6-$FF4D1F  (378 bytes)  8x8 status-screen text (status_8x8.s)
+  PoolCap9/13/22/Any, PoolItem (12-character item names with abbreviations), P8Loop; lives in the space of the old Shift-JIS to half-width table.
+
+  original:
+  FF4BA6  81 5b                or.w d0,(a3)+
+  FF4BA8  2d 20                move.l -(a0),-(a6)
+  FF4BAA  81 7c 2d 20          or.w d0,#$2D20
+  FF4BAE  83 40                or.w d1,d0
+  FF4BB0  a7 20                dc.w $A720 ; line-A
+  FF4BB2  83 41                or.w d1,d1
+  FF4BB4  b1 20                eor.b d0,-(a0)
+  FF4BB6  83 42                or.w d1,d2
+  FF4BB8  a8 20                dc.w $A820 ; line-A
+  FF4BBA  83 43                or.w d1,d3
+  FF4BBC  b2 20                cmp.b -(a0),d1
+  FF4BBE  83 44                or.w d1,d4
+  FF4BC0  a9 20                dc.w $A920 ; line-A
+  FF4BC2  83 45                or.w d1,d5
+  FF4BC4  b3 20                eor.b d1,-(a0)
+  FF4BC6  83 46                or.w d1,d6
+  FF4BC8  aa 20                dc.w $AA20 ; line-A
+  FF4BCA  83 47                or.w d1,d7
+  FF4BCC  b4 20                cmp.b -(a0),d2
+  FF4BCE  83 48                or.w d1,a0
+  FF4BD0  ab 20                dc.w $AB20 ; line-A
+  FF4BD2  83 49                or.w d1,a1
+  FF4BD4  b5 20                eor.b d2,-(a0)
+  FF4BD6  83 4a                or.w d1,a2
+  FF4BD8  b6 20                cmp.b -(a0),d3
+  FF4BDA  83 4b                or.w d1,a3
+  FF4BDC  b6 de                cmpa.w (a6)+,a3
+  FF4BDE  83 4c                or.w d1,a4
+  FF4BE0  b7 20                eor.b d3,-(a0)
+  FF4BE2  83 4d                or.w d1,a5
+  FF4BE4  b7 de                cmpa.l (a6)+,a3
+  FF4BE6  83 4e                or.w d1,a6
+  FF4BE8  b8 20                cmp.b -(a0),d4
+  FF4BEA  83 4f                or.w d1,a7
+  FF4BEC  b8 de                cmpa.w (a6)+,a4
+  FF4BEE  83 50                or.w d1,(a0)
+  FF4BF0  b9 20                eor.b d4,-(a0)
+  FF4BF2  83 51                or.w d1,(a1)
+  FF4BF4  b9 de                cmpa.l (a6)+,a4
+  FF4BF6  83 52                or.w d1,(a2)
+  FF4BF8  ba 20                cmp.b -(a0),d5
+  FF4BFA  83 53                or.w d1,(a3)
+  FF4BFC  ba de                cmpa.w (a6)+,a5
+  FF4BFE  83 54                or.w d1,(a4)
+  FF4C00  bb 20                eor.b d5,-(a0)
+  FF4C02  83 55                or.w d1,(a5)
+  FF4C04  bb de                cmpa.l (a6)+,a5
+  FF4C06  83 56                or.w d1,(a6)
+  FF4C08  bc 20                cmp.b -(a0),d6
+  FF4C0A  83 57                or.w d1,(a7)
+  FF4C0C  bc de                cmpa.w (a6)+,a6
+  FF4C0E  83 58                or.w d1,(a0)+
+  FF4C10  bd 20                eor.b d6,-(a0)
+  FF4C12  83 59                or.w d1,(a1)+
+  FF4C14  bd de                cmpa.l (a6)+,a6
+  FF4C16  83 5a                or.w d1,(a2)+
+  FF4C18  be 20                cmp.b -(a0),d7
+  FF4C1A  83 5b                or.w d1,(a3)+
+  FF4C1C  be de                cmpa.w (a6)+,a7
+  FF4C1E  83 5c                or.w d1,(a4)+
+  FF4C20  bf 20                eor.b d7,-(a0)
+  FF4C22  83 5d                or.w d1,(a5)+
+  FF4C24  bf de                cmpa.l (a6)+,a7
+  FF4C26  83 5e                or.w d1,(a6)+
+  FF4C28  c0 20                and.b -(a0),d0
+  FF4C2A  83 5f                or.w d1,(a7)+
+  FF4C2C  c0 de                mulu.w (a6)+,d0
+  FF4C2E  83 60                or.w d1,-(a0)
+  FF4C30  c1 20                and.b d0,-(a0)
+  FF4C32  83 61                or.w d1,-(a1)
+  FF4C34  c1 de                muls.w (a6)+,d0
+  FF4C36  83 62                or.w d1,-(a2)
+  FF4C38  af 20                dc.w $AF20 ; line-A
+  FF4C3A  83 63                or.w d1,-(a3)
+  FF4C3C  c2 20                and.b -(a0),d1
+  FF4C3E  83 64                or.w d1,-(a4)
+  FF4C40  c2 de                mulu.w (a6)+,d1
+  FF4C42  83 65                or.w d1,-(a5)
+  FF4C44  c3 20                and.b d1,-(a0)
+  FF4C46  83 66                or.w d1,-(a6)
+  FF4C48  c3 de                muls.w (a6)+,d1
+  FF4C4A  83 67                or.w d1,-(a7)
+  FF4C4C  c4 20                and.b -(a0),d2
+  FF4C4E  83 68 c4 de          or.w d1,-$3B22(a0)
+  FF4C52  83 69 c5 20          or.w d1,-$3AE0(a1)
+  FF4C56  83 6a c6 20          or.w d1,-$39E0(a2)
+  FF4C5A  83 6b c7 20          or.w d1,-$38E0(a3)
+  FF4C5E  83 6c c8 20          or.w d1,-$37E0(a4)
+  FF4C62  83 6d c9 20          or.w d1,-$36E0(a5)
+  FF4C66  83 6e ca 20          or.w d1,-$35E0(a6)
+  FF4C6A  83 6f ca de          or.w d1,-$3522(a7)
+  FF4C6E  83 70 ca df          or.w d1,-$21(a0,a4.l)
+  FF4C72  83 71 cb 20          or.w d1,$20(a1,a4.l)
+  FF4C76  83 72 cb de          or.w d1,-$22(a2,a4.l)
+  FF4C7A  83 73 cb df          or.w d1,-$21(a3,a4.l)
+  FF4C7E  83 74 cc 20          or.w d1,$20(a4,a4.l)
+  FF4C82  83 75 cc de          or.w d1,-$22(a5,a4.l)
+  FF4C86  83 76 cc df          or.w d1,-$21(a6,a4.l)
+  FF4C8A  83 77 cd 20          or.w d1,$20(a7,a4.l)
+  FF4C8E  83 78 cd de          or.w d1,$CDDE.w
+  FF4C92  83 79 cd df 83 7a    or.w d1,$CDDF837A.l
+  FF4C98  ce 20                and.b -(a0),d7
+  FF4C9A  83 7b ce de          or.w d1,-$22(pc,a4.l)
+  FF4C9E  83 7c ce df          or.w d1,#$CEDF
+  FF4CA2  83 7d                or.w d1,???
+  FF4CA4  cf 20                and.b d7,-(a0)
+  FF4CA6  83 7e                or.w d1,???
+  FF4CA8  d0 20                add.b -(a0),d0
+  FF4CAA  83 80                or.l d1,d0
+  FF4CAC  d1 20                add.b d0,-(a0)
+  FF4CAE  83 81                or.l d1,d1
+  FF4CB0  d2 20                add.b -(a0),d1
+  FF4CB2  83 82                or.l d1,d2
+  FF4CB4  d3 20                add.b d1,-(a0)
+  FF4CB6  83 83                or.l d1,d3
+  FF4CB8  ac 20                dc.w $AC20 ; line-A
+  FF4CBA  83 84                or.l d1,d4
+  FF4CBC  d4 20                add.b -(a0),d2
+  FF4CBE  83 85                or.l d1,d5
+  FF4CC0  ad 20                dc.w $AD20 ; line-A
+  FF4CC2  83 86                or.l d1,d6
+  FF4CC4  d5 20                add.b d2,-(a0)
+  FF4CC6  83 87                or.l d1,d7
+  FF4CC8  ae 20                dc.w $AE20 ; line-A
+  FF4CCA  83 88                or.l d1,a0
+  FF4CCC  d6 20                add.b -(a0),d3
+  FF4CCE  83 89                or.l d1,a1
+  FF4CD0  d7 20                add.b d3,-(a0)
+  FF4CD2  83 8a                or.l d1,a2
+  FF4CD4  d8 20                add.b -(a0),d4
+  FF4CD6  83 8b                or.l d1,a3
+  FF4CD8  d9 20                add.b d4,-(a0)
+  FF4CDA  83 8c                or.l d1,a4
+  FF4CDC  da 20                add.b -(a0),d5
+  FF4CDE  83 8d                or.l d1,a5
+  FF4CE0  db 20                add.b d5,-(a0)
+  FF4CE2  83 8e                or.l d1,a6
+  FF4CE4  dc 20                add.b -(a0),d6
+  FF4CE6  83 8f                or.l d1,a7
+  FF4CE8  dc 20                add.b -(a0),d6
+  FF4CEA  83 93                or.l d1,(a3)
+  FF4CEC  dd 20                add.b d6,-(a0)
+  FF4CEE  83 94                or.l d1,(a4)
+  FF4CF0  b3 de                cmpa.l (a6)+,a1
+  FF4CF2  83 95                or.l d1,(a5)
+  FF4CF4  b6 20                cmp.b -(a0),d3
+  FF4CF6  83 96                or.l d1,(a6)
+  FF4CF8  b9 20                eor.b d4,-(a0)
+  FF4CFA  81 7b 2b 20          or.w d0,$20(pc,d2.l)
+  FF4CFE  82 50                or.w (a0),d1
+  FF4D00  31 20                move.w -(a0),-(a0)
+  FF4D02  82 51                or.w (a1),d1
+  FF4D04  32 20                move.w -(a0),d1
+  FF4D06  82 52                or.w (a2),d1
+  FF4D08  33 20                move.w -(a0),-(a1)
+  FF4D0A  82 53                or.w (a3),d1
+  FF4D0C  34 20                move.w -(a0),d2
+  FF4D0E  82 54                or.w (a4),d1
+  FF4D10  35 20                move.w -(a0),-(a2)
+  FF4D12  82 55                or.w (a5),d1
+  FF4D14  36 20                move.w -(a0),d3
+  FF4D16  82 56                or.w (a6),d1
+  FF4D18  37 20                move.w -(a0),-(a3)
+  FF4D1A  82 57                or.w (a7),d1
+  FF4D1C  38 20                move.w -(a0),d4
+  FF4D1E  82 58                or.w (a0)+,d1
+  new code/data (status_8x8.s listing, with its source comments):
+  FF4BA6  3f 3c 00 09                      move.w  #9,-(a7)
+  FF4BAA  60 0e                            bra.s   PoolCopy
+  FF4BAC  60 00 00 7a                      bra.w   PoolItem
+  FF4BB0  3f 3c 00 16                      move.w  #22,-(a7)
+  FF4BB4  60 04                            bra.s   PoolCopy
+  FF4BB6  3f 3c 00 ff                      move.w  #255,-(a7)
+  FF4BBA  48 e7 c0 90                      movem.l d0-d1/a0/a3,-(a7)       ; Out: nothing (no terminator written, a0 unchanged)
+  FF4BBE  32 2f 00 10                      move.w  16(a7),d1               ; limit word (just above the 4 saved longs)
+  FF4BC2  d0 40                            add.w   d0,d0
+  FF4BC4  47 f9 00 20 e0 00                lea     $0020E000,a3            ; index table
+  FF4BCA  30 33 00 00                      move.w  0(a3,d0.w),d0
+  FF4BCE  47 f9 00 20 e4 00                lea     $0020E400,a3            ; string pool
+  FF4BD4  47 f3 00 00                      lea     0(a3,d0.w),a3
+  FF4BD8  10 1b                    .copy:  move.b  (a3)+,d0
+  FF4BDA  67 0c                            beq.s   .end
+  FF4BDC  0c 00 00 1f                      cmpi.b  #$1F,d0                 ; pad byte
+  FF4BE0  67 f6                            beq.s   .copy
+  FF4BE2  10 c0                            move.b  d0,(a0)+
+  FF4BE4  53 41                            subq.w  #1,d1
+  FF4BE6  66 f0                            bne.s   .copy
+  FF4BE8  4c df 09 03              .end:   movem.l (a7)+,d0-d1/a0/a3
+  FF4BEC  54 8f                            addq.l  #2,a7                   ; drop the limit word
+  FF4BEE  4e 75                            rts
+  FF4BF0  70 00                    .next:  moveq   #0,d0                   ; d1 = $E760 (ASCII cell base), d2 = $E71C, a1 = VDP data port
+  FF4BF2  10 18                            move.b  (a0)+,d0
+  FF4BF4  67 2c                            beq.s   .end
+  FF4BF6  6b 24                            bmi.s   .kana
+  FF4BF8  0c 00 00 1f                      cmpi.b  #$1F,d0                 ; pad byte: nothing
+  FF4BFC  67 f2                            beq.s   .next
+  FF4BFE  0c 00 00 61                      cmpi.b  #$61,d0
+  FF4C02  65 0a                            bcs.s   .chk
+  FF4C04  0c 00 00 7b                      cmpi.b  #$7B,d0
+  FF4C08  64 0a                            bcc.s   .blank
+  FF4C0A  04 00 00 20                      subi.b  #$20,d0                 ; a-z -> A-Z
+  FF4C0E  0c 00 00 5d              .chk:   cmpi.b  #$5D,d0
+  FF4C12  65 02                            bcs.s   .put
+  FF4C14  70 20                    .blank: moveq   #$20,d0                 ; ] ^ _ ` { | } ~ $7F: no tile, print a space
+  FF4C16  d0 41                    .put:   add.w   d1,d0
+  FF4C18  32 80                            move.w  d0,(a1)
+  FF4C1A  60 d4                            bra.s   .next
+  FF4C1C  d0 42                    .kana:  add.w   d2,d0                   ; half-width katakana as before
+  FF4C1E  32 80                            move.w  d0,(a1)
+  FF4C20  60 ce                            bra.s   .next
+  FF4C22  4c df 02 06              .end:   movem.l (a7)+,d1-d2/a1
+  FF4C26  4e 75                            rts
+  FF4C28  48 e7 e0 70                      movem.l d0-d2/a1-a3,-(a7)
+  FF4C2C  43 f9 00 ff 4c de                lea     AbbrTab,a1
+  FF4C32  12 19                    .find:  move.b  (a1)+,d1                ; entry: pool number, 12 bytes (0-padded); 0 ends the table
+  FF4C34  67 00 00 1e                      beq.w   .rule
+  FF4C38  b2 00                            cmp.b   d0,d1
+  FF4C3A  67 06                            beq.s   .tab
+  FF4C3C  43 e9 00 0c                      lea     12(a1),a1
+  FF4C40  60 f0                            bra.s   .find
+  FF4C42  74 0b                    .tab:   moveq   #11,d2
+  FF4C44  12 19                    .tc:    move.b  (a1)+,d1
+  FF4C46  67 00 00 90                      beq.w   .done
+  FF4C4A  10 c1                            move.b  d1,(a0)+
+  FF4C4C  51 ca ff f6                      dbf     d2,.tc
+  FF4C50  60 00 00 86                      bra.w   .done
+  FF4C54  d0 40                    .rule:  add.w   d0,d0
+  FF4C56  47 f9 00 20 e0 00                lea     $0020E000,a3            ; index table
+  FF4C5C  30 33 00 00                      move.w  0(a3,d0.w),d0
+  FF4C60  47 f9 00 20 e4 00                lea     $0020E400,a3            ; string pool
+  FF4C66  47 f3 00 00                      lea     0(a3,d0.w),a3
+  FF4C6A  24 4b                            movea.l a3,a2
+  FF4C6C  74 00                            moveq   #0,d2                   ; d2 = length without pad bytes
+  FF4C6E  12 1a                    .cnt:   move.b  (a2)+,d1
+  FF4C70  67 0a                            beq.s   .go
+  FF4C72  0c 01 00 1f                      cmpi.b  #$1F,d1
+  FF4C76  67 f6                            beq.s   .cnt
+  FF4C78  52 42                            addq.w  #1,d2
+  FF4C7A  60 f2                            bra.s   .cnt
+  FF4C7C  70 0c                    .go:    moveq   #12,d0                  ; cells left
+  FF4C7E  12 1b                    .copy:  move.b  (a3)+,d1
+  FF4C80  67 56                            beq.s   .done
+  FF4C82  0c 01 00 1f                      cmpi.b  #$1F,d1
+  FF4C86  67 f6                            beq.s   .copy
+  FF4C88  0c 42 00 0c                      cmpi.w  #12,d2
+  FF4C8C  6f 44                            ble.s   .put                    ; fits: copy as is
+  FF4C8E  0c 01 00 20                      cmpi.b  #$20,d1
+  FF4C92  66 0e                            bne.s   .sw
+  FF4C94  0c 13 00 2b                      cmpi.b  #$2B,(a3)               ; ' +' -> '+'
+  FF4C98  67 e4                            beq.s   .copy
+  FF4C9A  0c 13 00 2d                      cmpi.b  #$2D,(a3)               ; ' -' -> '-'
+  FF4C9E  67 de                            beq.s   .copy
+  FF4CA0  60 30                            bra.s   .put
+  FF4CA2  0c 01 00 53              .sw:    cmpi.b  #$53,d1                 ; "Sword" -> "Swd"
+  FF4CA6  66 2a                            bne.s   .put
+  FF4CA8  0c 13 00 77                      cmpi.b  #$77,(a3)
+  FF4CAC  66 24                            bne.s   .put
+  FF4CAE  0c 2b 00 6f 00 01                cmpi.b  #$6F,1(a3)
+  FF4CB4  66 1c                            bne.s   .put
+  FF4CB6  0c 2b 00 72 00 02                cmpi.b  #$72,2(a3)
+  FF4CBC  66 14                            bne.s   .put
+  FF4CBE  0c 2b 00 64 00 03                cmpi.b  #$64,3(a3)
+  FF4CC4  66 0c                            bne.s   .put
+  FF4CC6  10 c1                            move.b  d1,(a0)+
+  FF4CC8  10 fc 00 77                      move.b  #$77,(a0)+
+  FF4CCC  56 8b                            addq.l  #3,a3                   ; the 'd' is copied next
+  FF4CCE  55 40                            subq.w  #2,d0
+  FF4CD0  60 ac                            bra.s   .copy
+  FF4CD2  10 c1                    .put:   move.b  d1,(a0)+
+  FF4CD4  53 40                            subq.w  #1,d0
+  FF4CD6  66 a6                            bne.s   .copy
+  FF4CD8  4c df 0e 07              .done:  movem.l (a7)+,d0-d2/a1-a3
+  FF4CDC  4e 75                            rts
+  FF4CDE  43 4c 74 68 72 20 41 72..         dc.b    67,"Lthr Armor",0,0
+  FF4CEB  61 52 65 73 2e 20 52 69..         dc.b    97,"Res. Ring+1",0
+  FF4CF8  62 52 65 73 2e 20 52 69..         dc.b    98,"Res. Ring+2",0
+  FF4D05  64 53 70 64 2e 20 42 6f..         dc.b    100,"Spd. Boots+1"
+  FF4D12  65 53 70 64 2e 20 42 6f..         dc.b    101,"Spd. Boots+2"
+  FF4D1F  00                               dc.b    0
+
+----------------------------------------------------------------------------------------------------
+$FF4D28-$FF4EB5  (398 bytes)  Region B: Print_SkipTiles / send routines
+  Replaces Print_SkipTiles, Print_SendPair, Print_UploadPair: VRAM is allocated by measured text width (main_vwf.s).
+
+  original:
+  FF4D26  48 e7 3f fe          movem.l a6/a5/a4/a3/a2/a1/a0/d7/d6/d5/d4/d3/d2,-(a7)
+  FF4D2A  4a 58                tst.w (a0)+
+  FF4D2C  67 0c                beq.s $FF4D3A
+  FF4D2E  4a 58                tst.w (a0)+
+  FF4D30  67 00 00 0e          beq.w $FF4D40
+  FF4D34  06 41 00 c0          addi.w #$C0,d1
+  FF4D38  60 f0                bra.s $FF4D2A
+  FF4D3A  4c df 7f fc          movem.l (a7)+,d2-d7/a0-a6
+  FF4D3E  4e 75                rts
+  FF4D40  06 41 00 c0          addi.w #$C0,d1
+  FF4D44  4c df 7f fc          movem.l (a7)+,d2-d7/a0-a6
+  FF4D48  4e 75                rts
+  FF4D4A  2f 08                move.l a0,-(a7)
+  FF4D4C  41 f9 00 a1 20 00    lea $00A12000.l,a0
+  FF4D52  31 40 00 12          move.w d0,$12(a0)
+  FF4D56  31 41 00 14          move.w d1,$14(a0)
+  FF4D5A  31 42 00 16          move.w d2,$16(a0)
+  FF4D5E  11 7c 00 06 00 10    move.b #$6,$10(a0)
+  FF4D64  61 00 fb c4          bsr.w $FF492A
+  FF4D68  61 00 fb dc          bsr.w $FF4946
+  FF4D6C  20 5f                movea.l (a7)+,a0
+  FF4D6E  4e 75                rts
+  FF4D70  48 e7 f8 fe          movem.l a6/a5/a4/a3/a2/a1/a0/d4/d3/d2/d1/d0,-(a7)
+  FF4D74  48 e7 c0 00          movem.l d1/d0,-(a7)
+  FF4D78  30 01                move.w d1,d0
+  FF4D7A  02 41 7f ff          andi.w #$7FFF,d1
+  FF4D7E  00 41 40 00          ori.w #$4000,d1
+  FF4D82  48 41                swap d1
+  FF4D84  e5 58                rol.w #2,d0
+  FF4D86  02 40 00 03          andi.w #$3,d0
+  FF4D8A  32 00                move.w d0,d1
+  FF4D8C  23 c1 00 c0 00 04    move.l d1,$00C00004.l
+  FF4D92  4c df 00 03          movem.l (a7)+,d0-d1
+  FF4D96  41 f9 00 20 00 00    lea $00200000.l,a0
+  FF4D9C  45 f8 eb e4          lea $EBE4.w,a2
+  FF4DA0  47 f8 ec 04          lea $EC04.w,a3
+  FF4DA4  49 f8 ec 24          lea $EC24.w,a4
+  FF4DA8  4b f8 ec 44          lea $EC44.w,a5
+  FF4DAC  43 f9 00 c0 00 00    lea $00C00000.l,a1
+  FF4DB2  22 98                move.l (a0)+,(a1)
+  FF4DB4  24 d8                move.l (a0)+,(a2)+
+  FF4DB6  22 98                move.l (a0)+,(a1)
+  FF4DB8  24 d8                move.l (a0)+,(a2)+
+  FF4DBA  22 98                move.l (a0)+,(a1)
+  FF4DBC  24 d8                move.l (a0)+,(a2)+
+  FF4DBE  22 98                move.l (a0)+,(a1)
+  FF4DC0  24 d8                move.l (a0)+,(a2)+
+  FF4DC2  22 98                move.l (a0)+,(a1)
+  FF4DC4  24 d8                move.l (a0)+,(a2)+
+  FF4DC6  22 98                move.l (a0)+,(a1)
+  FF4DC8  24 d8                move.l (a0)+,(a2)+
+  FF4DCA  22 98                move.l (a0)+,(a1)
+  FF4DCC  24 d8                move.l (a0)+,(a2)+
+  FF4DCE  22 98                move.l (a0)+,(a1)
+  FF4DD0  24 d8                move.l (a0)+,(a2)+
+  FF4DD2  28 d8                move.l (a0)+,(a4)+
+  FF4DD4  2a d8                move.l (a0)+,(a5)+
+  FF4DD6  28 d8                move.l (a0)+,(a4)+
+  FF4DD8  2a d8                move.l (a0)+,(a5)+
+  FF4DDA  28 d8                move.l (a0)+,(a4)+
+  FF4DDC  2a d8                move.l (a0)+,(a5)+
+  FF4DDE  28 d8                move.l (a0)+,(a4)+
+  FF4DE0  2a d8                move.l (a0)+,(a5)+
+  FF4DE2  28 d8                move.l (a0)+,(a4)+
+  FF4DE4  2a d8                move.l (a0)+,(a5)+
+  FF4DE6  28 d8                move.l (a0)+,(a4)+
+  FF4DE8  2a d8                move.l (a0)+,(a5)+
+  FF4DEA  28 d8                move.l (a0)+,(a4)+
+  FF4DEC  2a d8                move.l (a0)+,(a5)+
+  FF4DEE  28 d8                move.l (a0)+,(a4)+
+  FF4DF0  2a d8                move.l (a0)+,(a5)+
+  FF4DF2  26 d8                move.l (a0)+,(a3)+
+  FF4DF4  26 d8                move.l (a0)+,(a3)+
+  FF4DF6  26 d8                move.l (a0)+,(a3)+
+  FF4DF8  26 d8                move.l (a0)+,(a3)+
+  FF4DFA  26 d8                move.l (a0)+,(a3)+
+  FF4DFC  26 d8                move.l (a0)+,(a3)+
+  FF4DFE  26 d8                move.l (a0)+,(a3)+
+  FF4E00  26 d8                move.l (a0)+,(a3)+
+  FF4E02  45 f8 eb e4          lea $EBE4.w,a2
+  FF4E06  22 9a                move.l (a2)+,(a1)
+  FF4E08  22 9a                move.l (a2)+,(a1)
+  FF4E0A  22 9a                move.l (a2)+,(a1)
+  FF4E0C  22 9a                move.l (a2)+,(a1)
+  FF4E0E  22 9a                move.l (a2)+,(a1)
+  FF4E10  22 9a                move.l (a2)+,(a1)
+  FF4E12  22 9a                move.l (a2)+,(a1)
+  FF4E14  22 9a                move.l (a2)+,(a1)
+  FF4E16  22 9a                move.l (a2)+,(a1)
+  FF4E18  22 9a                move.l (a2)+,(a1)
+  FF4E1A  22 9a                move.l (a2)+,(a1)
+  FF4E1C  22 9a                move.l (a2)+,(a1)
+  FF4E1E  22 9a                move.l (a2)+,(a1)
+  FF4E20  22 9a                move.l (a2)+,(a1)
+  FF4E22  22 9a                move.l (a2)+,(a1)
+  FF4E24  22 9a                move.l (a2)+,(a1)
+  FF4E26  22 9a                move.l (a2)+,(a1)
+  FF4E28  22 9a                move.l (a2)+,(a1)
+  FF4E2A  22 9a                move.l (a2)+,(a1)
+  FF4E2C  22 9a                move.l (a2)+,(a1)
+  FF4E2E  22 9a                move.l (a2)+,(a1)
+  FF4E30  22 9a                move.l (a2)+,(a1)
+  FF4E32  22 9a                move.l (a2)+,(a1)
+  FF4E34  22 9a                move.l (a2)+,(a1)
+  FF4E36  22 9a                move.l (a2)+,(a1)
+  FF4E38  22 9a                move.l (a2)+,(a1)
+  FF4E3A  22 9a                move.l (a2)+,(a1)
+  FF4E3C  22 9a                move.l (a2)+,(a1)
+  FF4E3E  22 9a                move.l (a2)+,(a1)
+  FF4E40  22 9a                move.l (a2)+,(a1)
+  FF4E42  22 9a                move.l (a2)+,(a1)
+  FF4E44  22 9a                move.l (a2)+,(a1)
+  FF4E46  22 98                move.l (a0)+,(a1)
+  FF4E48  22 98                move.l (a0)+,(a1)
+  FF4E4A  22 98                move.l (a0)+,(a1)
+  FF4E4C  22 98                move.l (a0)+,(a1)
+  FF4E4E  22 98                move.l (a0)+,(a1)
+  FF4E50  22 98                move.l (a0)+,(a1)
+  FF4E52  22 98                move.l (a0)+,(a1)
+  FF4E54  22 98                move.l (a0)+,(a1)
+  FF4E56  ef 4b                lsl.w #7,d3
+  FF4E58  d4 42                add.w d2,d2
+  FF4E5A  d4 43                add.w d3,d2
+  FF4E5C  3f 01                move.w d1,-(a7)
+  FF4E5E  32 02                move.w d2,d1
+  FF4E60  02 41 7f ff          andi.w #$7FFF,d1
+  FF4E64  00 41 40 00          ori.w #$4000,d1
+  FF4E68  48 41                swap d1
+  FF4E6A  42 41                clr.w d1
+  FF4E6C  23 c1 00 c0 00 04    move.l d1,$00C00004.l
+  FF4E72  32 1f                move.w (a7)+,d1
+  FF4E74  ea 49                lsr.w #5,d1
+  FF4E76  00 41 e0 00          ori.w #$E000,d1
+  FF4E7A  32 81                move.w d1,(a1)
+  FF4E7C  52 41                addq.w #1,d1
+  FF4E7E  32 81                move.w d1,(a1)
+  FF4E80  52 41                addq.w #1,d1
+  FF4E82  32 81                move.w d1,(a1)
+  FF4E84  52 41                addq.w #1,d1
+  FF4E86  06 42 00 80          addi.w #$80,d2
+  FF4E8A  3f 01                move.w d1,-(a7)
+  FF4E8C  32 02                move.w d2,d1
+  FF4E8E  02 41 7f ff          andi.w #$7FFF,d1
+  FF4E92  00 41 40 00          ori.w #$4000,d1
+  FF4E96  48 41                swap d1
+  FF4E98  42 41                clr.w d1
+  FF4E9A  23 c1 00 c0 00 04    move.l d1,$00C00004.l
+  FF4EA0  32 1f                move.w (a7)+,d1
+  FF4EA2  32 81                move.w d1,(a1)
+  FF4EA4  52 41                addq.w #1,d1
+  FF4EA6  32 81                move.w d1,(a1)
+  FF4EA8  52 41                addq.w #1,d1
+  FF4EAA  32 81                move.w d1,(a1)
+  FF4EAC  61 00 fb 70          bsr.w $FF4A1E
+  FF4EB0  4c df 7f 1f          movem.l (a7)+,d0-d4/a0-a6
+  FF4EB4  4e 75                rts
+  new code/data (main_vwf.s listing, with its source comments):
+  FF4D26  48 e7 bf fe                      movem.l d0/d2-d7/a0-a6,-(a7)
+  FF4D2A  61 00 fc fe                      bsr.w   ExpandCodes
+  FF4D2E  70 04                            moveq   #4,d0
+  FF4D30  61 00 fc 7a                      bsr.w   PrintCore
+  FF4D34  4c df 7f fd                      movem.l (a7)+,d0/d2-d7/a0-a6
+  FF4D38  4e 75                            rts
+  FF4D3A  48 e7 99 c0                      movem.l d0/d3-d4/d7/a0-a1,-(a7)
+  FF4D3E  43 f9 00 a1 20 00                lea     $A12000,a1
+  FF4D44  33 40 00 12                      move.w  d0,$12(a1)
+  FF4D48  33 47 00 14                      move.w  d7,$14(a1)
+  FF4D4C  33 44 00 16                      move.w  d4,$16(a1)
+  FF4D50  13 7c 00 06 00 10                move.b  #6,$10(a1)
+  FF4D56  61 00 fb d2                      bsr.w   Comm_RequestAndWaitAck
+  FF4D5A  61 00 fb ea                      bsr.w   Comm_WaitDone
+  FF4D5E  3f 29 00 26                      move.w  $26(a1),-(a7)           ; status
+  FF4D62  30 29 00 24                      move.w  $24(a1),d0              ; first column (high byte), number of columns (low byte)
+  FF4D66  08 07 00 02                      btst    #2,d7
+  FF4D6A  66 0c                            bne.s   .noup                   ; measuring: columns are only counted
+  FF4D6C  72 00                            moveq   #0,d1
+  FF4D6E  12 00                            move.b  d0,d1
+  FF4D70  67 16                            beq.s   .cnt
+  FF4D72  e0 48                            lsr.w   #8,d0
+  FF4D74  61 54                            bsr.s   Upload
+  FF4D76  60 10                            bra.s   .cnt
+  FF4D78  72 00                    .noup:  moveq   #0,d1
+  FF4D7A  12 00                            move.b  d0,d1
+  FF4D7C  67 0a                            beq.s   .cnt
+  FF4D7E  e0 48                            lsr.w   #8,d0
+  FF4D80  d2 40                            add.w   d0,d1
+  FF4D82  b2 46                            cmp.w   d6,d1
+  FF4D84  63 02                            bls.s   .cnt
+  FF4D86  3c 01                            move.w  d1,d6
+  FF4D88  32 1f                    .cnt:   move.w  (a7)+,d1
+  FF4D8A  08 07 00 02                      btst    #2,d7
+  FF4D8E  66 12                            bne.s   .r
+  FF4D90  08 01 00 02                      btst    #2,d1                   ; a character was drawn: typewriter pacing every 2 characters
+  FF4D94  67 0c                            beq.s   .r
+  FF4D96  52 42                            addq.w  #1,d2
+  FF4D98  0c 42 00 02                      cmpi.w  #2,d2
+  FF4D9C  65 04                            bcs.s   .r
+  FF4D9E  74 00                            moveq   #0,d2
+  FF4DA0  61 06                            bsr.s   Print_Delay
+  FF4DA2  4c df 03 99              .r:     movem.l (a7)+,d0/d3-d4/d7/a0-a1
+  FF4DA6  4e 75                            rts
+  FF4DA8  4a 38 f7 32                      tst.b   $F732.w
+  FF4DAC  67 1a                            beq.s   .r
+  FF4DAE  4a 38 f7 34                      tst.b   $F734.w
+  FF4DB2  66 0c                            bne.s   .f
+  FF4DB4  61 00 14 3c                      bsr.w   Wait_VBlank
+  FF4DB8  61 00 14 38                      bsr.w   Wait_VBlank
+  FF4DBC  61 00 14 34                      bsr.w   Wait_VBlank
+  FF4DC0  61 00 14 30              .f:     bsr.w   Wait_VBlank
+  FF4DC4  61 00 14 2c                      bsr.w   Wait_VBlank
+  FF4DC8  4e 75                    .r:     rts
+  FF4DCA  48 e7 f8 c0              Upload: movem.l d0-d4/a0-a1,-(a7)
+  FF4DCE  34 00                            move.w  d0,d2                   ; d2 = first column
+  FF4DD0  38 01                            move.w  d1,d4                   ; d4 = number of columns
+  FF4DD2  d2 42                            add.w   d2,d1
+  FF4DD4  b2 46                            cmp.w   d6,d1
+  FF4DD6  63 02                            bls.s   .u1
+  FF4DD8  3c 01                            move.w  d1,d6                   ; columns used on this line
+  FF4DDA  32 02                    .u1:    move.w  d2,d1
+  FF4DDC  ed 49                            lsl.w   #6,d1
+  FF4DDE  d2 45                            add.w   d5,d1                   ; VRAM address of the first tile
+  FF4DE0  3f 01                            move.w  d1,-(a7)
+  FF4DE2  61 00 ee 86                      bsr.w   Vdp_SetWriteAddr
+  FF4DE6  41 f9 00 20 00 00                lea     $200000,a0
+  FF4DEC  43 f9 00 c0 00 00                lea     $C00000,a1
+  FF4DF2  30 04                            move.w  d4,d0
+  FF4DF4  e9 48                            lsl.w   #4,d0
+  FF4DF6  53 40                            subq.w  #1,d0
+  FF4DF8  22 98                    .cp:    move.l  (a0)+,(a1)
+  FF4DFA  51 c8 ff fc                      dbf     d0,.cp
+  FF4DFE  32 03                            move.w  d3,d1                   ; name-table address = (row*64 + start column + column) * 2
+  FF4E00  ed 49                            lsl.w   #6,d1
+  FF4E02  d2 78 f9 88                      add.w   $F988.w,d1
+  FF4E06  d2 42                            add.w   d2,d1
+  FF4E08  d2 41                            add.w   d1,d1
+  FF4E0A  34 1f                            move.w  (a7)+,d2
+  FF4E0C  ea 4a                            lsr.w   #5,d2
+  FF4E0E  00 42 e0 00                      ori.w   #$E000,d2               ; tile number, priority, palette 3 (as the original)
+  FF4E12  61 0e                            bsr.s   .row                    ; top row: even tiles
+  FF4E14  06 41 00 80                      addi.w  #$80,d1
+  FF4E18  52 42                            addq.w  #1,d2                   ; bottom row: odd tiles
+  FF4E1A  61 06                            bsr.s   .row
+  FF4E1C  4c df 03 1f                      movem.l (a7)+,d0-d4/a0-a1
+  FF4E20  4e 75                            rts
+  FF4E22  61 00 ee 46              .row:   bsr.w   Vdp_SetWriteAddr
+  FF4E26  30 04                            move.w  d4,d0
+  FF4E28  53 40                            subq.w  #1,d0
+  FF4E2A  3f 02                            move.w  d2,-(a7)
+  FF4E2C  32 82                    .c:     move.w  d2,(a1)
+  FF4E2E  54 42                            addq.w  #2,d2
+  FF4E30  51 c8 ff fa                      dbf     d0,.c
+  FF4E34  34 1f                            move.w  (a7)+,d2
+  FF4E36  4e 75                            rts
+
+----------------------------------------------------------------------------------------------------
+$FF4F27-$FF4F27  (1 bytes)  Status screen: name field blank width
+  move.w #6,-(a7) -> #9: the character-name field is cleared over 9 cells (Woodchuck).
+
+  original:
+  FF4F24  3f 3c 00 06          move.w #$6,-(a7)
+  patched:
+  FF4F24  3f 3c 00 09          move.w #$9,-(a7)
+
+----------------------------------------------------------------------------------------------------
+$FF4F30-$FF4F31  (2 bytes)  Status screen: character name
+  bsr.w PoolName_ToBytes -> bsr.w PoolCap9 (status_8x8.s): copy at most 9 characters.
+
+  original:
+  FF4F2E  61 00 ea e4          bsr.w $FF3A14
+  patched:
+  FF4F2E  61 00 fc 76          bsr.w $FF4BA6
+
+----------------------------------------------------------------------------------------------------
+$FF513D-$FF513D  (1 bytes)  Status screen: equipment lines blank width
+  six move.w #13,-(a7) -> #22: the WPN/SHD/ARM/FT/HND/ACC lines are cleared over 22 cells.
+
+  original:
+  FF513C  00 0d 61 00          ori.b #$0,a5
+  patched:
+  FF513C  00 16 61 00          ori.b #$0,(a6)
+
+----------------------------------------------------------------------------------------------------
+$FF514D-$FF514D  (1 bytes)  Status screen: equipment lines blank width
+  six move.w #13,-(a7) -> #22: the WPN/SHD/ARM/FT/HND/ACC lines are cleared over 22 cells.
+
+  original:
+  FF514C  00 0d 61 00          ori.b #$0,a5
+  patched:
+  FF514C  00 16 61 00          ori.b #$0,(a6)
+
+----------------------------------------------------------------------------------------------------
+$FF515D-$FF515D  (1 bytes)  Status screen: equipment lines blank width
+  six move.w #13,-(a7) -> #22: the WPN/SHD/ARM/FT/HND/ACC lines are cleared over 22 cells.
+
+  original:
+  FF515C  00 0d 61 00          ori.b #$0,a5
+  patched:
+  FF515C  00 16 61 00          ori.b #$0,(a6)
+
+----------------------------------------------------------------------------------------------------
+$FF516D-$FF516D  (1 bytes)  Status screen: equipment lines blank width
+  six move.w #13,-(a7) -> #22: the WPN/SHD/ARM/FT/HND/ACC lines are cleared over 22 cells.
+
+  original:
+  FF516C  00 0d 61 00          ori.b #$0,a5
+  patched:
+  FF516C  00 16 61 00          ori.b #$0,(a6)
+
+----------------------------------------------------------------------------------------------------
+$FF517D-$FF517D  (1 bytes)  Status screen: equipment lines blank width
+  six move.w #13,-(a7) -> #22: the WPN/SHD/ARM/FT/HND/ACC lines are cleared over 22 cells.
+
+  original:
+  FF517C  00 0d 61 00          ori.b #$0,a5
+  patched:
+  FF517C  00 16 61 00          ori.b #$0,(a6)
+
+----------------------------------------------------------------------------------------------------
+$FF518D-$FF518D  (1 bytes)  Status screen: equipment lines blank width
+  six move.w #13,-(a7) -> #22: the WPN/SHD/ARM/FT/HND/ACC lines are cleared over 22 cells.
+
+  original:
+  FF518C  00 0d 61 00          ori.b #$0,a5
+  patched:
+  FF518C  00 16 61 00          ori.b #$0,(a6)
+
+----------------------------------------------------------------------------------------------------
+$FF5210-$FF5219  (10 bytes)  Status screen: equipment names
+  two bsr.w PoolName_ToBytes -> bsr.w PoolCap22: equipment names up to 22 characters.
+
+  original:
+  FF520E  61 00 e8 04          bsr.w $FF3A14
+  FF5212  60 06                bra.s $FF521A
+  FF5214  70 09                moveq #9,d0
+  FF5216  61 00 e7 fc          bsr.w $FF3A14
+  patched:
+  FF520E  61 00 f9 a0          bsr.w $FF4BB0
+  FF5212  60 06                bra.s $FF521A
+  FF5214  70 09                moveq #9,d0
+  FF5216  61 00 f9 98          bsr.w $FF4BB0
+
+----------------------------------------------------------------------------------------------------
+$FF5244-$FF5245  (2 bytes)  Status screen: item list
+  bsr.w PoolName_ToBytes -> bsr.w PoolCap13 (= PoolItem): item names up to 12 characters, abbreviated (v13).
+
+  original:
+  FF5242  61 00 e7 d0          bsr.w $FF3A14
+  patched:
+  FF5242  61 00 f9 68          bsr.w $FF4BAC
+
+----------------------------------------------------------------------------------------------------
+$FF5270-$FF527B  (12 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5270  c3 de a8 b0 c4 de 20 4c 45 56 45 4c              ﾃﾞｨｰﾄﾞ LEVEL
+  patched:
+  FF5270  20 20 20 20 20 20 20 20 20 20 4c 56                        LV
+
+----------------------------------------------------------------------------------------------------
+$FF5303-$FF530E  (12 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5303  bf b3 cb de 20 2d 2d 00 20 cc de b7              ｿｳﾋﾞ --. ﾌﾞｷ
+  patched:
+  FF5303  47 45 41 52 20 2d 2d 00 20 57 50 4e              GEAR --. WPN
+
+----------------------------------------------------------------------------------------------------
+$FF5329-$FF532B  (3 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5329  c0 c3 20                                         ﾀﾃ 
+  patched:
+  FF5329  53 48 44                                         SHD
+
+----------------------------------------------------------------------------------------------------
+$FF5346-$FF5348  (3 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5346  d6 db b2                                         ﾖﾛｲ
+  patched:
+  FF5346  41 52 4d                                         ARM
+
+----------------------------------------------------------------------------------------------------
+$FF5363-$FF5364  (2 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5363  b1 bc                                            ｱｼ
+  patched:
+  FF5363  46 54                                            FT
+
+----------------------------------------------------------------------------------------------------
+$FF5380-$FF5382  (3 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5380  b3 c3 de                                         ｳﾃﾞ
+  patched:
+  FF5380  48 4e 44                                         HND
+
+----------------------------------------------------------------------------------------------------
+$FF539D-$FF539F  (3 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF539D  bf c9 c0                                         ｿﾉﾀ
+  patched:
+  FF539D  41 43 43                                         ACC
+
+----------------------------------------------------------------------------------------------------
+$FF53BC-$FF53BF  (4 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF53BC  b1 b2 c3 d1                                      ｱｲﾃﾑ
+  patched:
+  FF53BC  49 54 45 4d                                      ITEM
+
+----------------------------------------------------------------------------------------------------
+$FF543B-$FF5470  (54 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF543B  b7 de c9 b3 20 da cd de d9 20 2d 2d 00 20 c0 c3  ｷﾞﾉｳ ﾚﾍﾞﾙ --. ﾀﾃ
+  FF544B  20 20 20 3a 20 20 20 b9 dd 20 20 20 3a 20 20 20     :   ｹﾝ   :   
+  FF545B  d8 ae b3 c3 3a 20 20 00 20 c4 cb de 20 20 3a 20  ﾘｮｳﾃ:  . ﾄﾋﾞ  : 
+  FF546B  20 20 b5 c9 ce ba                                  ｵﾉﾎｺ
+  patched:
+  FF543B  53 4b 49 4c 4c 20 4c 56 4c 20 2d 2d 00 20 53 48  SKILL LVL --. SH
+  FF544B  4c 44 20 3a 20 20 20 53 57 4f 52 44 3a 20 20 20  LD :   SWORD:   
+  FF545B  32 48 4e 44 3a 20 20 00 20 42 4f 57 20 20 3a 20  2HND:  . BOW  : 
+  FF546B  20 20 41 58 45 20                                  AXE 
+
+----------------------------------------------------------------------------------------------------
+$FF5479-$FF54A5  (45 bytes)  Status screen template
+  Half-width katakana labels replaced by English in place; every field keeps its address: LV, -- GEAR --, WPN SHD ARM FT HND ACC, -- ITEM --, -- SKILL LVL --, SHLD SWORD 2HND BOW AXE, -- MAGIC LV --, SORCERY DIVINE SPIRIT.
+
+  original:
+  FF5479  cf ce b3 20 da cd de d9 20 2d 2d 00 20 ba c0 de  ﾏﾎｳ ﾚﾍﾞﾙ --. ｺﾀﾞ
+  FF5489  b2 ba de 20 3a 20 20 20 20 20 bc dd be b2 cf ce  ｲｺﾞ :     ｼﾝｾｲﾏﾎ
+  FF5499  b3 3a 20 20 00 20 be b2 da b2 cf ce b3           ｳ:  . ｾｲﾚｲﾏﾎｳ
+  patched:
+  FF5479  4d 41 47 49 43 20 4c 56 20 2d 2d 00 20 53 4f 52  MAGIC LV --. SOR
+  FF5489  43 45 52 59 3a 20 20 20 20 20 20 44 49 56 49 4e  CERY:      DIVIN
+  FF5499  45 3a 20 20 00 20 53 50 49 52 49 54 20           E:  . SPIRIT 
+
+----------------------------------------------------------------------------------------------------
+$FF5AC0-$FF5AC9  (10 bytes)  Magic school names
+  12-byte slots: 古代語 / 神聖魔法 / 精霊魔法 -> Sorcery / Divine / Spirit.
+
+  original:
+  FF5AC0  8c c3 91 e3 8c ea 81 40 81 40                    古代語..
+  patched:
+  FF5AC0  53 6f 72 63 65 72 79 00 00 00                    Sorcery...
+
+----------------------------------------------------------------------------------------------------
+$FF5AD4-$FF5ADD  (10 bytes)  Magic school names
+  12-byte slots: 古代語 / 神聖魔法 / 精霊魔法 -> Sorcery / Divine / Spirit.
+
+  original:
+  FF5AD4  90 5f 90 b9 96 82 96 40 81 40                    神聖魔法.
+  patched:
+  FF5AD4  44 69 76 69 6e 65 00 00 00 00                    Divine....
+
+----------------------------------------------------------------------------------------------------
+$FF5AE8-$FF5AF1  (10 bytes)  Magic school names
+  12-byte slots: 古代語 / 神聖魔法 / 精霊魔法 -> Sorcery / Divine / Spirit.
+
+  original:
+  FF5AE8  90 b8 97 ec 96 82 96 40 81 40                    精霊魔法.
+  patched:
+  FF5AE8  53 70 69 72 69 74 00 00 00 00                    Spirit....
+
+----------------------------------------------------------------------------------------------------
+$FF5B00-$FF5BD0  (209 bytes)  Potion menu; Potion label; Spell name pointer table; Spell names
+  16-byte slots: "ＬＰ回復　　%D" etc. -> "LP Potion   " + byte 02 (the printer's %D code), "Move Potion " + 03, "Wake Potion " + 04.
+  ポーション -> Potion.
+  28 pointers to the spell names (table $FF5B3C) and every other long that pointed at an old name now point at the English names.
+  The old Japanese spell strings are blanked; the 26 different English names (WEAPON ... UNDINE ATTACK, POTION) are placed in the freed space and in the unused tails of the patched code regions (Tools/vwf_asm_patch.py, "spell names").
+
+  original:
+  FF5B00  82 6b 82 6f 89 f1 95 9c 81 40 81 40 25 44 00 00  ＬＰ回復..%D..
+  FF5B10  88 da 93 ae 97 cd 89 f1 95 9c 81 40 25 45 00 00  移動力回復.%E..
+  FF5B20  96 da 8a 6f 82 dc 82 b5 81 40 81 40 25 46 00 00  目覚まし..%F..
+  FF5B30  83 7c 81 5b 83 56 83 87 83 93 00 00 00 ff 5b c1  ポーション....[ﾁ
+  FF5B40  00 ff 5d 1e 00 ff 5d 29 00 ff 5d 2f 00 ff 5d 3e  ..]...])..]/..]>
+  FF5B50  00 ff 5d 49 00 ff 5d 55 00 ff 5d 5e 00 ff 5d 88  ..]I..]U..]^..]�
+  FF5B60  00 ff 5d 93 00 ff 5d 9a 00 ff 5d 9e 00 ff 5d a4  ..]�..]�..]�..]､
+  FF5B70  00 ff 5d ac 00 ff 5d c8 00 ff 5d cd 00 ff 5d d7  ..]ｬ..]ﾈ..]ﾍ..]ﾗ
+  FF5B80  00 ff 5e 08 00 ff 5e 15 00 ff 5e 27 00 ff 5e 30  ..^...^...^'..^0
+  FF5B90  00 ff 5e 3f 00 ff 5e 49 00 ff 5e 53 00 ff 5e 5e  ..^?..^I..^S..^^
+  FF5BA0  00 ff 5b ac 00 ff 5b b3 00 ff 5b ba ce df b0 bc  ..[ｬ..[ｳ..[ｺﾎﾟｰｼ
+  FF5BB0  ae dd 00 ce df b0 bc ae dd 00 ce df b0 bc ae dd  ｮﾝ.ﾎﾟｰｼｮﾝ.ﾎﾟｰｼｮﾝ
+  FF5BC0  00 d3 af c3 b2 d9 cc de b7 20 20 20 20 20 20 20  .ﾓｯﾃｲﾙﾌﾞｷ       
+  FF5BD0  20                                                
+  patched:
+  FF5B00  4c 50 20 50 6f 74 69 6f 6e 20 20 20 02 00 00 00  LP Potion   ....
+  FF5B10  4d 6f 76 65 20 50 6f 74 69 6f 6e 20 03 00 00 00  Move Potion ....
+  FF5B20  57 61 6b 65 20 50 6f 74 69 6f 6e 20 04 00 00 00  Wake Potion ....
+  FF5B30  50 6f 74 69 6f 6e 00 00 00 00 00 00 00 ff 4b 85  Potion........K.
+  FF5B40  00 ff 4a f1 00 ff 4b 7e 00 ff 4e 59 00 ff 4a fd  ..J...K~..NY..J.
+  FF5B50  00 ff 4b 49 00 ff 4b 5e 00 ff 4e ad 00 ff 4b 32  ..KI..K^..N...K2
+  FF5B60  00 ff 4b 67 00 ff 4b 92 00 ff 4a b2 00 ff 4b 3e  ..Kg..K...J...K>
+  FF5B70  00 ff 4b 6f 00 ff 4b 8c 00 ff 4e 38 00 ff 4b 54  ..Ko..K...N8..KT
+  FF5B80  00 ff 4a a0 00 ff 4e 49 00 ff 4a e4 00 ff 4e 68  ..J...NI..J...Nh
+  FF5B90  00 ff 4e a0 00 ff 4e 93 00 ff 4e 77 00 ff 4e 85  ..N...N...Nw..N.
+  FF5BA0  00 ff 4b 77 00 ff 4b 77 00 ff 4b 77 00 00 00 00  ..Kw..Kw..Kw....
+  FF5BB0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5BC0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5BD0  00                                               .
+
+----------------------------------------------------------------------------------------------------
+$FF5D00-$FF5D65  (102 bytes)  Spell names
+  The old Japanese spell strings are blanked; the 26 different English names (WEAPON ... UNDINE ATTACK, POTION) are placed in the freed space and in the unused tails of the patched code regions (Tools/vwf_asm_patch.py, "spell names").
+
+  original:
+  FF5D00  5d 1e 00 ff 5d 29 00 ff 5d 2f 00 ff 5d 3e 00 ff  ]...])..]/..]>..
+  FF5D10  5d 49 00 ff 5d 55 00 ff 5d 5e 00 00 00 00 b4 c8  ]I..]U..]^....ｴﾈ
+  FF5D20  d9 b7 de b0 ce de d9 c4 00 bc b0 d9 c4 de 00 b4  ﾙｷﾞｰﾎﾞﾙﾄ.ｼｰﾙﾄﾞ.ｴ
+  FF5D30  dd c1 ac dd c3 af c4 de b3 aa ce df dd 00 bd d8  ﾝﾁｬﾝﾃｯﾄﾞｳｪﾎﾟﾝ.ｽﾘ
+  FF5D40  b0 cc df b8 d7 b3 c4 de 00 bd ca df b2 c0 de b0  ｰﾌﾟｸﾗｳﾄﾞ.ｽﾊﾟｲﾀﾞｰ
+  FF5D50  b3 aa cc de 00 cc a7 b2 b1 ce de b0 d9 00 cc de  ｳｪﾌﾞ.ﾌｧｲｱﾎﾞｰﾙ.ﾌﾞ
+  FF5D60  d8 bb de b0 c4 de                                ﾘｻﾞｰﾄﾞ
+  patched:
+  FF5D00  4a f1 00 ff 4b 7e 00 ff 4e 59 00 ff 4a fd 00 ff  J...K~..NY..J...
+  FF5D10  4b 49 00 ff 4b 5e 00 ff 4e ad 00 00 00 00 00 00  KI..K^..N.......
+  FF5D20  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5D30  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5D40  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5D50  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5D60  00 00 00 00 00 00                                ......
+
+----------------------------------------------------------------------------------------------------
+$FF5D6E-$FF5DB1  (68 bytes)  Spell names
+  The old Japanese spell strings are blanked; the 26 different English names (WEAPON ... UNDINE ATTACK, POTION) are placed in the freed space and in the unused tails of the patched code regions (Tools/vwf_asm_patch.py, "spell names").
+
+  original:
+  FF5D6E  5d 88 00 ff 5d 93 00 ff 5d 9a 00 ff 5d 9e 00 ff  ]�..]�..]�..]�..
+  FF5D7E  5d a4 00 ff 5d ac 00 00 00 00 c0 b0 dd b1 dd c3  ]､..]ｬ....ﾀｰﾝｱﾝﾃ
+  FF5D8E  de af c4 de 00 cb b0 d8 dd b8 de 00 b7 ad b1 00  ﾞｯﾄﾞ.ﾋｰﾘﾝｸﾞ.ｷｭｱ.
+  FF5D9E  b3 b0 dd bd de 00 d8 bc de aa c8 b0 c4 00 d8 cc  ｳｰﾝｽﾞ.ﾘｼﾞｪﾈｰﾄ.ﾘﾌ
+  FF5DAE  da af bc ad                                      ﾚｯｼｭ
+  patched:
+  FF5D6E  4b 32 00 ff 4b 67 00 ff 4b 92 00 ff 4a b2 00 ff  K2..Kg..K...J...
+  FF5D7E  4b 3e 00 ff 4b 6f 00 00 00 00 00 00 00 00 00 00  K>..Ko..........
+  FF5D8E  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5D9E  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5DAE  00 00 00 00                                      ....
+
+----------------------------------------------------------------------------------------------------
+$FF5DBA-$FF5DDD  (36 bytes)  Spell names
+  The old Japanese spell strings are blanked; the 26 different English names (WEAPON ... UNDINE ATTACK, POTION) are placed in the freed space and in the unused tails of the patched code regions (Tools/vwf_asm_patch.py, "spell names").
+
+  original:
+  FF5DBA  5d c8 00 ff 5d cd 00 ff 5d d7 00 00 00 00 cc db  ]ﾈ..]ﾍ..]ﾗ....ﾌﾛ
+  FF5DCA  bd c4 00 bb d3 dd b4 da d2 dd c0 d9 00 b1 b2 bd  ｽﾄ.ｻﾓﾝｴﾚﾒﾝﾀﾙ.ｱｲｽ
+  FF5DDA  bd c4 b0 d1                                      ｽﾄｰﾑ
+  patched:
+  FF5DBA  4b 8c 00 ff 4e 38 00 ff 4b 54 00 00 00 00 00 00  K...N8..KT......
+  FF5DCA  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5DDA  00 00 00 00                                      ....
+
+----------------------------------------------------------------------------------------------------
+$FF5DE6-$FF5E69  (132 bytes)  Spell names
+  The old Japanese spell strings are blanked; the 26 different English names (WEAPON ... UNDINE ATTACK, POTION) are placed in the freed space and in the unused tails of the patched code regions (Tools/vwf_asm_patch.py, "spell names").
+
+  original:
+  FF5DE6  5e 08 00 ff 5e 15 00 ff 5e 27 00 ff 5e 30 00 ff  ^...^...^'..^0..
+  FF5DF6  5e 3f 00 ff 5e 49 00 ff 5e 53 00 ff 5e 5e 00 00  ^?..^I..^S..^^..
+  FF5E06  00 00 bb d7 cf dd c0 de b0 20 b1 c0 af b8 00 bb  ..ｻﾗﾏﾝﾀﾞｰ ｱﾀｯｸ.ｻ
+  FF5E16  d7 cf dd c0 de b0 20 b4 dd c1 ac dd c3 af c4 de  ﾗﾏﾝﾀﾞｰ ｴﾝﾁｬﾝﾃｯﾄﾞ
+  FF5E26  00 bc d9 cc 20 b1 c0 af b8 00 b3 dd c3 de a8 b0  .ｼﾙﾌ ｱﾀｯｸ.ｳﾝﾃﾞｨｰ
+  FF5E36  c8 20 cb b0 d8 dd b8 de 00 c9 b0 d1 20 bc b0 d9  ﾈ ﾋｰﾘﾝｸﾞ.ﾉｰﾑ ｼｰﾙ
+  FF5E46  c4 de 00 c9 b0 d1 20 b1 c0 af b8 00 00 bc d9 cc  ﾄﾞ.ﾉｰﾑ ｱﾀｯｸ..ｼﾙﾌ
+  FF5E56  20 d8 cc da af bc ad 00 b3 dd c3 de a8 b0 c8 20   ﾘﾌﾚｯｼｭ.ｳﾝﾃﾞｨｰﾈ 
+  FF5E66  b1 c0 af b8                                      ｱﾀｯｸ
+  patched:
+  FF5DE6  4a a0 00 ff 4e 49 00 ff 4a e4 00 ff 4e 68 00 ff  J...NI..J...Nh..
+  FF5DF6  4e a0 00 ff 4e 93 00 ff 4e 77 00 ff 4e 85 00 00  N...N...Nw..N...
+  FF5E06  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5E16  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5E26  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5E36  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5E46  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5E56  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  FF5E66  00 00 00 00                                      ....
+
+----------------------------------------------------------------------------------------------------
+$FF6D20-$FF6D41  (34 bytes)  Battle command names
+  6-byte slots (tables $FF6CF4/$FF6D0C/$FF6D44): 攻撃 移動 魔法 道具 退却 待機 -> Fight Move Magic Item Flee Wait.
+
+  original:
+  FF6D20  8d 55 8c 82 00 00 88 da 93 ae 00 00 96 82 96 40  攻撃..移動..魔法
+  FF6D30  00 00 93 b9 8b ef 00 00 91 de 8b 70 00 00 91 d2  ..道具..退却..待
+  FF6D40  8b 40                                            機
+  patched:
+  FF6D20  46 69 67 68 74 00 4d 6f 76 65 00 00 4d 61 67 69  Fight.Move..Magi
+  FF6D30  63 00 49 74 65 6d 00 00 46 6c 65 65 00 00 57 61  c.Item..Flee..Wa
+  FF6D40  69 74                                            it
+
+----------------------------------------------------------------------------------------------------
+$FF6D4C-$FF6D55  (10 bytes)  Battle command names
+  6-byte slots (tables $FF6CF4/$FF6D0C/$FF6D44): 攻撃 移動 魔法 道具 退却 待機 -> Fight Move Magic Item Flee Wait.
+
+  original:
+  FF6D4C  8d 55 8c 82 00 00 91 d2 8b 40                    攻撃..待機
+  patched:
+  FF6D4C  46 69 67 68 74 00 57 61 69 74                    Fight.Wait
+

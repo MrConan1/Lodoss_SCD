@@ -1,0 +1,114 @@
+FF4BA6  3f 3c 00 09                      move.w  #9,-(a7)
+FF4BAA  60 0e                            bra.s   PoolCopy
+FF4BAC  60 00 00 7a                      bra.w   PoolItem
+FF4BB0  3f 3c 00 16                      move.w  #22,-(a7)
+FF4BB4  60 04                            bra.s   PoolCopy
+FF4BB6  3f 3c 00 ff                      move.w  #255,-(a7)
+FF4BBA  48 e7 c0 90                      movem.l d0-d1/a0/a3,-(a7)       ; Out: nothing (no terminator written, a0 unchanged)
+FF4BBE  32 2f 00 10                      move.w  16(a7),d1               ; limit word (just above the 4 saved longs)
+FF4BC2  d0 40                            add.w   d0,d0
+FF4BC4  47 f9 00 20 e0 00                lea     $0020E000,a3            ; index table
+FF4BCA  30 33 00 00                      move.w  0(a3,d0.w),d0
+FF4BCE  47 f9 00 20 e4 00                lea     $0020E400,a3            ; string pool
+FF4BD4  47 f3 00 00                      lea     0(a3,d0.w),a3
+FF4BD8  10 1b                    .copy:  move.b  (a3)+,d0
+FF4BDA  67 0c                            beq.s   .end
+FF4BDC  0c 00 00 1f                      cmpi.b  #$1F,d0                 ; pad byte
+FF4BE0  67 f6                            beq.s   .copy
+FF4BE2  10 c0                            move.b  d0,(a0)+
+FF4BE4  53 41                            subq.w  #1,d1
+FF4BE6  66 f0                            bne.s   .copy
+FF4BE8  4c df 09 03              .end:   movem.l (a7)+,d0-d1/a0/a3
+FF4BEC  54 8f                            addq.l  #2,a7                   ; drop the limit word
+FF4BEE  4e 75                            rts
+FF4BF0  70 00                    .next:  moveq   #0,d0                   ; d1 = $E760 (ASCII cell base), d2 = $E71C, a1 = VDP data port
+FF4BF2  10 18                            move.b  (a0)+,d0
+FF4BF4  67 2c                            beq.s   .end
+FF4BF6  6b 24                            bmi.s   .kana
+FF4BF8  0c 00 00 1f                      cmpi.b  #$1F,d0                 ; pad byte: nothing
+FF4BFC  67 f2                            beq.s   .next
+FF4BFE  0c 00 00 61                      cmpi.b  #$61,d0
+FF4C02  65 0a                            bcs.s   .chk
+FF4C04  0c 00 00 7b                      cmpi.b  #$7B,d0
+FF4C08  64 0a                            bcc.s   .blank
+FF4C0A  04 00 00 20                      subi.b  #$20,d0                 ; a-z -> A-Z
+FF4C0E  0c 00 00 5d              .chk:   cmpi.b  #$5D,d0
+FF4C12  65 02                            bcs.s   .put
+FF4C14  70 20                    .blank: moveq   #$20,d0                 ; ] ^ _ ` { | } ~ $7F: no tile, print a space
+FF4C16  d0 41                    .put:   add.w   d1,d0
+FF4C18  32 80                            move.w  d0,(a1)
+FF4C1A  60 d4                            bra.s   .next
+FF4C1C  d0 42                    .kana:  add.w   d2,d0                   ; half-width katakana as before
+FF4C1E  32 80                            move.w  d0,(a1)
+FF4C20  60 ce                            bra.s   .next
+FF4C22  4c df 02 06              .end:   movem.l (a7)+,d1-d2/a1
+FF4C26  4e 75                            rts
+FF4C28  48 e7 e0 70                      movem.l d0-d2/a1-a3,-(a7)
+FF4C2C  43 f9 00 ff 4c de                lea     AbbrTab,a1
+FF4C32  12 19                    .find:  move.b  (a1)+,d1                ; entry: pool number, 12 bytes (0-padded); 0 ends the table
+FF4C34  67 00 00 1e                      beq.w   .rule
+FF4C38  b2 00                            cmp.b   d0,d1
+FF4C3A  67 06                            beq.s   .tab
+FF4C3C  43 e9 00 0c                      lea     12(a1),a1
+FF4C40  60 f0                            bra.s   .find
+FF4C42  74 0b                    .tab:   moveq   #11,d2
+FF4C44  12 19                    .tc:    move.b  (a1)+,d1
+FF4C46  67 00 00 90                      beq.w   .done
+FF4C4A  10 c1                            move.b  d1,(a0)+
+FF4C4C  51 ca ff f6                      dbf     d2,.tc
+FF4C50  60 00 00 86                      bra.w   .done
+FF4C54  d0 40                    .rule:  add.w   d0,d0
+FF4C56  47 f9 00 20 e0 00                lea     $0020E000,a3            ; index table
+FF4C5C  30 33 00 00                      move.w  0(a3,d0.w),d0
+FF4C60  47 f9 00 20 e4 00                lea     $0020E400,a3            ; string pool
+FF4C66  47 f3 00 00                      lea     0(a3,d0.w),a3
+FF4C6A  24 4b                            movea.l a3,a2
+FF4C6C  74 00                            moveq   #0,d2                   ; d2 = length without pad bytes
+FF4C6E  12 1a                    .cnt:   move.b  (a2)+,d1
+FF4C70  67 0a                            beq.s   .go
+FF4C72  0c 01 00 1f                      cmpi.b  #$1F,d1
+FF4C76  67 f6                            beq.s   .cnt
+FF4C78  52 42                            addq.w  #1,d2
+FF4C7A  60 f2                            bra.s   .cnt
+FF4C7C  70 0c                    .go:    moveq   #12,d0                  ; cells left
+FF4C7E  12 1b                    .copy:  move.b  (a3)+,d1
+FF4C80  67 56                            beq.s   .done
+FF4C82  0c 01 00 1f                      cmpi.b  #$1F,d1
+FF4C86  67 f6                            beq.s   .copy
+FF4C88  0c 42 00 0c                      cmpi.w  #12,d2
+FF4C8C  6f 44                            ble.s   .put                    ; fits: copy as is
+FF4C8E  0c 01 00 20                      cmpi.b  #$20,d1
+FF4C92  66 0e                            bne.s   .sw
+FF4C94  0c 13 00 2b                      cmpi.b  #$2B,(a3)               ; ' +' -> '+'
+FF4C98  67 e4                            beq.s   .copy
+FF4C9A  0c 13 00 2d                      cmpi.b  #$2D,(a3)               ; ' -' -> '-'
+FF4C9E  67 de                            beq.s   .copy
+FF4CA0  60 30                            bra.s   .put
+FF4CA2  0c 01 00 53              .sw:    cmpi.b  #$53,d1                 ; "Sword" -> "Swd"
+FF4CA6  66 2a                            bne.s   .put
+FF4CA8  0c 13 00 77                      cmpi.b  #$77,(a3)
+FF4CAC  66 24                            bne.s   .put
+FF4CAE  0c 2b 00 6f 00 01                cmpi.b  #$6F,1(a3)
+FF4CB4  66 1c                            bne.s   .put
+FF4CB6  0c 2b 00 72 00 02                cmpi.b  #$72,2(a3)
+FF4CBC  66 14                            bne.s   .put
+FF4CBE  0c 2b 00 64 00 03                cmpi.b  #$64,3(a3)
+FF4CC4  66 0c                            bne.s   .put
+FF4CC6  10 c1                            move.b  d1,(a0)+
+FF4CC8  10 fc 00 77                      move.b  #$77,(a0)+
+FF4CCC  56 8b                            addq.l  #3,a3                   ; the 'd' is copied next
+FF4CCE  55 40                            subq.w  #2,d0
+FF4CD0  60 ac                            bra.s   .copy
+FF4CD2  10 c1                    .put:   move.b  d1,(a0)+
+FF4CD4  53 40                            subq.w  #1,d0
+FF4CD6  66 a6                            bne.s   .copy
+FF4CD8  4c df 0e 07              .done:  movem.l (a7)+,d0-d2/a1-a3
+FF4CDC  4e 75                            rts
+FF4CDE  43 4c 74 68 72 20 41 72..         dc.b    67,"Lthr Armor",0,0
+FF4CEB  61 52 65 73 2e 20 52 69..         dc.b    97,"Res. Ring+1",0
+FF4CF8  62 52 65 73 2e 20 52 69..         dc.b    98,"Res. Ring+2",0
+FF4D05  64 53 70 64 2e 20 42 6f..         dc.b    100,"Spd. Boots+1"
+FF4D12  65 53 70 64 2e 20 42 6f..         dc.b    101,"Spd. Boots+2"
+FF4D1F  00                               dc.b    0
+FF3A14  60 00 11 a0                      bra.w   PoolCapAny
+FF3C50  60 00 0f 9e                      bra.w   P8Loop
