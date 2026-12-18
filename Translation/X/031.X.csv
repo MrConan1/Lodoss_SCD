@@ -1,0 +1,121 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,message,scene,0x6D9E,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,Shopkeeper:{n}Welcome to the arena! With your skills...
+73,message_cont,scene,0x6DA8,8,C20DFC33C,(part of the message above),,,,闘技場へようこそ,
+74,message_cont,scene,0x6DBC,11,C2B5E25BD,(part of the message above),,,,あなた達の腕なら・・・,
+75,message,scene,0x6F0A,10,C902FFC85,"28x3 tiles, 216 px/line, 3 lines",,,,レベル１クラスですね,you'd be in the Level 1 class.
+76,message,scene,0x6F26,12,C2AF906FD,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスターを選ぶかね,Which monster will you choose?
+77,menu,scene,0x6F46,4,C695B2946,"menu, width 18 tiles",,,,ゴブリン,Goblin
+78,menu,scene,0x6F56,3,C4779084B,"menu, width 18 tiles",,,,ゾンビ,Zombie
+79,menu,scene,0x6F64,4,CE1286E41,"menu, width 18 tiles",,,,アサシン,Assassin
+80,menu,scene,0x6F74,8,C119290C2,"menu, width 18 tiles",,,,バンパイアバット,Vampire Bat
+81,message,scene,0x7004,10,C4DB92500,"28x3 tiles, 216 px/line, 3 lines",,,,レベル２クラスですね,you'd be in the Level 2 class.
+82,message,scene,0x7020,12,C2AF906FD,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスターを選ぶかね,Which monster will you choose?
+83,menu,scene,0x7040,5,C8D05D9B9,"menu, width 18 tiles",,,,キャサリン,Catherine
+84,menu,scene,0x7052,3,CCDF17B64,"menu, width 18 tiles",,,,メイジ,Mage
+85,menu,scene,0x7060,6,CDCFEBBF0,"menu, width 18 tiles",,,,アサシンＬ２,Assassin L2
+86,menu,scene,0x7074,7,CC410693C,"menu, width 18 tiles",,,,ウッドゴーレム,Wood Golem
+87,message,scene,0x7102,10,CF07349CE,"28x3 tiles, 216 px/line, 3 lines",,,,レベル３クラスですね,you'd be in the Level 3 class.
+88,message,scene,0x711E,12,C2AF906FD,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスターを選ぶかね,Which monster will you choose?
+89,menu,scene,0x713E,3,CFE3C3AAB,"menu, width 18 tiles",,,,竜牙兵,Spartoi
+90,menu,scene,0x714C,5,C72FACD85,"menu, width 18 tiles",,,,グリフォン,Griffon
+91,menu,scene,0x715E,4,C781DBC41,"menu, width 18 tiles",,,,トロール,Troll
+92,menu,scene,0x716E,5,C0C5F17A6,"menu, width 18 tiles",,,,ガーゴイル,Gargoyle
+93,message,scene,0x71F8,10,C2DE5904B,"28x3 tiles, 216 px/line, 3 lines",,,,レベル４クラスですね,you'd be in the Level 4 class.
+94,message,scene,0x7214,12,C2AF906FD,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスターを選ぶかね,Which monster will you choose?
+95,menu,scene,0x7234,5,CBB7E959C,"menu, width 18 tiles",,,,スペクター,Specter
+96,menu,scene,0x7246,7,CE18AA031,"menu, width 18 tiles",,,,メイジと竜牙兵,Mage & Spartoi
+97,menu,scene,0x725C,5,CD7B47EC9,"menu, width 18 tiles",,,,スパイダー,Spider
+98,menu,scene,0x726E,11,C74CD2E3C,"menu, width 18 tiles",,,,ウッドゴーレムとメイジ,Wood Golem & Mage
+99,message,scene,0x7304,10,C50969613,"28x3 tiles, 216 px/line, 3 lines",,,,レベル５クラスですね,you'd be in the Level 5 class.
+100,message,scene,0x7320,11,C55BA88FF,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスター選ぶかね,Which monster will you choose?
+101,menu,scene,0x733E,6,C89C8C2A3,"menu, width 18 tiles",,,,キャサリンズ,Catherines
+102,menu,scene,0x7352,7,C917AF63A,"menu, width 18 tiles",,,,ソウルイーター,Soul Eater
+103,menu,scene,0x7368,6,C997D290C,"menu, width 18 tiles",,,,リザードマン,Lizardman
+104,menu,scene,0x737C,5,C9FD6D187,"menu, width 18 tiles",,,,ユニコーン,Unicorn
+105,message,scene,0x7406,10,C8D004F96,"28x3 tiles, 216 px/line, 3 lines",,,,レベル６クラスですね,you'd be in the Level 6 class.
+106,message,scene,0x7422,12,C2AF906FD,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスターを選ぶかね,Which monster will you choose?
+107,menu,scene,0x7442,12,C7B9B2A57,"menu, width 18 tiles",,,,リザードマンとスペクター,Lizardman & Specter
+108,menu,scene,0x7462,12,C9F3991C3,"menu, width 18 tiles",,,,ブロンズゴーレムとメイジ,Bronze Golem & Mage
+109,menu,scene,0x7482,12,CF57C5FD4,"menu, width 18 tiles",,,,ミノタウロスとスペクター,Minotaur & Specter
+110,menu,scene,0x74A2,6,CA5B0F4AF,"menu, width 18 tiles",,,,ミノタウロス,Minotaur
+111,message,scene,0x752E,10,C30CA2358,"28x3 tiles, 216 px/line, 3 lines",,,,レベル７クラスですね,you'd be in the Level 7 class.
+112,message,scene,0x754A,12,C2AF906FD,"28x3 tiles, 216 px/line, 3 lines",,,,どのモンスターを選ぶかね,Which monster will you choose?
+113,menu,scene,0x756A,8,C8F1D6D63,"menu, width 18 tiles",,,,ブロンズゴーレム,Bronze Golem
+114,menu,scene,0x7582,4,CCCA36B0D,"menu, width 18 tiles",,,,ドラゴン,Dragon
+115,menu,scene,0x7592,9,CE203B581,"menu, width 18 tiles",,,,ファイヤーゴーレム,Fire Golem
+116,menu,scene,0x75AC,10,CA0D37015,"menu, width 18 tiles",,,,ブロンズミノタウロス,Bronze Minotaur
+117,message,scene,0x7640,10,CED5CFADD,"28x3 tiles, 216 px/line, 3 lines",,,,レベル８クラスですね,you'd be in the Level 8 class.
+118,message,scene,0x765C,6,C8247E382,"28x3 tiles, 216 px/line, 3 lines",,,,誰を選ぶかね,Who will you choose?
+119,menu,scene,0x7670,11,CB87EB475,"menu, width 18 tiles",,,,ピロテースとアシュラム,Pirotess & Ashram
+120,menu,scene,0x768E,9,CEFC9A975,"menu, width 18 tiles",,,,バグナードとベルド,Wagnard & Beld

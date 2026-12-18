@@ -1,0 +1,164 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,message,scene,0x6DE6,4,C767123EC,"6x1 tiles, 48 px/line, 1 lines",,,,オアシス,Oasis
+73,message,scene,0x6F5E,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,"Azumo:{n}I am Azumo, chief of the shamans. What do you want?"
+74,message_cont,scene,0x6F6A,16,CEAC1CCCD,(part of the message above),,,,わしがシャーマンの長アズモだが、,
+75,message_cont,scene,0x6F8E,6,CDD42B106,(part of the message above),,,,何か用かな？,
+76,message,scene,0x6FA2,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}We are looking for a shaman named Jado. Do you know him?
+77,message_cont,scene,0x6FB0,18,CE21B9FE9,(part of the message above),,,,ジャドという名前のシャーマンを探して,
+78,message_cont,scene,0x6FD8,17,CFB96D24B,(part of the message above),,,,いるのですが、ご存知ありませんか？,
+79,message,scene,0x7002,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,Azumo:{n}That one clashed with our chief Nardia and left the oasis.
+80,message_cont,scene,0x700E,18,C4D29E9F1,(part of the message above),,,,あいつなら族長のナルディアと対立して,
+81,message_cont,scene,0x7036,14,C8DADDF4A,(part of the message above),,,,オアシスを出ていったきりだが,
+82,message,scene,0x705A,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Do you know anywhere he might go?
+83,message_cont,scene,0x7068,18,CF017DBAD,(part of the message above),,,,どこか立ち寄りそうな所は知りませんか,
+84,message,scene,0x7094,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,"Azumo:{n}I believe he used to visit Lucid, a merchant in Blade."
+85,message_cont,scene,0x70A0,18,CA42DE24E,(part of the message above),,,,たしか、ブレードにあるルシードという,
+86,message_cont,scene,0x70C8,16,CB5D63628,(part of the message above),,,,商人の店に出入りしていたようだが,
+87,message,scene,0x70F0,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Thank you. We'll go there at once.
+88,message_cont,scene,0x70FE,10,C79449138,(part of the message above),,,,ありがとうございます,
+89,message_cont,scene,0x7116,10,C98D2818A,(part of the message above),,,,さっそく行ってみます,
+90,message,scene,0x7144,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,"Azumo:{n}I am Azumo, chief of the shamans. What do you want?"
+91,message_cont,scene,0x7150,16,CEAC1CCCD,(part of the message above),,,,わしがシャーマンの長アズモだが、,
+92,message_cont,scene,0x7174,6,CDD42B106,(part of the message above),,,,何か用かな？,
+93,message,scene,0x7188,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}We are looking for a shaman named Jado. Do you know him?
+94,message_cont,scene,0x7196,18,CE21B9FE9,(part of the message above),,,,ジャドという名前のシャーマンを探して,
+95,message_cont,scene,0x71BE,17,CFB96D24B,(part of the message above),,,,いるのですが、ご存知ありませんか？,
+96,message,scene,0x71E8,15,CA6DFAB1E,"28x3 tiles, 216 px/line, 3 lines",,,,「スレインたちは書状を見せた」,Slayn showed them the letter.
+97,message,scene,0x720E,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,"Azumo:{n}Hmm. Jado should have pitched a tent alone, east of the oasis."
+98,message_cont,scene,0x721A,18,C0B372AC1,(part of the message above),,,,ふむ、ジャドならオアシスの東に１人で,
+99,message_cont,scene,0x7242,13,C22B36EA3,(part of the message above),,,,テントをはっているはずだが,
+100,message,scene,0x7264,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Thank you. We'll go there at once.
+101,message_cont,scene,0x7272,10,C79449138,(part of the message above),,,,ありがとうございます,
+102,message_cont,scene,0x728A,10,C98D2818A,(part of the message above),,,,さっそく行ってみます,
+103,message,scene,0x72AC,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,"Woodchuck:{n}East of the oasis, my foot! All we found was a monster!"
+104,message_cont,scene,0x72B8,12,CCF5F1FE3,(part of the message above),,,,何がオアシスの東にいるだ,
+105,message_cont,scene,0x72D4,14,CD5D3BC6C,(part of the message above),,,,いたのはモンスターじゃねぇか,
+106,message,scene,0x72F8,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,Azumo:{n}You defeated Andona...? Very well. That man Jado...
+107,message_cont,scene,0x7304,14,C76029BAF,(part of the message above),,,,アンドーナを倒したのか・・・,
+108,message_cont,scene,0x7324,17,C3B80FC20,(part of the message above),,,,仕方あるまい、あのジャドという男は,
+109,message,scene,0x734E,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,Azumo:{n}clashed with our chieftain Nardia and left the oasis.
+110,message_cont,scene,0x735A,14,CC610A81B,(part of the message above),,,,族長のナルディアと対立して、,
+111,message_cont,scene,0x737A,15,CB588997C,(part of the message above),,,,オアシスを出て行ったきりなのだ,
+112,message,scene,0x73A0,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,Woodchuck:{n}Is that the truth?
+113,message_cont,scene,0x73AC,5,CEE31C7FA,(part of the message above),,,,本当かよ？,
+114,message,scene,0x73BE,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Do you know anywhere he might go?
+115,message_cont,scene,0x73CC,18,CF017DBAD,(part of the message above),,,,どこか立ち寄りそうな所は知りませんか,
+116,message,scene,0x73F8,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,"Azumo:{n}I believe he used to visit Lucid, a merchant in Blade."
+117,message_cont,scene,0x7404,18,CA42DE24E,(part of the message above),,,,たしか、ブレードにあるルシードという,
+118,message_cont,scene,0x742C,16,CB5D63628,(part of the message above),,,,商人の店に出入りしていたようだが,
+119,message,scene,0x7454,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,"Woodchuck:{n}If you're lying again, you'll be sorry!"
+120,message_cont,scene,0x7460,17,C93D7F8FC,(part of the message above),,,,今度も嘘だったら承知しねぇからな！,
+121,message,scene,0x7490,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,Azumo:{n}It seems you managed to find Jado.
+122,message_cont,scene,0x749C,18,C20D1D7E2,(part of the message above),,,,どうやらジャドを見つけることができた,
+123,message_cont,scene,0x74C4,4,CD6095F87,(part of the message above),,,,ようだな,
+124,message,scene,0x74D4,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Have you no intention of serving King Kashue?
+125,message_cont,scene,0x74E2,17,CB6624D7E,(part of the message above),,,,あなたはカシュー王に仕えるつもりは,
+126,message_cont,scene,0x7508,7,CD86EC564,(part of the message above),,,,ないのですか？,
+127,message,scene,0x751E,4,C57B773C5,"28x3 tiles, 216 px/line, 3 lines",,,,アズモ：,Azumo:{n}Never! We're not soft like the Tribe of Wind! We'll fight!
+128,message_cont,scene,0x752A,18,C34CB7197,(part of the message above),,,,誰が奴らに従うか！われらは軟弱な風の,
+129,message_cont,scene,0x7552,18,C5717AFA1,(part of the message above),,,,部族とは違う！いつか追い出してやる！,
+130,message,scene,0x7580,5,C6421BF41,"28x3 tiles, 216 px/line, 3 lines",,,,メッセージ,Message
+131,message,scene,0x75D6,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,"Nardia:{n}I am Nardia, the chieftain."
+132,message_cont,scene,0x75E6,10,C1AC3A174,(part of the message above),,,,族長のナルディアです,
+133,message,scene,0x7602,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,Nardia:{n}So you are the ones looking for Jado?
+134,message_cont,scene,0x7612,14,C1490B994,(part of the message above),,,,ジャドを探しているというのは,
+135,message_cont,scene,0x7632,9,C3B36716C,(part of the message above),,,,あなたがたですか？,
+136,message,scene,0x764C,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,"Nardia:{n}He may have defied me, but he is still one of the Tribe of Fire."
+137,message_cont,scene,0x765C,15,CAD73E4DE,(part of the message above),,,,わたしの命令に背いたとはいえ、,
+138,message_cont,scene,0x767E,9,CA453C89A,(part of the message above),,,,彼も炎の部族の一員,
+139,message,scene,0x7698,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,Nardia:{n}I cannot tell an outsider.
+140,message_cont,scene,0x76A8,11,CD97F74D7,(part of the message above),,,,ヨソ者に教えるわけには,
+141,message_cont,scene,0x76C2,5,CCE37BAF4,(part of the message above),,,,いきません,
+142,message,scene,0x76D6,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,"Nardia:{n}I am Nardia, the chieftain."
+143,message_cont,scene,0x76E6,10,C1AC3A174,(part of the message above),,,,族長のナルディアです,
+144,message,scene,0x7702,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,Nardia:{n}So you are the ones looking for Jado?
+145,message_cont,scene,0x7712,14,C1490B994,(part of the message above),,,,ジャドを探しているというのは,
+146,message_cont,scene,0x7732,9,C3B36716C,(part of the message above),,,,あなたがたですか？,
+147,message,scene,0x774C,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,"Nardia:{n}So you know King Kashue. We are not his subjects,"
+148,message_cont,scene,0x775C,15,CE5230C17,(part of the message above),,,,カシュー王の知り合いなのですね,
+149,message_cont,scene,0x777E,17,CE124C4F1,(part of the message above),,,,われわれは彼に従属しているわけでは,
+150,message,scene,0x77A8,16,C039722F6,"28x3 tiles, 216 px/line, 3 lines",,,,ありませんが、敬意は払いましょう,but we will show him respect. Jado was banished and left the oasis.
+151,message_cont,scene,0x77CC,14,C6250C389,(part of the message above),,,,ジャドは追放されてオアシスを,
+152,message_cont,scene,0x77EC,11,C2433DC36,(part of the message above),,,,出ていったきりなのです,
+153,message,scene,0x780A,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Do you know anywhere he might go?
+154,message_cont,scene,0x7818,18,CF017DBAD,(part of the message above),,,,どこか立ち寄りそうな所は知りませんか,
+155,message,scene,0x7844,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,"Nardia:{n}He seems to have visited Lucid, a merchant in Blade."
+156,message_cont,scene,0x7854,18,CD93D3C8A,(part of the message above),,,,ブレードにあるルシードという商人の店,
+157,message_cont,scene,0x787C,13,CC0AB342D,(part of the message above),,,,に出入りしていたようですが,
+158,message,scene,0x78A4,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,Nardia:{n}Some of the Tribe of Fire want war with King Kashue.
+159,message_cont,scene,0x78B4,18,C368C29E1,(part of the message above),,,,炎の部族の中には、カシュー王に戦争を,
+160,message_cont,scene,0x78DC,16,C760C1544,(part of the message above),,,,しかけるべきだと考える者もいます,
+161,message,scene,0x7904,6,C1271DA66,"28x3 tiles, 216 px/line, 3 lines",,,,ナルディア：,Nardia:{n}But the Tribe of Wind made him king. We have no cause for war.
+162,message_cont,scene,0x7914,17,CB4BFFD5B,(part of the message above),,,,しかし、風の部族が長にすえた以上、,
+163,message_cont,scene,0x793A,17,C61ECE62B,(part of the message above),,,,理由もなしに戦うわけにはいきません,

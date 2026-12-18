@@ -1,0 +1,139 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,message,scene,0x6E9C,8,CF68AB946,"12x1 tiles, 96 px/line, 1 lines",,,,ドラゴンスケール,Dragon Scale
+73,message,scene,0x7042,4,C65D75BF3,"28x3 tiles, 216 px/line, 3 lines",,,,盗賊長：,Thief Boss:{n}Going to the dwarves' Great Tunnel? You'd be wise not to.
+74,message_cont,scene,0x704E,16,CF2D765C3,(part of the message above),,,,ドワーフの大トンネルに行くのか？,
+75,message_cont,scene,0x7072,14,CEDF1DAC5,(part of the message above),,,,やめておいたほうが身の為だぞ,
+76,message,scene,0x709A,5,CCDD9D4FA,"28x3 tiles, 216 px/line, 3 lines",,,,ギルド長：,Guildmaster:{n}The ones who took the Valis envoy? We know about them.
+77,message_cont,scene,0x70A8,17,CD41FEE5A,(part of the message above),,,,ヴァリスの使者をさらった奴らの事か,
+78,message_cont,scene,0x70CE,16,C44CA5EB9,(part of the message above),,,,そいつらの事なら情報は掴んでいる,
+79,message,scene,0x70F6,5,CCDD9D4FA,"28x3 tiles, 216 px/line, 3 lines",,,,ギルド長：,Guildmaster:{n}One is from Flaim's Tribe of Fire. Goes by the name of Jado.
+80,message_cont,scene,0x7104,18,C086A4D5C,(part of the message above),,,,一人はフレイムの炎の部族の人間らしい,
+81,message_cont,scene,0x712C,13,C3DA6E358,(part of the message above),,,,名前は、ジャドというらしい,
+82,message,scene,0x714E,5,CCDD9D4FA,"28x3 tiles, 216 px/line, 3 lines",,,,ギルド長：,"Guildmaster:{n}Another is Raiza, a priestess of Myrii from this country."
+83,message_cont,scene,0x715C,18,C0CDE537E,(part of the message above),,,,もう一人は、この国のライザというマイ,
+84,message_cont,scene,0x7184,6,C1B244143,(part of the message above),,,,リーの司祭だ,
+85,message,scene,0x7198,5,CCDD9D4FA,"28x3 tiles, 216 px/line, 3 lines",,,,ギルド長：,"Guildmaster:{n}The last is Davido, a thief who broke the code in Raiden."
+86,message_cont,scene,0x71A6,16,C6C5938E6,(part of the message above),,,,最後の一人はダビドという盗賊だが,
+87,message_cont,scene,0x71CA,18,CEAF2BFA8,(part of the message above),,,,ライデンで、おきてを破った不届き者さ,
+88,message,scene,0x71F6,5,CCDD9D4FA,"28x3 tiles, 216 px/line, 3 lines",,,,ギルド長：,Guildmaster:{n}They say the guild in Raiden is hunting for him high and low.
+89,message_cont,scene,0x7204,18,CE0AB8016,(part of the message above),,,,ライデンのギルドの奴が血眼になって探,
+90,message_cont,scene,0x722C,8,C3469A696,(part of the message above),,,,しているって話さ,
+91,message,scene,0x7244,5,CCDD9D4FA,"28x3 tiles, 216 px/line, 3 lines",,,,ギルド長：,"Guildmaster:{n}That lot were acting fishy, so the guild had an eye on them."
+92,message_cont,scene,0x7252,18,C78D33EB1,(part of the message above),,,,こいつらどうもうさんくさい動きをして,
+93,message_cont,scene,0x727A,15,C8F9EB647,(part of the message above),,,,るんでギルドがマークしてたのさ,
+94,menu,scene,0x72C0,6,C8A9BA9D8,"menu, width 9 tiles",,,,武器屋へ行く,Arms Shop
+95,menu,scene,0x72D4,6,C5943FED2,"menu, width 9 tiles",,,,道具屋へ行く,Item Shop
+96,message,scene,0x734A,3,C742EA461,"28x2 tiles, 216 px/line, 2 lines",,,,道具屋,Item Shop
+97,menu,scene,0x7358,9,CFFC6CF52,"menu, width 15 tiles",,,,ＬＰ回復の薬　　４,LP Potion~4
+98,menu,scene,0x7372,9,CFADF8FDD,"menu, width 15 tiles",,,,移動力回復の薬　８,Move Potion~8
+99,menu,scene,0x738C,9,C03CA4C55,"menu, width 15 tiles",,,,目覚ましの薬　１５,Wake Potion~15
+100,message,scene,0x7480,8,CFBB58843,"28x2 tiles, 216 px/line, 2 lines",,,,お金が足りません,You don't have enough money.
+101,message,scene,0x74A2,8,C7A0566C3,"28x2 tiles, 216 px/line, 2 lines",,,,持ちきれません！,You can't carry any more!
+102,message,scene,0x74C8,3,CD59EB902,"28x2 tiles, 216 px/line, 2 lines",,,,武器屋,Armory
+103,menu,scene,0x74D6,2,C281B910E,"menu, width 3 tiles",4,,,買う,Buy
+104,menu,scene,0x74E2,2,C2539BAA6,"menu, width 3 tiles",,,,売る,Sell
+105,message,scene,0x752E,8,CFBB58843,"28x2 tiles, 216 px/line, 2 lines",,,,お金が足りません,You don't have enough money.
+106,message,scene,0x756E,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+107,menu,scene,0x7588,4,C1DABA2F5,"menu, width 6 tiles",,,,買わない,Decline
+108,menu,scene,0x7598,4,CD0F2AD8C,"menu, width 6 tiles",,,,買う　　,Buy
+109,message,scene,0x75D4,14,C92108882,"28x2 tiles, 216 px/line, 2 lines",,,,どなたが　お持ちになりますか,Who will carry it?
+110,message,scene,0x762E,13,CB93969B6,"28x2 tiles, 216 px/line, 2 lines",,,,まいどありがとうございます,Thank you very much!
+111,message,scene,0x7654,8,C7A0566C3,"28x2 tiles, 216 px/line, 2 lines",,,,持ちきれません！,You can't carry any more!
+112,message,scene,0x7678,3,CD59EB902,"28x2 tiles, 216 px/line, 2 lines",,,,武器屋,Armory
+113,menu,scene,0x7686,7,C3446BB50,"menu, width 15 tiles",,,,バトルアックス,Battle Axe
+114,menu,scene,0x769C,5,C89E19AE9,"menu, width 15 tiles",,,,ロングボウ,Long Bow
+115,menu,scene,0x76AE,6,C3A3D9A01,"menu, width 15 tiles",,,,ヘビーメイス,Hvy. Mace
+116,menu,scene,0x76C2,8,C519CBB09,"menu, width 15 tiles",,,,リングメイル＋１,Ring Mail +1
+117,menu,scene,0x76DA,9,CC00E902D,"menu, width 15 tiles",,,,タワーシールド＋１,Tower Shield +1
+118,menu,scene,0x76F4,7,CC99B0183,"menu, width 15 tiles",,,,スピードブーツ,Speed Boots
+119,menu,scene,0x782C,5,C4D8F04E1,"menu, width 9 tiles",,,,店主と話す,Ask Owner
+120,menu,scene,0x783E,4,C7B563F31,"menu, width 9 tiles",,,,客と話す,Guest
+121,message,scene,0x78A2,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,Shopkeeper:{n}I wonder how the war between Marmo and Valis will turn out.
+122,message_cont,scene,0x78AC,18,C9532EE74,(part of the message above),,,,マーモとヴァリスの戦争はどうなるんで,
+123,message_cont,scene,0x78D4,4,C291FAA48,(part of the message above),,,,しょうね,
+124,message,scene,0x78E4,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,"Shopkeeper:{n}The duke left as an envoy, with our land so unstable..."
+125,message_cont,scene,0x78EE,18,C7B4A79FB,(part of the message above),,,,公爵が使者として向かわれたそうですが,
+126,message_cont,scene,0x7916,16,C234E7ED3,(part of the message above),,,,この国の状態も不安定なのに・・・,
+127,message,scene,0x7942,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,Shopkeeper:{n}The duke who rules this area has started a rebellion.
+128,message_cont,scene,0x794C,12,C7DE6A831,(part of the message above),,,,このあたりを治める公爵が,
+129,message_cont,scene,0x7968,10,CCA48AB55,(part of the message above),,,,反乱を起こしたんだよ,
+130,message,scene,0x7984,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,Shopkeeper:{n}They say he's marching on the royal capital now.
+131,message_cont,scene,0x798E,14,C22469C8E,(part of the message above),,,,今、王都に向かって進軍してる,
+132,message_cont,scene,0x79AE,5,CB528C917,(part of the message above),,,,という話さ,
+133,message,scene,0x79C0,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,Shopkeeper:{n}The world's turned upside down.
+134,message_cont,scene,0x79CA,12,C16EC1331,(part of the message above),,,,何だかとんでもない世の中,
+135,message_cont,scene,0x79E6,8,C499DB613,(part of the message above),,,,になっちまったよ,
+136,message,scene,0x7A02,2,CF308A1EE,"28x3 tiles, 216 px/line, 3 lines",,,,客：,Customer:{n}Every place around here is named after dragons.
+137,message_cont,scene,0x7A0A,16,CF0A3E45B,(part of the message above),,,,この辺りの地名はすべてドラゴンに,
+138,message_cont,scene,0x7A2E,14,C84370AB5,(part of the message above),,,,ちなんだ名前がついているんだ,

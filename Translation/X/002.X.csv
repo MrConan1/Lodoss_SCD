@@ -1,0 +1,137 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,message,scene,0x6E14,3,C566A1131,"6x1 tiles, 48 px/line, 1 lines",,,,ターバ,Taba
+73,message,scene,0x6FC0,3,C280C15A5,"28x3 tiles, 216 px/line, 3 lines",,,,司祭：,Priest:{n}How may I help you?
+74,message_cont,scene,0x6FCA,7,C04514DAD,(part of the message above),,,,何かご用ですか,
+75,message,scene,0x6FE0,3,C280C15A5,"28x3 tiles, 216 px/line, 3 lines",,,,司祭：,Priest:{n}Lady Neese has gone out.
+76,message_cont,scene,0x6FEA,17,CC1C91DE2,(part of the message above),,,,ニース様はお出かけになっております,
+77,message,scene,0x7014,3,CCC66CA53,"28x3 tiles, 216 px/line, 3 lines",,,,エト：,Etoh:{n}Where has she gone?
+78,message_cont,scene,0x701E,11,C7D8F9DC7,(part of the message above),,,,どこに行かれたのですか,
+79,message,scene,0x703C,3,C280C15A5,"28x3 tiles, 216 px/line, 3 lines",,,,司祭：,Priest:{n}I cannot tell you.
+80,message_cont,scene,0x7046,9,C1C216B12,(part of the message above),,,,申し上げられません,
+81,message,scene,0x7060,3,CCC66CA53,"28x3 tiles, 216 px/line, 3 lines",,,,エト：,"Etoh:{n}Then would you read this letter, please?"
+82,message_cont,scene,0x706A,18,CC389047F,(part of the message above),,,,では、この手紙を読んでいただけますか,
+83,message,scene,0x7096,15,C158F9012,"28x3 tiles, 216 px/line, 3 lines",,,,「エトはギムの手紙を手渡した」,Etoh handed over Ghim's letter.
+84,message,scene,0x70BC,3,C280C15A5,"28x3 tiles, 216 px/line, 3 lines",,,,司祭：,Priest:{n}Friends of Master Ghim! Lady Neese is in Bramd's cave.
+85,message_cont,scene,0x70C6,16,C3410A06F,(part of the message above),,,,おお、ギム様のお知り合いでしたか,
+86,message_cont,scene,0x70EA,18,C92633C15,(part of the message above),,,,ニース様はブラムドの洞窟におられます,
+87,message,scene,0x712E,3,C280C15A5,"28x3 tiles, 216 px/line, 3 lines",,,,司祭：,Priest:{n}Off to Zaxon? Leave things here to me while she's away.
+88,message_cont,scene,0x7138,16,C0C869993,(part of the message above),,,,ザクソンにお出かけになるのですね,
+89,message_cont,scene,0x715C,12,C1E630643,(part of the message above),,,,留守の間はお任せください,
+90,message,scene,0x7194,4,C2D1B5C2E,"28x3 tiles, 216 px/line, 3 lines",,,,ニース：,Neese:{n}Please don't push yourselves too hard.
+91,message_cont,scene,0x71A0,15,C8EB48FAD,(part of the message above),,,,あまりむりはしないでくださいね,
+92,menu,scene,0x7216,6,C8A9BA9D8,"menu, width 9 tiles",,,,武器屋へ行く,Arms Shop
+93,menu,scene,0x722A,6,C5943FED2,"menu, width 9 tiles",,,,道具屋へ行く,Item Shop
+94,message,scene,0x72A0,3,C742EA461,"28x2 tiles, 216 px/line, 2 lines",,,,道具屋,Item Shop
+95,menu,scene,0x72AE,9,CFFC6CF52,"menu, width 15 tiles",,,,ＬＰ回復の薬　　４,LP Potion~4
+96,menu,scene,0x72C8,9,CFADF8FDD,"menu, width 15 tiles",,,,移動力回復の薬　８,Move Potion~8
+97,menu,scene,0x72E2,9,C03CA4C55,"menu, width 15 tiles",,,,目覚ましの薬　１５,Wake Potion~15
+98,message,scene,0x73D6,8,CFBB58843,"28x2 tiles, 216 px/line, 2 lines",,,,お金が足りません,You don't have enough money.
+99,message,scene,0x73F8,8,C7A0566C3,"28x2 tiles, 216 px/line, 2 lines",,,,持ちきれません！,You can't carry any more!
+100,message,scene,0x741E,3,CD59EB902,"28x2 tiles, 216 px/line, 2 lines",,,,武器屋,Armory
+101,menu,scene,0x742C,2,C281B910E,"menu, width 3 tiles",4,,,買う,Buy
+102,menu,scene,0x7438,2,C2539BAA6,"menu, width 3 tiles",,,,売る,Sell
+103,message,scene,0x7484,8,CFBB58843,"28x2 tiles, 216 px/line, 2 lines",,,,お金が足りません,You don't have enough money.
+104,message,scene,0x74C4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+105,menu,scene,0x74DE,4,C1DABA2F5,"menu, width 6 tiles",,,,買わない,Decline
+106,menu,scene,0x74EE,4,CD0F2AD8C,"menu, width 6 tiles",,,,買う　　,Buy
+107,message,scene,0x752A,14,C92108882,"28x2 tiles, 216 px/line, 2 lines",,,,どなたが　お持ちになりますか,Who will carry it?
+108,message,scene,0x7584,13,CB93969B6,"28x2 tiles, 216 px/line, 2 lines",,,,まいどありがとうございます,Thank you very much!
+109,message,scene,0x75AA,8,C7A0566C3,"28x2 tiles, 216 px/line, 2 lines",,,,持ちきれません！,You can't carry any more!
+110,message,scene,0x75CE,3,CD59EB902,"28x2 tiles, 216 px/line, 2 lines",,,,武器屋,Armory
+111,menu,scene,0x75DC,4,CAB7729E1,"menu, width 12 tiles",,,,フレイル,Flail
+112,menu,scene,0x75EC,8,C1B0BA80D,"menu, width 12 tiles",,,,ライトメイス＋１,Light Mace +1
+113,menu,scene,0x7604,6,C3A3D9A01,"menu, width 12 tiles",,,,ヘビーメイス,Hvy. Mace
+114,menu,scene,0x7618,7,C1311207C,"menu, width 12 tiles",,,,チェインメイル,Chain Mail
+115,menu,scene,0x762E,8,C053B0EB8,"menu, width 12 tiles",,,,ラウンドシールド,Round Shield
+116,menu,scene,0x7646,8,C8E67C842,"menu, width 12 tiles",,,,プロテクトリング,Protect Ring
+117,menu,scene,0x775A,2,C997E4D6C,"menu, width 3 tiles",7,,,店主,Owner
+118,menu,scene,0x7766,2,C0A2877D0,"menu, width 3 tiles",7,,,客Ａ,Guest A
+119,menu,scene,0x7772,2,C7D2F4746,"menu, width 3 tiles",7,,,客Ｂ,Guest B
+120,message,scene,0x77DE,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,"Shopkeeper:{n}Lately, Bramd the ancient dragon has been roaring a lot."
+121,message_cont,scene,0x77E8,14,C3703CCEF,(part of the message above),,,,最近、エンシェントドラゴンの,
+122,message_cont,scene,0x7808,12,C79A90AF6,(part of the message above),,,,ブラムドがよく鳴くんだよ,
+123,message,scene,0x782C,3,C3DDBDFA8,"28x3 tiles, 216 px/line, 3 lines",,,,店主：,Shopkeeper:{n}I hear goblins attacked Zaxon. The world's become dangerous.
+124,message_cont,scene,0x7836,18,C0A9F8C43,(part of the message above),,,,ザクソンがゴブリンどもに襲われたそう,
+125,message_cont,scene,0x785E,18,CDBC7D165,(part of the message above),,,,ですね　物騒な世の中になったものです,
+126,message,scene,0x788E,3,CB3A774F8,"28x3 tiles, 216 px/line, 3 lines",,,,客Ａ：,"Customer A:{n}This is the edge of Lodoss, but up north there's a dwarf village,"
+127,message_cont,scene,0x7898,13,CA156AE23,(part of the message above),,,,ここはロードスの端だけど、,
+128,message_cont,scene,0x78B6,11,CE0AA5A03,(part of the message above),,,,北にはドワーフの集落、,
+129,message,scene,0x78D4,15,C0F5C7C86,"28x3 tiles, 216 px/line, 3 lines",,,,街の中にはターバの神殿があって,"and in town there's the Temple of Taba. It's a lively, pleasant place."
+130,message_cont,scene,0x78F6,10,CA4BF7571,(part of the message above),,,,活気のある良い所だよ,
+131,message,scene,0x7916,3,CB2651ECF,"28x3 tiles, 216 px/line, 3 lines",,,,客Ｂ：,Customer B:{n}They say Master Ghim is an old friend of Lady Neese.
+132,message_cont,scene,0x7920,18,CD7B30582,(part of the message above),,,,ギム様はニース様の古くからの友人だそ,
+133,message_cont,scene,0x7948,4,C72C8536A,(part of the message above),,,,うですよ,
+134,message,scene,0x7958,15,C1E0B8859,"28x3 tiles, 216 px/line, 3 lines",,,,なんでも優秀な細工職人だそうで,"I hear he's a fine craftsman. He often gave presents to Lady Leylia, Lady Neese's daughter."
+135,message_cont,scene,0x797A,13,C3DC8D4BE,(part of the message above),,,,ニース様の娘のレイリア様に,
+136,message_cont,scene,0x7998,16,C241628AD,(part of the message above),,,,よくプレゼントしていたそうですよ,
