@@ -1,0 +1,130 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,name,scene,0x6DCE,3,CF8304DEF,,,,,ﾍﾞﾙﾄﾞ,Beld
+73,name,scene,0x6E4A,2,CDD4FC596,,,,,ﾌｧｰﾝ,Fahn
+74,message,scene,0x7076,14,C31827031,"21x2 tiles, 168 px/line, 2 lines",,,,「本隊と合流したパーンたちで,"Parn's party rejoined the main army,"
+75,message_cont,scene,0x7096,5,C50078FF3,(part of the message above),,,,　あったが,
+76,message,scene,0x70A8,10,CF42256A7,"21x2 tiles, 168 px/line, 2 lines",,,,　予想を遥かに上回る,but the Marmo onslaught was far fiercer
+77,message_cont,scene,0x70C0,9,C7A384A5D,(part of the message above),,,,　マーモ軍の攻撃に,
+78,message,scene,0x70DA,11,CC04C63B4,"21x2 tiles, 168 px/line, 2 lines",,,,　苦戦を強いられていた,than anyone expected.
+79,message,scene,0x70F8,10,C637A8F1B,"21x2 tiles, 168 px/line, 2 lines",,,,　事態を打開すべく、,"To turn the tide, King Fahn decided to"
+80,message_cont,scene,0x7110,12,C4D621E53,(part of the message above),,,,　ファーン王は一騎打ちを,
+81,message,scene,0x7130,8,CFC6707A8,"21x2 tiles, 168 px/line, 2 lines",,,,　挑む事にした」,challenge Beld to single combat.
+82,message,scene,0x7158,9,CA655F424,"21x2 tiles, 168 px/line, 2 lines",,,,ベルド！　ベルド！,Beld! Beld!
+83,message,scene,0x717E,5,C6D46C908,"21x2 tiles, 168 px/line, 2 lines",,,,ファーン！,Fahn! I've been waiting for you!
+84,message_cont,scene,0x718C,8,C742AFB91,(part of the message above),,,,待っておったぞ！,
+85,message,scene,0x71B0,4,CADB3F79A,"21x2 tiles, 168 px/line, 2 lines",,,,ベルド！,Beld!
+86,message,scene,0x72DE,18,CB7E0D4E2,"28x3 tiles, 216 px/line, 3 lines",,,,「大将を失った両軍は一度兵をそれぞれ,"Leaderless, both armies withdrew to their forts. Keeping Wort's words in his heart,"
+87,message_cont,scene,0x7306,11,C57F99DFD,(part of the message above),,,,　の拠点へと退避させた,
+88,message_cont,scene,0x7320,18,CC2D332CC,(part of the message above),,,,　パーンはウォートの言葉を胸に秘め、,
+89,message,scene,0x734C,12,C1BB0583A,"28x3 tiles, 216 px/line, 3 lines",,,,　ヴァリスへと帰還した」,Parn returned to Valis.
+90,message,scene,0x736C,16,CA96118D0,"28x3 tiles, 216 px/line, 3 lines",,,,「一方そのころ、ギム達は・・・」,"Meanwhile, Ghim and the others..."
+91,message,scene,0x73F4,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,"Slayn:{n}Ghim, what will you do now?"
+92,message_cont,scene,0x7402,13,C46EF134A,(part of the message above),,,,ギム、これからどうします？,
+93,message,scene,0x7424,3,C2A7B14D7,"28x3 tiles, 216 px/line, 3 lines",,,,ギム：,Ghim:{n}I... will search for Karla.
+94,message_cont,scene,0x742E,11,CCA05834D,(part of the message above),,,,わしは・・カーラを探す,
+95,message,scene,0x744C,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,"Woodchuck:{n}Hey, are you serious?!"
+96,message_cont,scene,0x7458,8,C684CCDA2,(part of the message above),,,,おい、まじかよ！,
+97,message,scene,0x7470,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}Ghim... You're so set on Karla because the body she has taken
+98,message_cont,scene,0x747E,14,CF0CB31AA,(part of the message above),,,,ギム・・カーラにこだわるのは,
+99,message_cont,scene,0x749E,13,C3636AB88,(part of the message above),,,,カーラがのっとっている体が,
+100,message,scene,0x74C0,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,"Slayn:{n}belongs to Leylia, daughter of high priestess Neese, right?"
+101,message_cont,scene,0x74CE,16,CE7687777,(part of the message above),,,,最高司祭ニースの娘レイリアだから,
+102,message_cont,scene,0x74F2,9,C200868C4,(part of the message above),,,,なのではないですか,
+103,message,scene,0x750C,3,C2A7B14D7,"28x3 tiles, 216 px/line, 3 lines",,,,ギム：,"Ghim:{n}I must find Karla... no, Leylia!"
+104,message_cont,scene,0x7516,16,C0A25730E,(part of the message above),,,,わしは、カーラ、いや、レイリアを,
+105,message_cont,scene,0x753A,12,CC6D4E76E,(part of the message above),,,,探しださなくてはならん！,
+106,message,scene,0x755A,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}But do we have any leads?
+107,message_cont,scene,0x7568,4,C8FB8EFBA,(part of the message above),,,,しかし、,
+108,message_cont,scene,0x7574,12,CC9F64C50,(part of the message above),,,,手がかりはあるのですか？,
+109,message,scene,0x7594,3,C2A7B14D7,"28x3 tiles, 216 px/line, 3 lines",,,,ギム：,Ghim:{n}.....
+110,message_cont,scene,0x759E,5,CB58F01BF,(part of the message above),,,,・・・・・,
+111,message,scene,0x75B0,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,"Woodchuck:{n}Hey, if we find who took the princess, we'll find Karla!"
+112,message_cont,scene,0x75BC,17,C0D077011,(part of the message above),,,,なあ、姫を襲った奴の事を調べれば、,
+113,message_cont,scene,0x75E2,18,CA556696C,(part of the message above),,,,カーラの居場所もわかるんじゃないか！,
+114,message,scene,0x760E,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}But all we know about them is their names.
+115,message_cont,scene,0x761C,12,CE90C8485,(part of the message above),,,,しかし彼等の事は名前しか,
+116,message_cont,scene,0x7638,8,CCE819970,(part of the message above),,,,知らないのですよ,
+117,message,scene,0x7650,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,"Woodchuck:{n}Not quite. At the guild in Dragon Scale,"
+118,message_cont,scene,0x765C,7,C70565FA5,(part of the message above),,,,そうでもないさ,
+119,message_cont,scene,0x766E,13,C1056E808,(part of the message above),,,,ドラゴンスケールのギルドで,
+120,message,scene,0x7690,12,C36F48F65,"28x3 tiles, 216 px/line, 3 lines",,,,小耳にはさんだんだがよ！,"I overheard something! They're a shady bunch, and the guild had an eye on them."
+121,message_cont,scene,0x76AC,16,C596A7A73,(part of the message above),,,,不穏な動きをしている連中らしくて,
+122,message_cont,scene,0x76D0,14,C1210BBBE,(part of the message above),,,,ギルドがマークしていたらしい,
+123,message,scene,0x76F4,4,CD17C8B37,"28x3 tiles, 216 px/line, 3 lines",,,,ウッド：,Woodchuck:{n}We'll find out more at the guild.
+124,message_cont,scene,0x7700,14,CCFB62B7B,(part of the message above),,,,ギルドに行けばわかると思うぜ,
+125,message,scene,0x7724,5,C8FD92D99,"28x3 tiles, 216 px/line, 3 lines",,,,スレイン：,Slayn:{n}You're right... It's the only lead we have.
+126,message_cont,scene,0x7732,7,C106F9F6D,(part of the message above),,,,そうですね・・,
+127,message_cont,scene,0x7744,13,C97211723,(part of the message above),,,,それが唯一の手がかりですね,
+128,menu,scene,0x7926,7,C6E52D0F2,"menu, width 12 tiles",,,,続ける　　　　,Continue
+129,menu,scene,0x793C,7,C8D7675E1,"menu, width 12 tiles",,,,戦闘を離脱する,Flee battle

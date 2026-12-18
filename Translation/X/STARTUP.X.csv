@@ -1,0 +1,176 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,pool,scene,0x6D2C,3,C9C903E63,,,,,パーン,Parn
+73,pool,scene,0x6D74,2,C680562FF,,,,,エト,Etoh
+74,pool,scene,0x6DBA,4,CB006E25F,,,,,スレイン,Slayn
+75,pool,scene,0x6E04,2,C5BFC90F2,,,,,ギム,Ghim
+76,pool,scene,0x6E4A,4,C8C2C7B3D,,,,,ディード,Deedlit
+77,pool,scene,0x6E94,3,C5E8D3495,,,,,ウッド,Woodchuck
+78,pool,scene,0x6EDC,3,CBA76AA78,,,,,ニース,Neese
+79,pool,scene,0x6EE8,5,C9419B443,,,,,フィアンナ,Fianna
+80,pool,scene,0x6F04,1,C159DFA65,,,,,　,<blank>
+81,pool,scene,0x6F0C,3,CCEA7C54D,,,,,ダガー,Dagger
+82,pool,scene,0x6F36,7,CA72CFDC9,,,,,ショートソード,Short Sword
+83,pool,scene,0x6F64,9,C89013E24,,,,,ショートソード＋１,Short Sword+1
+84,pool,scene,0x6F96,7,CBD7FF29F,,,,,ブロードソード,Broad Sword
+85,pool,scene,0x6FC4,9,C00CFDE8A,,,,,ブロードソード＋１,Broad Sword+1
+86,pool,scene,0x6FF6,9,C77C8EE1C,,,,,ブロードソード＋２,Broad Sword+2
+87,pool,scene,0x7028,9,C0580C80F,,,,,ブロードソード－１,Broad Sword-1
+88,pool,scene,0x705A,8,C8113BA44,,,,,バスタードソード,Bastard Sword
+89,pool,scene,0x708A,7,C85168A23,,,,,バスタード＋１,Bastard +1
+90,pool,scene,0x70B8,7,CF211BAB5,,,,,バスタード＋２,Bastard +2
+91,pool,scene,0x70E6,7,C80599CA6,,,,,バスタード－１,Bastard -1
+92,pool,scene,0x7114,7,CB79FD6BF,,,,,グレートソード,Great Sword
+93,pool,scene,0x7142,9,C2112857A,,,,,グレートソード＋１,Great Sword+1
+94,pool,scene,0x7174,9,C5615B5EC,,,,,グレートソード＋２,Great Sword+2
+95,pool,scene,0x71A6,9,C245D93FF,,,,,グレートソード－１,Great Sword-1
+96,pool,scene,0x71D8,3,C99AB368D,,,,,スピア,Spear
+97,pool,scene,0x71FE,5,CB52E9BC8,,,,,スピア＋１,Spear +1
+98,pool,scene,0x7228,5,CC229AB5E,,,,,スピア＋２,Spear +2
+99,pool,scene,0x7252,5,CB0618D4D,,,,,スピア－１,Spear -1
+100,pool,scene,0x727C,7,CD371CB15,,,,,ハンドアックス,Hand Axe
+101,pool,scene,0x72AA,9,C9D18371B,,,,,ハンドアックス＋１,Hand Axe +1
+102,pool,scene,0x72DC,7,C3446BB50,,,,,バトルアックス,Battle Axe
+103,pool,scene,0x730A,9,CCB4A20AB,,,,,バトルアックス＋１,Battle Axe +1
+104,pool,scene,0x733C,9,CBC4D103D,,,,,バトルアックス＋２,Battle Axe +2
+105,pool,scene,0x736E,9,CCE05362E,,,,,バトルアックス－１,Battle Axe -1
+106,pool,scene,0x73A0,8,CE31ACE18,,,,,グレートアックス,Great Axe
+107,pool,scene,0x73D0,10,CC969AFED,,,,,グレートアックス＋１,Great Axe +1
+108,pool,scene,0x7404,10,CBE6E9F7B,,,,,グレートアックス＋２,Great Axe +2
+109,pool,scene,0x7438,10,CCC26B968,,,,,グレートアックス－１,Great Axe -1
+110,pool,scene,0x746C,6,CF524CAA1,,,,,ライトメイス,Light Mace
+111,pool,scene,0x7498,8,C1B0BA80D,,,,,ライトメイス＋１,Light Mace +1
+112,pool,scene,0x74C8,8,C1E44BE88,,,,,ライトメイス－１,Light Mace -1
+113,pool,scene,0x74F8,6,C3A3D9A01,,,,,ヘビーメイス,Heavy Mace
+114,pool,scene,0x7524,8,CAA07E981,,,,,ヘビーメイス＋１,Heavy Mace +1
+115,pool,scene,0x7554,8,CDD00D917,,,,,ヘビーメイス＋２,Heavy Mace +2
+116,pool,scene,0x7584,8,CAF48FF04,,,,,ヘビーメイス－１,Heavy Mace -1
+117,pool,scene,0x75B4,4,C44D2956A,,,,,スタッフ,Staff
+118,pool,scene,0x75DC,4,CAB7729E1,,,,,フレイル,Flail
+119,pool,scene,0x7604,6,C36FEECAD,,,,,フレイル＋１,Flail +1
+120,pool,scene,0x7630,4,CC879EC6B,,,,,レイピア,Rapier
+121,pool,scene,0x7658,6,C6946F335,,,,,レイピア＋１,Rapier +1
+122,pool,scene,0x7684,6,C1E41C3A3,,,,,レイピア＋２,Rapier +2
+123,pool,scene,0x76B0,6,C6C09E5B0,,,,,レイピア－１,Rapier -1
+124,pool,scene,0x76DC,4,C3DAABC30,,,,,スリング,Sling
+125,pool,scene,0x7704,6,C4FA4A64D,,,,,ショートボウ,Short Bow
+126,pool,scene,0x7730,8,CD658A610,,,,,ショートボウ＋１,Short Bow +1
+127,pool,scene,0x7760,8,CD317B095,,,,,ショートボウ－１,Short Bow -1
+128,pool,scene,0x7790,5,C89E19AE9,,,,,ロングボウ,Long Bow
+129,pool,scene,0x77BA,7,CC629E873,,,,,ロングボウ＋１,Long Bow +1
+130,pool,scene,0x77E8,7,CB12ED8E5,,,,,ロングボウ＋２,Long Bow +2
+131,pool,scene,0x7816,7,CC366FEF6,,,,,ロングボウ－１,Long Bow -1
+132,pool,scene,0x7844,5,CED8A0965,,,,,クロスボウ,Crossbow
+133,pool,scene,0x786E,7,C5225F074,,,,,クロスボウ＋１,Crossbow +1
+134,pool,scene,0x789C,7,C2522C0E2,,,,,クロスボウ＋２,Crossbow +2
+135,pool,scene,0x78CA,7,C576AE6F1,,,,,クロスボウ－１,Crossbow -1
+136,pool,scene,0x78F8,8,C25CC9E59,,,,,ライトブリンガー,Lightbringer
+137,pool,scene,0x7928,6,C1BC7F1DB,,,,,アイテム５７,Item 57
+138,pool,scene,0x7954,7,C2B0A5803,,,,,レザーアーマー,Leather Armor
+139,pool,scene,0x7982,9,C6892E3E2,,,,,レザーアーマー＋１,Lthr Armor +1
+140,pool,scene,0x79B4,6,C9B49190C,,,,,リングメイル,Ring Mail
+141,pool,scene,0x79E0,8,C519CBB09,,,,,リングメイル＋１,Ring Mail +1
+142,pool,scene,0x7A10,8,C269B8B9F,,,,,リングメイル＋２,Ring Mail +2
+143,pool,scene,0x7A40,8,C54D3AD8C,,,,,リングメイル－１,Ring Mail -1
+144,pool,scene,0x7A70,7,C1311207C,,,,,チェインメイル,Chain Mail
+145,pool,scene,0x7A9E,9,C801819C4,,,,,チェインメイル＋１,Chain Mail +1
+146,pool,scene,0x7AD0,9,CF71F2952,,,,,チェインメイル＋２,Chain Mail +2
+147,pool,scene,0x7B02,9,C85570F41,,,,,チェインメイル－１,Chain Mail -1
+148,pool,scene,0x7B34,7,CC7290311,,,,,プレートメイル,Plate Mail
+149,pool,scene,0x7B62,9,CE57E6495,,,,,プレートメイル＋１,Plate Mail +1
+150,pool,scene,0x7B94,9,C92795403,,,,,プレートメイル＋２,Plate Mail +2
+151,pool,scene,0x7BC6,9,CE0317210,,,,,プレートメイル－１,Plate Mail -1
+152,pool,scene,0x7BF8,6,C8627B016,,,,,アイテム７２,Item 72
+153,pool,scene,0x7C24,5,C1C31D306,,,,,バックラー,Buckler
+154,pool,scene,0x7C4E,7,C3623AD86,,,,,バックラー＋１,Buckler +1
+155,pool,scene,0x7C7C,8,C053B0EB8,,,,,ラウンドシールド,Round Shield
+156,pool,scene,0x7CAC,10,CD05B7206,,,,,ラウンドシールド＋１,Round Shld +1
+157,pool,scene,0x7CE0,10,CA75C4290,,,,,ラウンドシールド＋２,Round Shld +2
+158,pool,scene,0x7D14,10,CD5146483,,,,,ラウンドシールド－１,Round Shld -1
+159,pool,scene,0x7D48,7,C9190E1A7,,,,,タワーシールド,Tower Shield
+160,pool,scene,0x7D76,9,CC00E902D,,,,,タワーシールド＋１,Tower Shld +1
+161,pool,scene,0x7DA8,9,CB709A0BB,,,,,タワーシールド＋２,Tower Shld +2
+162,pool,scene,0x7DDA,9,CC54186A8,,,,,タワーシールド－１,Tower Shld -1
+163,pool,scene,0x7E0C,6,C1EEC8B9B,,,,,アイテム８３,Item 83
+164,pool,scene,0x7E38,8,C8E67C842,,,,,プロテクトリング,Protect Ring
+165,pool,scene,0x7E68,10,CC0C626C7,,,,,プロテクトリング＋１,Prot. Ring +1
+166,pool,scene,0x7E9C,10,CB7C11651,,,,,プロテクトリング＋２,Prot. Ring +2
+167,pool,scene,0x7ED0,7,C90BEBD2B,,,,,レジストリング,Resist Ring
+168,pool,scene,0x7EFE,9,C7E2777C0,,,,,レジストリング＋１,Resist Ring+1
+169,pool,scene,0x7F30,9,C09204756,,,,,レジストリング＋２,Resist Ring+2
+170,pool,scene,0x7F62,7,CC99B0183,,,,,スピードブーツ,Speed Boots
+171,pool,scene,0x7F90,9,CC0F878E9,,,,,スピードブーツ＋１,Speed Boots+1
+172,pool,scene,0x7FC2,9,CB7FF487F,,,,,スピードブーツ＋２,Speed Boots+2
+173,pool,scene,0x7FF4,3,CD28C7FAC,,,,,グラブ,Gloves
+174,pool,scene,0x801A,6,C6F9FDB72,,,,,ガントレット,Gauntlets
+175,message,scene,0x816E,9,C25E4C3EB,"18x1 tiles, 144 px/line, 1 lines",,,,ファイルチェック中,Checking files...

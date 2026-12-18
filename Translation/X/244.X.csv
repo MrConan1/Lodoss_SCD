@@ -1,0 +1,187 @@
+﻿id,type,region,record_offset,words,check,window,window_width,width_offset,autowrap,original_text,new_text
+1,engine,code,0x0EB8,4,C917B3FC4,,,,,アイテム,Items
+2,engine,code,0x0EF4,4,C4CE00DE1,,,,,装備　　,Equip
+3,engine,code,0x0EFE,4,C9F008E10,,,,,渡す　　,Give
+4,engine,code,0x0F08,4,CD2E43BB3,,,,,捨てる　,Drop
+5,engine,code,0x0F12,4,C61DBC020,,,,,状態　　,Status
+6,engine,code,0x0FCC,11,CD279F301,,,,,誰の状態を閲覧しますか,Whose status will you view?
+7,engine,code,0x1056,13,C6FE404B7,,,,,誰がアイテムを装備しますか,Who will equip an item?
+8,engine,code,0x10E4,15,CF5146C48,,,,,%Sはどのアイテムを装備しますか,Which item will %S equip?
+9,engine,code,0x11BE,9,CD6B3D871,,,,,盾を外してください,Please remove the shield.
+10,engine,code,0x11E2,10,CC60E51C1,,,,,武器を外してください,Please remove the weapon.
+11,engine,code,0x1208,7,C6CBFA8CF,,,,,装備出来ません,Cannot equip that.
+12,engine,code,0x1228,14,CE9DD7858,,,,,剣の技能が%Dレベル足りません,Sword skill is %D level(s) short.
+13,engine,code,0x1256,16,CE79A7622,,,,,両手剣の技能が%Dレベル足りません,2H sword skill is %D level(s) short.
+14,engine,code,0x1288,17,C1105C0D2,,,,,飛び道具の技能が%Dレベル足りません,Missile skill is %D level(s) short.
+15,engine,code,0x12BC,16,CA8725078,,,,,斧、矛の技能が%Dレベル足りません,Axe/spear skill is %D level(s) short.
+16,engine,code,0x12EE,14,C67A292AC,,,,,盾の技能が%Dレベル足りません,Shield skill is %D level(s) short.
+17,engine,code,0x1384,12,C0CC4F82A,,,,,誰がアイテムを渡しますか,Who will give an item?
+18,engine,code,0x1410,14,C087F2B89,,,,,%Sはどのアイテムを渡しますか,Which item will %S give?
+19,engine,code,0x14A2,9,CCC63D745,,,,,誰に%Sを渡しますか,Who will receive the %S?
+20,engine,code,0x1528,14,CC6CEF007,,,,,持ち物がいっぱいで渡せません,Their pack is full.
+21,engine,code,0x1590,12,C5ED98387,,,,,誰がアイテムを捨てますか,Who will drop an item?
+22,engine,code,0x1616,14,C5A625024,,,,,%Sはどのアイテムを捨てますか,Which item will %S drop?
+23,engine,code,0x17D4,5,CDFE1AE1A,,,,,パーン　　,Parn
+24,engine,code,0x17EC,5,C3BCA6FD8,,,,,エト　　　,Etoh
+25,engine,code,0x1804,5,C66BA88AC,,,,,スレイン　,Slayn
+26,engine,code,0x181C,5,C68E37DDF,,,,,ギム　　　,Ghim
+27,engine,code,0x1834,5,CB8A29643,,,,,ディード　,Deedlit
+28,engine,code,0x184C,5,CFB7DAD37,,,,,ウッド　　,Woodchuck
+29,engine,code,0x1864,5,C78CABF3F,,,,,ニース　　,Neese
+30,engine,code,0x187C,5,C9419B443,,,,,フィアンナ,Fianna
+31,name,common,0x3952,2,CA2C6A3A2,,,,,ﾊﾟｰﾝ,Parn
+32,name,common,0x398A,1,C5D797FEA,,,,,ｴﾄ,Etoh
+33,name,common,0x39C0,2,C60D39BEE,,,,,ｽﾚｲﾝ,Slayn
+34,name,common,0x39F8,2,CBED5455B,,,,,ｷﾞﾑ,Ghim
+35,name,common,0x3A2C,3,C93072EE2,,,,,ﾃﾞｨｰﾄﾞ,Deedlit
+36,name,common,0x3A66,2,C325AC9AC,,,,,ｳｯﾄﾞ,Woodchuck
+37,name,common,0x3A9A,2,C73600B13,,,,,ｾｲｷｼ,Paladin
+38,message,common,0x3D9A,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+39,message,common,0x3F8C,11,CC0DE7554,"28x3 tiles, 216 px/line, 3 lines",,,,旅の経過を保存しますか,Do you want to save your journey?
+40,menu,common,0x3FD4,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Decline
+41,menu,common,0x3FE8,4,CB5193C21,"menu, width 9 tiles",,,,保存する,Save
+42,message,common,0x40B4,9,C8DA64B21,"18x1 tiles, 144 px/line, 1 lines",,,,どちらを使いますか,Which will you use?
+43,menu,common,0x40F8,11,C5AA22070,"menu, width 24 tiles",,,,内蔵バックアップＲＡＭ,Internal Backup RAM
+44,menu,common,0x4118,15,CC9D1AC9F,"menu, width 24 tiles",,,,バックアップＲＡＭカートリッジ,Backup RAM Cartridge
+45,message,common,0x4218,6,CF24EB4C4,"28x3 tiles, 216 px/line, 3 lines",,,,保存しました,Your journey has been saved.
+46,message,common,0x422E,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+47,message,common,0x424E,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+48,message,common,0x426A,18,CEC84A21A,"28x3 tiles, 216 px/line, 3 lines",,,,内蔵バックアップＲＡＭに正しくセーブ,The data could not be saved to the{n}internal backup RAM.
+49,message_cont,common,0x4292,8,C44CBFA29,(part of the message above),,,,出来ませんでした,
+50,message,common,0x42AC,10,C77BFE9E5,"28x3 tiles, 216 px/line, 3 lines",,,,初期化されていません,The backup memory has not been formatted.
+51,message,common,0x42CC,10,CABA186DA,"28x3 tiles, 216 px/line, 3 lines",,,,空き容量が足りません,There is not enough free space.
+52,message,common,0x42E8,16,C836D22E5,"28x3 tiles, 216 px/line, 3 lines",,,,バックアップＲＡＭカートリッジに,The data could not be saved to the{n}backup RAM cartridge.
+53,message_cont,common,0x430C,14,C5A2B8213,(part of the message above),,,,正しくセーブ出来ませんでした,
+54,message,common,0x4422,11,CCB69489F,"28x2 tiles, 216 px/line, 2 lines",,,,誰がアイテムを売るの？,Who is selling an item?
+55,message,common,0x4470,11,C1C5584BA,"28x2 tiles, 216 px/line, 2 lines",,,,どのアイテムを売るの？,Which item will you sell?
+56,message,common,0x44D4,9,CB57446D5,"28x2 tiles, 216 px/line, 2 lines",,,yes,%Sは%Dゴールドです,%S is worth %D gold.
+57,menu,common,0x44EE,5,C272B4510,"menu, width 9 tiles",,,,やめておく,Keep
+58,menu,common,0x4502,5,C6B715BF5,"menu, width 9 tiles",,,,売る　　　,Sell
+59,message,common,0x45B4,5,C2B4266B9,"15x1 tiles, 120 px/line, 1 lines",,,,所持金：%D,Gold: %D
+60,message,common,0x4712,12,C86801B26,"21x2 tiles, 168 px/line, 2 lines",,,,パーンは{n}%D経験値を得た,Parn gained{n}%D experience points.
+61,message,common,0x4BD0,12,CB2240933,"21x2 tiles, 168 px/line, 2 lines",,,,パーンはレベルが上がった,Parn went up a level!
+62,message,common,0x4C30,11,CC79A0D65,"21x2 tiles, 168 px/line, 2 lines",,,,エトは{n}%D経験値を得た,Etoh gained{n}%D experience points.
+63,message,common,0x5286,11,CF33E1F70,"21x2 tiles, 168 px/line, 2 lines",,,,エトはレベルが上がった,Etoh went up a level!
+64,message,common,0x52E4,13,CA864F4C0,"21x2 tiles, 168 px/line, 2 lines",,,,スレインは{n}%D経験値を得た,Slayn gained{n}%D experience points.
+65,message,common,0x591E,13,C9CC0E6D5,"21x2 tiles, 168 px/line, 2 lines",,,,スレインはレベルが上がった,Slayn went up a level!
+66,message,common,0x5980,11,CBD0FCC49,"21x2 tiles, 168 px/line, 2 lines",,,,ギムは{n}%D経験値を得た,Ghim gained{n}%D experience points.
+67,message,common,0x5E24,11,C89ABDE5C,"21x2 tiles, 168 px/line, 2 lines",,,,ギムはレベルが上がった,Ghim went up a level!
+68,message,common,0x5E82,13,CECCE483F,"21x2 tiles, 168 px/line, 2 lines",,,,ディードは{n}%D経験値を得た,Deedlit gained{n}%D experience points.
+69,message,common,0x64BC,13,CD86A5A2A,"21x2 tiles, 168 px/line, 2 lines",,,,ディードはレベルが上がった,Deedlit went up a level!
+70,message,common,0x651E,12,C1E444CA3,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドは{n}%D経験値を得た,Woodchuck gained{n}%D experience points.
+71,message,common,0x6A1C,12,C2AE05EB6,"21x2 tiles, 168 px/line, 2 lines",,,,ウッドはレベルが上がった,Woodchuck went up a level!
+72,menu,scene,0x6D86,13,CA93A588B,menu,,,,　　　企画　　　　　　　　,^Planning
+73,menu,scene,0x6DA4,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+74,menu,scene,0x6DC2,13,CB601B693,menu,,,,　　高山　浩　　　　　　　,^Hiroshi Takayama
+75,menu,scene,0x6DE0,13,CB9B29C70,menu,,,,　　小川　直人　　　　　　,^Naoto Ogawa
+76,menu,scene,0x6DFE,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+77,menu,scene,0x6E1C,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+78,menu,scene,0x6E3A,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+79,menu,scene,0x6E58,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+80,menu,scene,0x6E86,13,C33980FC7,menu,,,,　　　電描　　　　　　　　,^Computer Graphics
+81,menu,scene,0x6EA4,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+82,menu,scene,0x6EC2,13,C1FB50806,menu,,,,　　井上　秀輝　　　　　　,^Hideki Inoue
+83,menu,scene,0x6EE0,13,C05F29EA7,menu,,,,　　木幡　あゆみ　　　　　,^Ayumi Kohata
+84,menu,scene,0x6EFE,13,CFD61C7A5,menu,,,,　　谷口　敬子　　　　　　,^Keiko Taniguchi
+85,menu,scene,0x6F1C,13,CC98D2C57,menu,,,,　　浜本　塊太　　　　　　,^Kaita Hamamoto
+86,menu,scene,0x6F3A,13,C5E719CB3,menu,,,,　　鷲尾　直弘　　　　　　,^Naohiro Washio
+87,menu,scene,0x6F58,13,C8A26FC3D,menu,,,,　　渡辺　里恵香　　　　　,^Rieka Watanabe
+88,menu,scene,0x6F86,13,CD9007E41,menu,,,,　　　音楽　　　　　　　　,^Music
+89,menu,scene,0x6FA4,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+90,menu,scene,0x6FC2,13,C683EE757,menu,,,,　　斉藤　博人　　　　　　,^Hiroto Saito
+91,menu,scene,0x6FE0,13,C6F7F7F20,menu,,,,　　佐藤　真一朗　　　　　,^Shinichiro Sato
+92,menu,scene,0x6FFE,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+93,menu,scene,0x701C,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+94,menu,scene,0x703A,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+95,menu,scene,0x7058,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+96,menu,scene,0x7092,13,C4750D0D2,menu,,,,　　　殺陣　　　　　　　　,^Battle Design
+97,menu,scene,0x70B0,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+98,menu,scene,0x70CE,13,C4BD8D856,menu,,,,　　桑原　文彦　　　　　　,^Fumihiko Kuwabara
+99,menu,scene,0x70EC,13,CB622CF50,menu,,,,　　横溝　真彦　　　　　　,^Masahiko Yokomizo
+100,menu,scene,0x710A,13,CB055DCC0,menu,,,,　　渡辺　要三　　　　　　,^Yozo Watanabe
+101,menu,scene,0x7128,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+102,menu,scene,0x7146,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+103,menu,scene,0x7164,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+104,menu,scene,0x7192,13,C4D254C9D,menu,,,,　　　支援　　　　　　　　,^Support
+105,menu,scene,0x71B0,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+106,menu,scene,0x71CE,13,CC0865457,menu,,,,　　阿賀　伸宏　　　　　　,^Nobuhiro Aga
+107,menu,scene,0x71EC,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+108,menu,scene,0x720A,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+109,menu,scene,0x7228,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+110,menu,scene,0x7246,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+111,menu,scene,0x7264,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+112,menu,scene,0x7292,13,C232D77A9,menu,,,,　　録音台本　　　　　　　,^Recording Script
+113,menu,scene,0x72B0,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+114,menu,scene,0x72CE,13,CD1378AF3,menu,,,,　　長沢　恵二　　　　　　,^Keiji Nagasawa
+115,menu,scene,0x72EC,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+116,menu,scene,0x730A,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+117,menu,scene,0x7328,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+118,menu,scene,0x7346,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+119,menu,scene,0x7364,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+120,menu,scene,0x739E,13,CD5D7C118,menu,,,,　　　試技　　　　　　　　,^Testing
+121,menu,scene,0x73BC,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+122,menu,scene,0x73DA,13,C0C7A8F3D,menu,,,,　　塩飽　利昭　　　　　　,^Toshiaki Shiwaku
+123,menu,scene,0x73F8,13,CD733E683,menu,,,,　　古川　浩史　　　　　　,^Hiroshi Furukawa
+124,menu,scene,0x7416,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+125,menu,scene,0x7434,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+126,menu,scene,0x7452,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+127,menu,scene,0x7470,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+128,menu,scene,0x749E,13,CCFFF2FB4,menu,,,,　　　全般　　　　　　　　,^General Affairs
+129,menu,scene,0x74BC,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+130,menu,scene,0x74DA,13,C7EA17BEA,menu,,,,　大葉　久美子　　　　　　,^Kumiko Oba
+131,menu,scene,0x74F8,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+132,menu,scene,0x7516,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+133,menu,scene,0x7534,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+134,menu,scene,0x7552,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+135,menu,scene,0x7570,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+136,menu,scene,0x759E,13,CE0DEFF79,menu,,,,　　　多謝　　　　　　　　,^Special Thanks
+137,menu,scene,0x75BC,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+138,menu,scene,0x75DA,13,CFB2A9418,menu,,,,　　紺谷　昌也　　　　　　,^Masaya Konya
+139,menu,scene,0x75F8,13,CE31EDF6E,menu,,,,　　篠　泰樹　　　　　　　,^Taiki Shino
+140,menu,scene,0x7616,13,C1D577156,menu,,,,　　今井　洋一　　　　　　,^Yoichi Imai
+141,menu,scene,0x7634,13,C81F4357C,menu,,,,　　山崎　敦　　　　　　　,^Atsushi Yamazaki
+142,menu,scene,0x7652,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+143,menu,scene,0x7670,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+144,menu,scene,0x76AA,13,CE0DEFF79,menu,,,,　　　多謝　　　　　　　　,^Special Thanks
+145,menu,scene,0x76C8,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+146,menu,scene,0x76E6,13,CD96FC613,menu,,,,　　村川　忍　　　　　　　,^Shinobu Murakawa
+147,menu,scene,0x7704,13,CE1140CE7,menu,,,,　　池田　憲章　　　　　　,^Noriaki Ikeda
+148,menu,scene,0x7722,13,CCF268958,menu,,,,　　西条　秀樹　　　　　　,^Hideki Saijo
+149,menu,scene,0x7740,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+150,menu,scene,0x775E,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+151,menu,scene,0x777C,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+152,menu,scene,0x77AA,13,CE0DEFF79,menu,,,,　　　多謝　　　　　　　　,^Special Thanks
+153,menu,scene,0x77C8,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+154,menu,scene,0x77E6,13,C319DCE24,menu,,,,　スタジオ・ワウ　　　　　,^Studio Wau
+155,menu,scene,0x7804,13,CCF65E1D4,menu,,,,ティーズミュージック　　　,^T's Music
+156,menu,scene,0x7822,13,CC1E8B482,menu,,,,角川メディア事業部　　　　,^Kadokawa Media Division
+157,menu,scene,0x7840,13,C828C07F5,menu,,,,ビクターエンタテインメント,^Victor Entertainment
+158,menu,scene,0x785E,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+159,menu,scene,0x787C,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+160,menu,scene,0x78AA,13,CE0DEFF79,menu,,,,　　　多謝　　　　　　　　,^Special Thanks
+161,menu,scene,0x78C8,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+162,menu,scene,0x78E6,13,C8381C139,menu,,,,　　青二プロ　　　　　　　,^Aoni Production
+163,menu,scene,0x7904,13,C0F5B65FD,menu,,,,　　　俳協　　　　　　　　,^Haikyo
+164,menu,scene,0x7922,13,CB7C5B088,menu,,,,ティーアンドウェーヴ　　　,^T&Wave
+165,menu,scene,0x7940,13,C4B55D558,menu,,,,　メディアワークス　　　　,^MediaWorks
+166,menu,scene,0x795E,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+167,menu,scene,0x797C,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+168,menu,scene,0x79B6,13,CE0DEFF79,menu,,,,　　　多謝　　　　　　　　,^Special Thanks
+169,menu,scene,0x79D4,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+170,menu,scene,0x79F2,13,CB8212834,menu,,,,ジャングルファクトリー　　,^Jungle Factory
+171,menu,scene,0x7A10,13,CC95FB2FB,menu,,,,　すたじお実験室　　　　　,^Studio Jikkenshitsu
+172,menu,scene,0x7A2E,13,CD64DFE8C,menu,,,,　タクトスタジオ　　　　　,^Takt Studio
+173,menu,scene,0x7A4C,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+174,menu,scene,0x7A6A,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+175,menu,scene,0x7A88,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+176,menu,scene,0x7AB6,13,CFE18A171,menu,,,,　　　制作　　　　　　　　,^Produced by
+177,menu,scene,0x7AD4,13,CDDD4107C,menu,,,,　　　　　　　　　　　　　,<blank>
+178,menu,scene,0x7AF2,13,C21FC15C5,menu,,,,　工画堂スタジオ　　　　　,^Kogado Studio
+179,menu,scene,0x7B54,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+180,menu,scene,0x7B72,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+181,menu,scene,0x7B90,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+182,menu,scene,0x7BAE,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+183,menu,scene,0x7BCC,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+184,menu,scene,0x7BEA,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+185,menu,scene,0x7C08,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
+186,menu,scene,0x7C26,13,CDDD4107C,"menu, width 28 tiles",,,,　　　　　　　　　　　　　,<blank>
