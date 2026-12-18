@@ -1,0 +1,163 @@
+# xtext dictionary - Record of Lodoss War (Sega CD), variable-width ASCII printer
+# Built by xtext from character-pair frequencies (byte-pair encoding, then refined against the exact optimal encoding).
+# Built from 121 CSV file(s): dialogue/engine text 200729 bytes, 115177 bytes with this table (42.6% smaller).
+#
+# One entry per line:  CODE  FIRST  SECOND  "text"  uses
+# CODE is the byte written into the text; FIRST and SECOND are the two ASCII bytes it prints.
+# Only the three hex numbers are read back; the rest of the line is a comment.
+# Usable codes: 05-09 0B-1E 80 82-FF (152).  Codes 00-04, 0A, 1F, 20-7F and 81 are reserved.
+# The table belongs in 1216.FNT at file offset 0x0970 + 2*CODE (sub-CPU $15970):
+# write it there with  dictfnt 1216.FNT dict.txt 1216_new.FNT
+#
+05 20 73  " s"  2597
+06 74 20  "t "  2239
+07 6C 6C  "ll"  2202
+08 20 69  " i"  2059
+09 65 20  "e "  2033
+0B 69 6E  "in"  1976
+0C 6F 75  "ou"  1942
+0D 6C 65  "le"  1936
+0E 76 65  "ve"  1915
+0F 73 20  "s "  1687
+10 6F 72  "or"  1626
+11 65 72  "er"  1485
+12 75 70  "up"  1466
+13 65 6E  "en"  1443
+14 68 65  "he"  1442
+15 74 65  "te"  1394
+16 77 69  "wi"  1333
+17 63 6B  "ck"  1273
+18 20 77  " w"  1220
+19 65 64  "ed"  1175
+1A 68 69  "hi"  1103
+1B 61 6E  "an"  1082
+1C 69 65  "ie"  1034
+1D 72 65  "re"  1031
+1E 20 74  " t"  1007
+80 20 61  " a"  965
+82 63 68  "ch"  918
+83 6E 6F  "no"  893
+84 57 68  "Wh"  890
+85 74 6F  "to"  862
+86 70 6F  "po"  854
+87 61 74  "at"  836
+88 74 2E  "t."  811
+89 61 72  "ar"  798
+8A 73 2E  "s."  795
+8B 65 6C  "el"  776
+8C 6E 63  "nc"  776
+8D 20 79  " y"  752
+8E 67 61  "ga"  741
+8F 20 65  " e"  740
+90 6F 20  "o "  739
+91 6C 21  "l!"  729
+92 68 61  "ha"  727
+93 78 70  "xp"  727
+94 6D 20  "m "  724
+95 64 20  "d "  715
+96 64 2E  "d."  671
+97 62 65  "be"  664
+98 6B 69  "ki"  644
+99 20 6D  " m"  642
+9A 28 73  "(s"  605
+9B 20 64  " d"  601
+9C 62 61  "ba"  591
+9D 6C 20  "l "  571
+9E 72 6E  "rn"  567
+9F 20 63  " c"  540
+A0 20 52  " R"  519
+A1 20 67  " g"  519
+A2 75 69  "ui"  517
+A3 69 73  "is"  501
+A4 41 4D  "AM"  491
+A5 72 6F  "ro"  491
+A6 6D 3F  "m?"  490
+A7 79 20  "y "  487
+A8 6C 61  "la"  465
+A9 72 20  "r "  463
+AA 65 2E  "e."  455
+AB 6F 6F  "oo"  445
+AC 54 68  "Th"  443
+AD 6C 64  "ld"  436
+AE 20 66  " f"  423
+AF 6F 6E  "on"  420
+B0 6E 61  "na"  415
+B1 6C 69  "li"  414
+B2 6E 20  "n "  412
+B3 68 20  "h "  407
+B4 4E 65  "Ne"  380
+B5 44 65  "De"  377
+B6 70 61  "pa"  371
+B7 20 20  "  "  368
+B8 65 71  "eq"  364
+B9 61 73  "as"  356
+BA 6E 64  "nd"  350
+BB 67 68  "gh"  318
+BC 3A 20  ": "  312
+BD 72 69  "ri"  311
+BE 65 6D  "em"  306
+BF 50 61  "Pa"  305
+C0 75 73  "us"  300
+C1 6D 6F  "mo"  295
+C2 79 6E  "yn"  284
+C3 65 3F  "e?"  271
+C4 65 73  "es"  268
+C5 42 61  "Ba"  263
+C6 73 74  "st"  262
+C7 69 76  "iv"  256
+C8 65 69  "ei"  253
+C9 70 20  "p "  253
+CA 47 6F  "Go"  250
+CB 64 67  "dg"  247
+CC 74 68  "th"  247
+CD 70 3F  "p?"  243
+CE 65 61  "ea"  235
+CF 70 65  "pe"  215
+D0 67 20  "g "  201
+D1 65 79  "ey"  188
+D2 6F 73  "os"  186
+D3 6E 2E  "n."  166
+D4 6F 6C  "ol"  165
+D5 20 70  " p"  147
+D6 20 76  " v"  147
+D7 46 69  "Fi"  145
+D8 69 63  "ic"  145
+D9 6D 73  "ms"  141
+DA 53 74  "St"  140
+DB 6E 67  "ng"  140
+DC 53 77  "Sw"  138
+DD 20 43  " C"  137
+DE 41 78  "Ax"  136
+DF 53 65  "Se"  134
+E0 47 69  "Gi"  130
+E1 68 6F  "ho"  130
+E2 6F 66  "of"  129
+E3 44 6F  "Do"  128
+E4 66 75  "fu"  127
+E5 53 61  "Sa"  123
+E6 49 6E  "In"  122
+E7 77 3F  "w?"  122
+E8 2F 73  "/s"  121
+E9 32 48  "2H"  121
+EA 45 71  "Eq"  121
+EB 20 53  " S"  118
+EC 2E 20  ". "  118
+ED 74 74  "tt"  111
+EE 6F 77  "ow"  108
+EF 2C 20  ", "  106
+F0 6F 6D  "om"  105
+F1 61 69  "ai"  90
+F2 75 65  "ue"  87
+F3 20 68  " h"  85
+F4 74 79  "ty"  85
+F5 61 64  "ad"  84
+F6 74 69  "ti"  81
+F7 2E 2E  ".."  73
+F8 61 67  "ag"  64
+F9 6B 65  "ke"  60
+FA 54 43  "TC"  59
+FB 72 79  "ry"  58
+FC 74 27  "t'"  54
+FD 21 20  "! "  50
+FE 2B 31  "+1"  47
+FF 49 27  "I'"  42

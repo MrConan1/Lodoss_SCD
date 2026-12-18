@@ -1,0 +1,24 @@
+# Text added to the bottom of START.BG   (used by bg_text.py)
+# Lines starting with '#' are comments.
+
+# ---- settings (all optional; these are the defaults) ----
+font_size    = 8        # pixel size of the font
+font         = default  # 'default' or path to a .ttf/.otf file
+baseline_y   = 221      # y of the baseline of the last row (screen is 0-223)
+gap          = 16       # pixels between items on the same row
+line_spacing = 10       # pixels between rows (only matters with several [row]s)
+align        = center   # center | left | right
+margin       = 4        # edge margin for left/right alignment
+
+# ---- text: "text | colour" ----
+# Colours: yellow, gold, blue, red, white, green, darkblue, purple, black,
+#          a palette index 0-15, or #RRGGBB (nearest palette colour).
+# Items with no [row] line between them share one row, left to right.
+Team SlopXtreme | yellow
+Eng v0.10 | blue
+
+# To stack text on separate lines, put [row] before each line, e.g.:
+# [row]
+# Team SlopXtreme | yellow
+# [row]
+# Eng v0.10 | blue
